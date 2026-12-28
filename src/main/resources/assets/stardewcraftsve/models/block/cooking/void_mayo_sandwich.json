@@ -1,0 +1,347 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/void_mayo_sandwich",
+		"particle": "stardewcraftsve:block/cooking/void_mayo_sandwich_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed lip and well",
+			"from": [1.125, 0, 1.125],
+			"to": [14.875, 1, 14.875],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [8.5, 5.5, 12, 5.75], "texture": "#skin"},
+				"east": {"uv": [8.5, 5.5, 12, 5.75], "texture": "#skin"},
+				"south": {"uv": [8.5, 5.5, 12, 5.75], "texture": "#skin"},
+				"west": {"uv": [8.5, 5.5, 12, 5.75], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [7, 0.25, 9, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust middle",
+			"from": [3.555, 1, 5.3216],
+			"to": [12.445, 2.32, 10.6784],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust back",
+			"from": [5.0616, 1, 10.6784],
+			"to": [10.9384, 2.32, 12.185],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"south": {"uv": [2.5, 5.5, 4, 6], "texture": "#skin"},
+				"west": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust front",
+			"from": [5.0616, 1, 3.815],
+			"to": [10.9384, 2.32, 5.3216],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [2.5, 5.5, 4, 6], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"west": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust middle",
+			"from": [3.555, 4, 5.3216],
+			"to": [12.445, 5.32, 10.6784],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 4, 8]},
+			"faces": {
+				"north": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [12.5, 4.25, 14.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"},
+				"down": {"uv": [14.25, 0.25, 15.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust back",
+			"from": [5.0616, 4, 10.6784],
+			"to": [10.9384, 5.32, 12.185],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 4, 8]},
+			"faces": {
+				"east": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"south": {"uv": [2.5, 5.5, 4, 6], "texture": "#skin"},
+				"west": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"},
+				"down": {"uv": [14.25, 0.25, 15.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark crust front",
+			"from": [5.0616, 4, 3.815],
+			"to": [10.9384, 5.32, 5.3216],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 4, 8]},
+			"faces": {
+				"north": {"uv": [2.5, 5.5, 4, 6], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"west": {"uv": [9.25, 4.25, 10, 5], "texture": "#skin"},
+				"up": {"uv": [9.5, 0.25, 11.5, 1.5], "texture": "#skin"},
+				"down": {"uv": [14.25, 0.25, 15.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Toasted spiral",
+			"from": [4.495, 5.32, 4.57],
+			"to": [11.505, 5.84, 11.43],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 5.58, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 2, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 2, 6], "texture": "#skin"},
+				"south": {"uv": [0.25, 5.5, 2, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 2, 6], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 6.5, 2.5], "texture": "#skin"},
+				"down": {"uv": [14.25, 0.25, 15.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Charcoal spread middle",
+			"from": [3.72, 2.32, 5.15947],
+			"to": [12.28, 4, 10.84053],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.32, 8]},
+			"faces": {
+				"north": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"east": {"uv": [2.75, 4.25, 4.75, 5], "texture": "#skin"},
+				"south": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"west": {"uv": [2.75, 4.25, 4.75, 5], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.75, 1.5], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Charcoal spread back",
+			"from": [5.04447, 2.32, 10.84053],
+			"to": [10.95553, 4, 12.165],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.32, 8]},
+			"faces": {
+				"east": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"south": {"uv": [0.25, 4.25, 2.25, 5], "texture": "#skin"},
+				"west": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.75, 1.5], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Charcoal spread front",
+			"from": [5.04447, 2.32, 3.835],
+			"to": [10.95553, 4, 5.15947],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.32, 8]},
+			"faces": {
+				"north": {"uv": [5.25, 4.25, 7.25, 5], "texture": "#skin"},
+				"east": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"west": {"uv": [10.5, 4.25, 11, 5], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.75, 1.5], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dripping mayo 1",
+			"from": [5.65, 1.66, 3.475],
+			"to": [7.21, 2.94, 4.185],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.43, 2.3, 3.83]},
+			"faces": {
+				"north": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"east": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"west": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"up": {"uv": [4.5, 5.5, 5, 6], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dripping mayo 2",
+			"from": [9.135, 1.98, 3.475],
+			"to": [10.205, 2.94, 4.065],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.67, 2.46, 3.77]},
+			"faces": {
+				"north": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"east": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"west": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"up": {"uv": [4.5, 5.5, 5, 6], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dripping mayo 3",
+			"from": [12.09, 1.71, 6.48],
+			"to": [12.77, 2.94, 8.26],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12.43, 2.325, 7.37]},
+			"faces": {
+				"north": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"east": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"south": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"up": {"uv": [4.5, 5.5, 5, 6], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dripping mayo 4",
+			"from": [3.23, 1.97, 7.94],
+			"to": [4.01, 2.94, 9.42],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3.62, 2.455, 8.68]},
+			"faces": {
+				"north": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"south": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"west": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"up": {"uv": [4.5, 5.5, 5, 6], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dripping mayo 5",
+			"from": [6.225, 1.89, 11.995],
+			"to": [7.835, 2.94, 12.625],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.03, 2.415, 12.31]},
+			"faces": {
+				"east": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"south": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"west": {"uv": [11.5, 4.25, 12, 5], "texture": "#skin"},
+				"up": {"uv": [4.5, 5.5, 5, 6], "texture": "#skin"},
+				"down": {"uv": [7.75, 4.25, 8.75, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 1",
+			"from": [6.75, 2.636, 3.442],
+			"to": [7.55, 3.404, 4.138],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [7.15, 3.02, 3.79]},
+			"faces": {
+				"north": {"uv": [5.5, 5.5, 6, 6], "texture": "#skin"},
+				"east": {"uv": [5.5, 5.5, 6, 6], "texture": "#skin"},
+				"west": {"uv": [5.5, 5.5, 6, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 2",
+			"from": [10.015, 2.6588, 3.61985],
+			"to": [10.705, 3.3212, 4.22015],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [10.36, 2.99, 3.92]},
+			"faces": {
+				"north": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"east": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"west": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 3",
+			"from": [11.775, 2.8704, 5.26505],
+			"to": [12.545, 3.6096, 5.93495],
+			"rotation": {"angle": 45, "axis": "y", "origin": [12.16, 3.24, 5.6]},
+			"faces": {
+				"north": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"east": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"south": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 4",
+			"from": [3.65, 2.5832, 6.0429],
+			"to": [4.31, 3.2168, 6.6171],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [3.98, 2.9, 6.33]},
+			"faces": {
+				"north": {"uv": [5.5, 5.5, 6, 6], "texture": "#skin"},
+				"west": {"uv": [5.5, 5.5, 6, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 5",
+			"from": [5.395, 2.8316, 11.67895],
+			"to": [6.225, 3.6284, 12.40105],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [5.81, 3.23, 12.04]},
+			"faces": {
+				"east": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"south": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"west": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crimson fleck 6",
+			"from": [9.585, 3.0768, 11.92335],
+			"to": [10.175, 3.6432, 12.43665],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.88, 3.36, 12.18]},
+			"faces": {
+				"east": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"south": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"west": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"},
+				"up": {"uv": [7.5, 5.5, 8, 6], "texture": "#skin"},
+				"down": {"uv": [6.5, 5.5, 7, 6], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain plate",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Bottom slice of toast",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [1, 2, 3]
+		},
+		{
+			"name": "03 | Spiral toast",
+			"origin": [8, 4, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [4, 5, 6, 7]
+		},
+		{
+			"name": "04 | Void mayonnaise",
+			"origin": [8, 2.32, 8],
+			"scope": 0,
+			"color": 5,
+			"children": [8, 9, 10, 11, 12, 13, 14, 15]
+		},
+		{
+			"name": "05 | Crimson flecks",
+			"origin": [8, 2.96, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [16, 17, 18, 19, 20, 21]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.125, 0, 1.125],
+				"to": [14.875, 5.84, 14.875]
+			}
+		],
+		"policy": "aabb"
+	}
+}

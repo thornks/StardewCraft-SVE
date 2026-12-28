@@ -19,8 +19,8 @@ public final class SveMixinConfigTest {
             "src/main/resources/stardewcraftsve.mixins.json");
     private static final Path SOURCE_ROOT = Path.of(
             "src/main/java/com/stardew/craft/sve/mixin");
-    private static final int EXPECTED_COMMON_MIXINS = 42;
-    private static final int EXPECTED_CLIENT_MIXINS = 5;
+    private static final int EXPECTED_COMMON_MIXINS = 41;
+    private static final int EXPECTED_CLIENT_MIXINS = 17;
 
     private SveMixinConfigTest() {
     }
@@ -32,6 +32,9 @@ public final class SveMixinConfigTest {
 
         expectEquals(EXPECTED_COMMON_MIXINS, common.size(), "common Mixin count");
         expectEquals(EXPECTED_CLIENT_MIXINS, client.size(), "client Mixin count");
+        expect(common.contains("SveWeaponSkillHitMixin")
+                && client.contains("SveWeaponTooltipMixin") && client.contains("SveWeaponCardTypeMixin"),
+                "weapon server hits and client cards must stay on their respective sides");
 
         Set<String> overlap = new HashSet<>(common);
         overlap.retainAll(client);

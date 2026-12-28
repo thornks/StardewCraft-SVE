@@ -39,21 +39,21 @@ public final class ModBlocks {
                 .sound(net.minecraft.world.level.block.SoundType.CROP);
     }
 
-    private static final BlockBehaviour.Properties FORAGE_PROPS = BlockBehaviour.Properties.of()
-            .mapColor(MapColor.PLANT)
-            .pushReaction(PushReaction.DESTROY)
-            .sound(SoundType.GRASS)
-            .noCollission()
-            .noOcclusion()
-            .instabreak();
-
     private static BlockBehaviour.Properties forageProps(boolean seasonal) {
-        return seasonal ? FORAGE_PROPS.randomTicks() : FORAGE_PROPS;
+        var properties = BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .pushReaction(PushReaction.DESTROY)
+                .sound(SoundType.GRASS)
+                .noCollission()
+                .noOcclusion()
+                .dynamicShape()
+                .instabreak();
+        return seasonal ? properties.randomTicks() : properties;
     }
 
     private static DeferredBlock<Block> forage(String name, int... seasons) {
         return BLOCKS.register("forage_" + name, () -> {
-            ForageBlock block = new ForageBlock(forageProps(seasons.length > 0));
+            ForageBlock block = new SveForageBlock(forageProps(seasons.length > 0));
             return block
                 .setDrop(() -> new ItemStack(
                     BuiltInRegistries.ITEM.get(
@@ -240,7 +240,7 @@ public final class ModBlocks {
 
     // ===== Forage: Beach =====
     public static final DeferredBlock<Block> FORAGE_BIG_CONCH = forage("big_conch");
-    public static final DeferredBlock<Block> FORAGE_DRIED_SAND_DOLLAR = forage("dried_sand_dollar");
+    public static final DeferredBlock<Block> FORAGE_DRIED_SAND_DOLLAR = forage("dried_sand_dollar", 1, 2);
     public static final DeferredBlock<Block> FORAGE_DULSE_SEAWEED = forage("dulse_seaweed");
     public static final DeferredBlock<Block> FORAGE_SHARK_TOOTH = forage("shark_tooth");
 

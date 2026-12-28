@@ -2,12 +2,12 @@
   "npc_id": "andy",
   "loved": [
     "stardewcraftsve:prismatic_pop",
-    "stardewcraft:mixed_berry_pie",
-    "stardewcraft:glazed_butterfish",
+    "stardewcraftsve:mixed_berry_pie",
+    "stardewcraftsve:glazed_butterfish",
     "stardewcraftsve:butterfish",
-    "stardewcraft:baked_berry_oatmeal_supreme",
+    "stardewcraftsve:baked_berry_oatmeal_supreme",
     "stardewcraftsve:golden_goose_egg",
-    "stardewcraft:stuffed_persimmon"
+    "stardewcraftsve:stuffed_persimmon"
   ],
   "liked": [
     "stardewcraftsve:gold_carrot",

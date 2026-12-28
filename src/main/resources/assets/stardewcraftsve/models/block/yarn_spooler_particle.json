@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "stardewcraftsve:block/machine/yarn_spooler",
-    "particle": "stardewcraftsve:block/machine/yarn_spooler"
+    "particle": "stardewcraftsve:block/machine/yarn_spooler_particle"
   }
 }

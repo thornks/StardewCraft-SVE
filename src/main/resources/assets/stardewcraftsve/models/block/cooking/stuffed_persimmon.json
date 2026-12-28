@@ -1,0 +1,314 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/stuffed_persimmon",
+		"particle": "stardewcraftsve:block/cooking/stuffed_persimmon_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Base belt",
+			"from": [4.88, 1, 6.0656],
+			"to": [11.12, 2.12, 9.9344],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Base fore",
+			"from": [6.0656, 1, 9.9344],
+			"to": [9.9344, 2.12, 11.12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Base rear",
+			"from": [6.0656, 1, 4.88],
+			"to": [9.9344, 2.12, 6.0656],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Skin belt",
+			"from": [3.62, 2.12, 5.2844],
+			"to": [12.38, 5.5, 10.7156],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.12, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"up": {"uv": [12.25, 0.25, 13.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Skin fore",
+			"from": [5.2844, 2.12, 10.7156],
+			"to": [10.7156, 5.5, 12.38],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.12, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"up": {"uv": [12.25, 0.25, 13.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Skin rear",
+			"from": [5.2844, 2.12, 3.62],
+			"to": [10.7156, 5.5, 5.2844],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.12, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 2, 11.75, 3.5], "texture": "#skin"},
+				"up": {"uv": [12.25, 0.25, 13.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [4.25, 1, 5.5, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shoulder belt",
+			"from": [3.865, 5.5, 5.4363],
+			"to": [12.135, 7.07, 10.5637],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 5.5, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 9, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shoulder fore",
+			"from": [5.4363, 5.5, 10.5637],
+			"to": [10.5637, 7.07, 12.135],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 5.5, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 9, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shoulder rear",
+			"from": [5.4363, 5.5, 3.865],
+			"to": [10.5637, 7.07, 5.4363],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 5.5, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 9, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Roasted centre",
+			"from": [5.285, 7.07, 5.27],
+			"to": [10.715, 7.97, 10.73],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7.52, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"up": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"},
+				"down": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crouton 0",
+			"from": [5.59, 7.9, 5.44],
+			"to": [7.53, 9, 7.4],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [6.56, 8.45, 6.42]},
+			"faces": {
+				"north": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"up": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"},
+				"down": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crouton 1",
+			"from": [7.93, 7.9, 6.65],
+			"to": [9.87, 9.58, 8.61],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8.9, 8.74, 7.63]},
+			"faces": {
+				"north": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"up": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crouton 2",
+			"from": [5.7, 7.9, 8.23],
+			"to": [7.64, 9.17, 10.19],
+			"rotation": {"angle": 45, "axis": "y", "origin": [6.67, 8.535, 9.21]},
+			"faces": {
+				"north": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"up": {"uv": [12.25, 2.25, 14.25, 4.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Melt",
+			"from": [7.65, 8.965, 5.46],
+			"to": [8.91, 9.495, 9.56],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8.28, 9.23, 7.51]},
+			"faces": {
+				"north": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"east": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"south": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"west": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"up": {"uv": [7.25, 3.5, 8, 4.25], "texture": "#skin"},
+				"down": {"uv": [8.5, 3.5, 9.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Ribbon",
+			"from": [6.025, 8.56, 5.59],
+			"to": [7.055, 9.14, 9.23],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [6.54, 8.85, 7.41]},
+			"faces": {
+				"north": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"east": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"south": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"west": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"up": {"uv": [7.25, 3.5, 8, 4.25], "texture": "#skin"},
+				"down": {"uv": [8.5, 3.5, 9.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Overflow",
+			"from": [7.655, 7.26, 3.335],
+			"to": [8.785, 7.82, 6.905],
+			"rotation": {"angle": -45, "axis": "x", "origin": [8.22, 7.54, 5.12]},
+			"faces": {
+				"north": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"east": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"south": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"west": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"up": {"uv": [7.25, 3.5, 8, 4.25], "texture": "#skin"},
+				"down": {"uv": [8.5, 3.5, 9.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Drip",
+			"from": [7.775, 4.97, 3.57],
+			"to": [8.665, 6.79, 4.15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.22, 5.88, 3.86]},
+			"faces": {
+				"north": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"east": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"west": {"uv": [5.75, 3.5, 6.75, 4], "texture": "#skin"},
+				"up": {"uv": [7.25, 3.5, 8, 4.25], "texture": "#skin"},
+				"down": {"uv": [8.5, 3.5, 9.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Slice",
+			"from": [8.785, 8.21, 8.27],
+			"to": [12.355, 9.17, 12.39],
+			"rotation": {"angle": -45, "axis": "z", "origin": [10.57, 8.69, 10.33]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.75, 1.5], "texture": "#skin"},
+				"up": {"uv": [12.25, 0.25, 13.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [14.25, 0.25, 15, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Stem",
+			"from": [10.025, 8.975, 9.09],
+			"to": [11.675, 10.045, 11.55],
+			"rotation": {"angle": -45, "axis": "z", "origin": [10.85, 9.51, 10.32]},
+			"faces": {
+				"north": {"uv": [9.75, 4, 11, 4.75], "texture": "#skin"},
+				"east": {"uv": [9.75, 4, 11, 4.75], "texture": "#skin"},
+				"south": {"uv": [9.75, 4, 11, 4.75], "texture": "#skin"},
+				"west": {"uv": [9.75, 4, 11, 4.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 3.75, 5.25, 4.75], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Baked persimmon | skin",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+		},
+		{
+			"name": "03 | Stuffing | melted cheese",
+			"origin": [8, 7.07, 8],
+			"scope": 0,
+			"color": 3,
+			"children": [10, 11, 12, 13, 14, 15, 16, 17]
+		},
+		{
+			"name": "04 | Offset cap | calyx",
+			"origin": [10.39, 8.68, 10.51],
+			"scope": 0,
+			"color": 4,
+			"children": [18, 19]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 10.47167, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

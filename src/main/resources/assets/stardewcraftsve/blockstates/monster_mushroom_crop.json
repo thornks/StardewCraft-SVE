@@ -1,16 +1,112 @@
 {
   "variants": {
-    "age=0": {
-      "model": "stardewcraftsve:block/crops/monster_mushroom_stage0"
+    "age=0,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
     },
-    "age=1": {
-      "model": "stardewcraftsve:block/crops/monster_mushroom_stage1"
+    "age=0,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
     },
-    "age=2": {
-      "model": "stardewcraftsve:block/crops/monster_mushroom_stage2"
+    "age=0,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
     },
-    "age=3": {
-      "model": "stardewcraftsve:block/crops/monster_mushroom_stage3"
+    "age=0,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=0,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=0,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=0,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=0,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=0,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=1,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_01_button"
+    },
+    "age=1,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=1,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_01_button"
+    },
+    "age=1,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_02_sprout"
+    },
+    "age=1,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_03_young"
+    },
+    "age=1,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_04_veil"
+    },
+    "age=1,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=1,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=1,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=2,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_02_sprout"
+    },
+    "age=2,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_00_seed"
+    },
+    "age=2,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_01_button"
+    },
+    "age=2,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_02_sprout"
+    },
+    "age=2,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_03_young"
+    },
+    "age=2,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_04_veil"
+    },
+    "age=2,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=2,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=2,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
+    },
+    "age=3,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/monster_mushroom/phase_05_mature"
     }
   }
 }

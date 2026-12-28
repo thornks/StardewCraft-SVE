@@ -5,7 +5,7 @@
     "stardewcraftsve:prismatic_pop",
     "stardewcraftsve:void_shard",
     "stardewcraftsve:void_pebble",
-    "stardewcraft:void_delight",
+    "stardewcraftsve:void_delight",
     "stardewcraftsve:swirl_stone",
     "stardewcraftsve:slime_berry",
     "stardewcraftsve:lightning_elixir",
@@ -22,14 +22,14 @@
   "liked": [
     "stardewcraftsve:gold_carrot",
     "stardewcraftsve:void_soul",
-    "stardewcraft:void_salmon_sushi",
+    "stardewcraftsve:void_salmon_sushi",
     "stardewcraftsve:void_root",
-    "stardewcraft:mushroom_berry_rice",
+    "stardewcraftsve:mushroom_berry_rice",
     "stardewcraftsve:monster_mushroom",
     "stardewcraftsve:monster_fruit",
     "stardewcraftsve:golden_ocean_flower",
     "stardewcraftsve:gemfish",
-    "stardewcraft:frog_legs"
+    "stardewcraftsve:frog_legs"
   ],
   "neutral": [
     "stardewcraftsve:smelly_rafflesia"
@@ -38,8 +38,8 @@
     "stardewcraftsve:dulse_seaweed"
   ],
   "hated": [
-    "stardewcraft:vegan_cone",
-    "stardewcraft:ice_cream_sundae",
+    "stardewcraftsve:vegan_cone",
+    "stardewcraftsve:ice_cream_sundae",
     "stardewcraftsve:super_joja_cola",
     "stardewcraftsve:rusty_blade",
     "stardewcraftsve:marsh_tonic"

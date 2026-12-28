@@ -1,8 +1,11 @@
 package com.stardew.craft.sve.tree.wild;
 
+import com.stardew.craft.api.v1.farm.StardewFarmDebrisPlacements;
+import com.stardew.craft.sve.StardewcraftsveMod;
 import com.stardew.craft.tree.WildTrees;
 import com.stardew.craft.tree.prefab.PrefabTreeManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -11,10 +14,38 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class SveFarmWildTreeGeneration {
     private static final float SVE_TREE_REPLACEMENT_CHANCE = 0.20F;
 
+    /** Registers SVE sapling replacement for the host's daily debris pass. */
+    public static void register() {
+        StardewFarmDebrisPlacements.register(
+                ResourceLocation.fromNamespaceAndPath(StardewcraftsveMod.MODID, "farm_wild_trees"),
+                100,
+                context -> resolveDailyPlacement(context.level(), context.position(),
+                        context.proposedState(), context.stage(), context.random()));
+    }
+
+    private static BlockState resolveDailyPlacement(ServerLevel level, BlockPos pos,
+                                                    BlockState originalState,
+                                                    StardewFarmDebrisPlacements.Stage stage,
+                                                    net.minecraft.util.RandomSource random) {
+        if (stage != StardewFarmDebrisPlacements.Stage.YOUNG_TREE) {
+            return originalState;
+        }
+        SaplingStage originalSapling = baseTreeSaplingStage(originalState);
+        if (originalSapling != null && random.nextFloat() < SVE_TREE_REPLACEMENT_CHANCE) {
+            SveWildTreeType sveType = randomType(random);
+            BlockState sveSapling = sveType.saplingBlock().defaultBlockState()
+                    .setValue(SveWildTreeSaplingBlock.STAGE, originalSapling.sveStage);
+            if (sveSapling.canSurvive(level, pos)) {
+                return sveSapling;
+            }
+        }
+        return originalState;
+    }
+
     public static boolean placeMatureTree(ServerLevel level, BlockPos root, WildTrees.Def originalType) {
         if (isReplaceableBaseTree(originalType)
                 && level.random.nextFloat() < SVE_TREE_REPLACEMENT_CHANCE) {
-            SveWildTreeType sveType = randomType(level);
+            SveWildTreeType sveType = randomType(level.random);
             BlockState matureTree = sveType.matureBlock().defaultBlockState();
             if (SveWildTreePlanting.isPlantableGround(level.getBlockState(root.below()))
                     && level.getBlockState(root).canBeReplaced()
@@ -29,7 +60,7 @@ public final class SveFarmWildTreeGeneration {
     public static boolean placeDebrisBlock(ServerLevel level, BlockPos pos, BlockState originalState, int flags) {
         SaplingStage originalSapling = baseTreeSaplingStage(originalState);
         if (originalSapling != null && level.random.nextFloat() < SVE_TREE_REPLACEMENT_CHANCE) {
-            SveWildTreeType sveType = randomType(level);
+            SveWildTreeType sveType = randomType(level.random);
             BlockState sveSapling = sveType.saplingBlock().defaultBlockState()
                     .setValue(SveWildTreeSaplingBlock.STAGE, originalSapling.sveStage);
             if (sveSapling.canSurvive(level, pos)) {
@@ -39,8 +70,8 @@ public final class SveFarmWildTreeGeneration {
         return level.setBlock(pos, originalState, flags);
     }
 
-    private static SveWildTreeType randomType(ServerLevel level) {
-        return level.random.nextBoolean() ? SveWildTreeType.FIR : SveWildTreeType.BIRCH;
+    private static SveWildTreeType randomType(net.minecraft.util.RandomSource random) {
+        return random.nextBoolean() ? SveWildTreeType.FIR : SveWildTreeType.BIRCH;
     }
 
     private static boolean isReplaceableBaseTree(WildTrees.Def type) {

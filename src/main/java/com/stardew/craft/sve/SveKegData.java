@@ -1,6 +1,8 @@
 package com.stardew.craft.sve;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Keg products derived from the authoritative SVE crop catalog. */
 public final class SveKegData {
@@ -10,12 +12,18 @@ public final class SveKegData {
     private static final List<Product> PRODUCTS = SveCropData.all().stream()
             .map(SveKegData::productFor)
             .toList();
+    private static final Map<String, Product> BY_OUTPUT = PRODUCTS.stream()
+            .collect(Collectors.toUnmodifiableMap(Product::outputPath, product -> product));
 
     private SveKegData() {
     }
 
     public static List<Product> all() {
         return PRODUCTS;
+    }
+
+    public static Product byOutputPath(String path) {
+        return BY_OUTPUT.get(path);
     }
 
     public static Product byInputPath(String inputPath) {

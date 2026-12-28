@@ -2,10 +2,10 @@
   "npc_id": "claire",
   "loved": [
     "stardewcraftsve:prismatic_pop",
-    "stardewcraft:nectarine_fruit_bread",
+    "stardewcraftsve:nectarine_fruit_bread",
     "stardewcraftsve:golden_goose_egg",
-    "stardewcraft:mixed_berry_pie",
-    "stardewcraft:glazed_butterfish"
+    "stardewcraftsve:mixed_berry_pie",
+    "stardewcraftsve:glazed_butterfish"
   ],
   "liked": [
     "stardewcraftsve:gold_carrot",

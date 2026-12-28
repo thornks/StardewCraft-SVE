@@ -1,0 +1,397 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/grampleton_orange_chicken",
+		"particle": "stardewcraftsve:block/cooking/grampleton_orange_chicken_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed lip and well",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [1.25, 5.5, 4.75, 5.75], "texture": "#skin"},
+				"east": {"uv": [1.25, 5.5, 4.75, 5.75], "texture": "#skin"},
+				"south": {"uv": [1.25, 5.5, 4.75, 5.75], "texture": "#skin"},
+				"west": {"uv": [1.25, 5.5, 4.75, 5.75], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [4.25, 0.25, 6.25, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rice mound middle",
+			"from": [7.1, 1, 4.3641],
+			"to": [13.22, 2.76, 7.6759],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 1, 6.02]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [6.75, 0.25, 8, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rice mound back",
+			"from": [8.2991, 1, 7.6759],
+			"to": [12.0209, 2.76, 8.875],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 1, 6.02]},
+			"faces": {
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [6.75, 0.25, 8, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rice mound front",
+			"from": [8.2991, 1, 3.165],
+			"to": [12.0209, 2.76, 4.3641],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 1, 6.02]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [6.75, 0.25, 8, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fluffy dome middle",
+			"from": [7.435, 2.76, 4.6124],
+			"to": [12.885, 3.67, 7.4276],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 2.76, 6.02]},
+			"faces": {
+				"north": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.75, 0.25, 11.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fluffy dome back",
+			"from": [8.5774, 2.76, 7.4276],
+			"to": [11.7426, 3.67, 8.57],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 2.76, 6.02]},
+			"faces": {
+				"east": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.75, 0.25, 11.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fluffy dome front",
+			"from": [8.5774, 2.76, 3.47],
+			"to": [11.7426, 3.67, 4.6124],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.16, 2.76, 6.02]},
+			"faces": {
+				"north": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.75, 0.25, 11.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crown",
+			"from": [8.315, 3.67, 4.365],
+			"to": [11.965, 4.24, 7.855],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.14, 3.955, 6.11]},
+			"faces": {
+				"north": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.75, 0.25, 11.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [14, 0.25, 15.25, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Loose grains",
+			"from": [10.105, 4.18, 5.405],
+			"to": [11.235, 4.44, 6.115],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.67, 4.31, 5.76]},
+			"faces": {
+				"north": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 4.25, 6.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [6.75, 4.25, 7.5, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Near pool",
+			"from": [3.125, 0.96, 3.895],
+			"to": [7.315, 1.29, 9.865],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.22, 1.125, 6.88]},
+			"faces": {
+				"north": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"up": {"uv": [8.5, 0.25, 10.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Far pool",
+			"from": [3.255, 0.926, 8.845],
+			"to": [12.605, 1.274, 12.775],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.93, 1.1, 10.81]},
+			"faces": {
+				"north": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"east": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"south": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"west": {"uv": [5.25, 5.5, 7.5, 5.75], "texture": "#skin"},
+				"up": {"uv": [8.5, 0.25, 10.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 1",
+			"from": [3.605, 1.26, 3.99],
+			"to": [6.615, 3.48, 6.69],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.11, 2.37, 5.34]},
+			"faces": {
+				"north": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"west": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"up": {"uv": [0.25, 4.25, 1, 5], "texture": "#skin"},
+				"down": {"uv": [13, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Sticky glaze 1",
+			"from": [3.847, 3.365, 3.9],
+			"to": [5.653, 3.765, 6.42],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.11, 3.48, 5.34]},
+			"faces": {
+				"north": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"east": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"south": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"west": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.5, 4.25, 11.25, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Syrup 1",
+			"from": [3.9674, 2.425, 3.835],
+			"to": [5.5326, 3.575, 4.145],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.11, 3.48, 5.34]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"up": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 2",
+			"from": [3.26, 1.23, 6.92],
+			"to": [6.12, 3.2, 9.48],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [4.69, 2.215, 8.2]},
+			"faces": {
+				"north": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [1.5, 4.25, 2.25, 5], "texture": "#skin"},
+				"down": {"uv": [13, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Zest 2",
+			"from": [4.1021, 2.99, 7.4442],
+			"to": [5.6179, 3.51, 9.0058],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [4.86, 3.25, 8.225]},
+			"faces": {
+				"north": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 4.25, 15, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 3",
+			"from": [3.6, 1.24, 9.525],
+			"to": [6.6, 3.25, 12.315],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.1, 2.245, 10.92]},
+			"faces": {
+				"north": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"west": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"up": {"uv": [2.75, 4.25, 3.5, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 4",
+			"from": [6.38, 1.22, 9.095],
+			"to": [9.74, 3.76, 12.245],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8.06, 2.49, 10.67]},
+			"faces": {
+				"north": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [0.25, 4.25, 1, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Sticky glaze 4",
+			"from": [7.372, 3.645, 9.005],
+			"to": [9.388, 4.045, 11.975],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8.06, 3.76, 10.67]},
+			"faces": {
+				"north": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"east": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"south": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"west": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.5, 4.25, 11.25, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Syrup 4",
+			"from": [7.5064, 2.705, 8.94],
+			"to": [9.2536, 3.855, 9.25],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8.06, 3.76, 10.67]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"up": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 5",
+			"from": [9.85, 1.21, 9.415],
+			"to": [12.93, 3.56, 12.225],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.39, 2.385, 10.82]},
+			"faces": {
+				"north": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"west": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"up": {"uv": [1.5, 4.25, 2.25, 5], "texture": "#skin"},
+				"down": {"uv": [13, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Sticky glaze 5",
+			"from": [10.016, 3.445, 9.325],
+			"to": [11.864, 3.845, 11.955],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.39, 3.56, 10.82]},
+			"faces": {
+				"north": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"east": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"south": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"west": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"up": {"uv": [10.5, 4.25, 11.25, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Syrup 5",
+			"from": [10.1392, 2.505, 9.26],
+			"to": [11.7408, 3.655, 9.57],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.39, 3.56, 10.82]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 0.75, 6], "texture": "#skin"},
+				"up": {"uv": [11.75, 4.25, 12.5, 4.75], "texture": "#skin"},
+				"down": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 6",
+			"from": [4.925, 3.06, 8.285],
+			"to": [7.355, 4.78, 10.595],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [6.14, 3.92, 9.44]},
+			"faces": {
+				"north": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [2.75, 4.25, 3.5, 5], "texture": "#skin"},
+				"down": {"uv": [13, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Zest 6",
+			"from": [5.66605, 4.57, 8.76045],
+			"to": [6.95395, 5.09, 10.16955],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [6.31, 4.83, 9.465]},
+			"faces": {
+				"north": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [8, 4.25, 8.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 4.25, 15, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Chicken 7",
+			"from": [8.645, 3.38, 10.21],
+			"to": [11.315, 4.83, 12.29],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [9.98, 4.105, 11.25]},
+			"faces": {
+				"north": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"east": {"uv": [9.25, 4.25, 10, 4.75], "texture": "#skin"},
+				"south": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"west": {"uv": [4, 4.25, 4.75, 5], "texture": "#skin"},
+				"up": {"uv": [0.25, 4.25, 1, 5], "texture": "#skin"},
+				"down": {"uv": [13, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain plate",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Steamed rice",
+			"origin": [10.26, 1, 5.95],
+			"scope": 0,
+			"color": 7,
+			"children": [1, 2, 3, 4, 5, 6, 7, 8]
+		},
+		{
+			"name": "03 | Thick orange sauce",
+			"origin": [6, 1, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [9, 10]
+		},
+		{
+			"name": "04 | Crispy orange chicken",
+			"origin": [6, 1.31, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 5.33983, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

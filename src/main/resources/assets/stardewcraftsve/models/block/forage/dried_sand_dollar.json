@@ -1,8 +1,423 @@
 {
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "stardewcraftsve:item/forage/dried_sand_dollar",
-    "particle": "stardewcraftsve:item/forage/dried_sand_dollar"
-  },
-  "render_type": "minecraft:cutout"
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/forage/dried_sand_dollar",
+		"particle": "stardewcraftsve:block/forage/dried_sand_dollar_particle"
+	},
+	"elements": [
+		{
+			"name": "foot belt",
+			"from": [2.865, 0, 5.15744],
+			"to": [13.135, 0.48, 10.84256],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot fore",
+			"from": [5.06244, 0, 10.84256],
+			"to": [10.93756, 0.48, 13.04],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"east": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot rear",
+			"from": [5.06244, 0, 2.96],
+			"to": [10.93756, 0.48, 5.15744],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot bevel 1",
+			"from": [9.38946, 0.0216, 9.29446],
+			"to": [12.48566, 0.4584, 12.39066],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.93756, 0.24, 10.84256]},
+			"faces": {
+				"south": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot bevel 2",
+			"from": [3.51434, 0.0216, 9.29446],
+			"to": [6.61054, 0.4584, 12.39066],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.06244, 0.24, 10.84256]},
+			"faces": {
+				"west": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot bevel 3",
+			"from": [3.51434, 0.0216, 3.60934],
+			"to": [6.61054, 0.4584, 6.70554],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.06244, 0.24, 5.15744]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "foot bevel 4",
+			"from": [9.38946, 0.0216, 3.60934],
+			"to": [12.48566, 0.4584, 6.70554],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.93756, 0.24, 5.15744]},
+			"faces": {
+				"east": {"uv": [0.25, 0.25, 1.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim belt",
+			"from": [1.7, 0.48, 4.80976],
+			"to": [14.3, 1.45, 11.19024],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.48, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"east": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"south": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"west": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [8.25, 0.25, 9.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim fore",
+			"from": [4.78976, 0.48, 11.19024],
+			"to": [11.21024, 1.45, 14.28],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.48, 8]},
+			"faces": {
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim rear",
+			"from": [4.78976, 0.48, 1.72],
+			"to": [11.21024, 1.45, 4.80976],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.48, 8]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim bevel 1",
+			"from": [9.0335, 0.504, 9.0135],
+			"to": [13.38698, 1.426, 13.36698],
+			"rotation": {"angle": 45, "axis": "y", "origin": [11.21024, 0.965, 11.19024]},
+			"faces": {
+				"south": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim bevel 2",
+			"from": [2.61302, 0.504, 9.0135],
+			"to": [6.9665, 1.426, 13.36698],
+			"rotation": {"angle": 45, "axis": "y", "origin": [4.78976, 0.965, 11.19024]},
+			"faces": {
+				"west": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim bevel 3",
+			"from": [2.61302, 0.504, 2.63302],
+			"to": [6.9665, 1.426, 6.9865],
+			"rotation": {"angle": 45, "axis": "y", "origin": [4.78976, 0.965, 4.80976]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "sun bleached rim bevel 4",
+			"from": [9.0335, 0.504, 2.63302],
+			"to": [13.38698, 1.426, 6.9865],
+			"rotation": {"angle": 45, "axis": "y", "origin": [11.21024, 0.965, 4.80976]},
+			"faces": {
+				"east": {"uv": [12.25, 0.25, 13.5, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome belt",
+			"from": [2.54, 1.45, 5.18356],
+			"to": [13.46, 2.09, 10.81644],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.45, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"east": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"south": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"west": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome fore",
+			"from": [5.19356, 1.45, 10.81644],
+			"to": [10.80644, 2.09, 13.47],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.45, 8]},
+			"faces": {
+				"east": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"south": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"west": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome rear",
+			"from": [5.19356, 1.45, 2.53],
+			"to": [10.80644, 2.09, 5.18356],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.45, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"east": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"west": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome bevel 1",
+			"from": [8.93701, 1.474, 8.94701],
+			"to": [12.67587, 2.066, 12.68587],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.80644, 1.77, 10.81644]},
+			"faces": {
+				"south": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome bevel 2",
+			"from": [3.32413, 1.474, 8.94701],
+			"to": [7.06299, 2.066, 12.68587],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.19356, 1.77, 10.81644]},
+			"faces": {
+				"west": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome bevel 3",
+			"from": [3.32413, 1.474, 3.31413],
+			"to": [7.06299, 2.066, 7.05299],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.19356, 1.77, 5.18356]},
+			"faces": {
+				"north": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "dome bevel 4",
+			"from": [8.93701, 1.474, 3.31413],
+			"to": [12.67587, 2.066, 7.05299],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.80644, 1.77, 5.18356]},
+			"faces": {
+				"east": {"uv": [6.25, 0.25, 7.5, 1], "texture": "#skin"},
+				"up": {"uv": [0.25, 2.25, 1.75, 3.5], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "central pore",
+			"from": [7.155, 2.048, 7.16],
+			"to": [8.845, 2.278, 8.84],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 2.163, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [2.25, 2.25, 3.5, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "ambulacrum 1",
+			"from": [7.215, 2.057, 3.58],
+			"to": [8.785, 2.237, 6.83],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.147, 6.83]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5, 3.5], "rotation": 180, "texture": "#skin"}
+			}
+		},
+		{
+			"name": "pore 1",
+			"from": [7.645, 2.059, 3.11],
+			"to": [8.355, 2.199, 3.79],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.129, 3.45]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "ambulacrum 2",
+			"from": [9.08094, 2.057, 6.81226],
+			"to": [11.98094, 2.237, 8.29226],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [9.08094, 2.147, 7.55226]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5, 3.5], "rotation": 270, "texture": "#skin"}
+			}
+		},
+		{
+			"name": "pore 2",
+			"from": [11.54377, 2.059, 6.04508],
+			"to": [12.25377, 2.199, 6.72508],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [11.89877, 2.129, 6.38508]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "ambulacrum 3",
+			"from": [8.08731, 2.057, 8.82731],
+			"to": [9.56731, 2.237, 11.72731],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8.82731, 2.147, 8.82731]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "pore 3",
+			"from": [10.62899, 2.059, 10.64399],
+			"to": [11.33899, 2.199, 11.32399],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.98399, 2.129, 10.98399]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "ambulacrum 4",
+			"from": [6.43269, 2.057, 8.82731],
+			"to": [7.91269, 2.237, 11.72731],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.17269, 2.147, 8.82731]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5, 3.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "pore 4",
+			"from": [4.66101, 2.059, 10.64399],
+			"to": [5.37101, 2.199, 11.32399],
+			"rotation": {"angle": -45, "axis": "y", "origin": [5.01601, 2.129, 10.98399]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "ambulacrum 5",
+			"from": [4.01906, 2.057, 6.81226],
+			"to": [6.91906, 2.237, 8.29226],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [6.91906, 2.147, 7.55226]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5, 3.5], "rotation": 90, "texture": "#skin"}
+			}
+		},
+		{
+			"name": "pore 5",
+			"from": [3.74623, 2.059, 6.04508],
+			"to": [4.45623, 2.199, 6.72508],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [4.10123, 2.129, 6.38508]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 0.75], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Calcite test",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 2,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+		},
+		{
+			"name": "02 | Five petaloid grooves",
+			"origin": [8, 2.09, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.7, 0, 1.72],
+				"to": [14.3, 2.278, 14.28]
+			}
+		],
+		"policy": "aabb"
+	}
 }

@@ -4,13 +4,11 @@ import com.stardew.craft.item.tool.StardewAxeItem;
 import com.stardew.craft.player.PlayerStardewDataAPI;
 import com.stardew.craft.player.ProfessionType;
 import com.stardew.craft.player.SkillType;
-import com.stardew.craft.sound.ModSounds;
 import com.stardew.craft.sve.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -82,8 +80,7 @@ public final class SveWildTreeBlock extends Block implements EntityBlock {
         if (state.getValue(STUMP)) return InteractionResult.PASS;
         if (level instanceof ServerLevel serverLevel
                 && level.getBlockEntity(pos) instanceof SveWildTreeBlockEntity tree
-                && tree.shake(serverLevel, pos)) {
-            level.playSound(null, pos, ModSounds.LEAFRUSTLE.get(), SoundSource.BLOCKS, 0.8F, 1.0F);
+                && tree.shake(serverLevel, pos, player.getDirection())) {
             return InteractionResult.CONSUME;
         }
         return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.PASS;
@@ -111,7 +108,7 @@ public final class SveWildTreeBlock extends Block implements EntityBlock {
         if (state.getValue(STUMP)) {
             removeStump(level, pos, player);
         } else {
-            fellTree(level, pos, player, type, state);
+            fellTree(level, pos, player, type);
         }
     }
 
@@ -182,11 +179,10 @@ public final class SveWildTreeBlock extends Block implements EntityBlock {
     public static void fellTree(Level level, BlockPos root, Player player) {
         BlockState state = level.getBlockState(root);
         if (!(state.getBlock() instanceof SveWildTreeBlock tree) || state.getValue(STUMP)) return;
-        fellTree(level, root, player, tree.getType(), state);
+        fellTree(level, root, player, tree.getType());
     }
 
-    private static void fellTree(Level level, BlockPos root, Player player, SveWildTreeType type,
-                                 BlockState originalState) {
+    private static void fellTree(Level level, BlockPos root, Player player, SveWildTreeType type) {
         if (removingWholeTree) return;
         removingWholeTree = true;
         try {
@@ -213,7 +209,6 @@ public final class SveWildTreeBlock extends Block implements EntityBlock {
             if (level.getBlockEntity(root) instanceof SveWildTreeBlockEntity treeEntity) {
                 treeEntity.beginFelling(computeFallDirection(player, root));
             }
-            level.levelEvent(null, 2001, root, Block.getId(originalState));
         } finally {
             removingWholeTree = false;
         }

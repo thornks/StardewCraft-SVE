@@ -1,0 +1,190 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/chocolate_truffle_bar",
+		"particle": "stardewcraftsve:block/cooking/chocolate_truffle_bar_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark slab",
+			"from": [5.06, 1.055, 3.665],
+			"to": [10.94, 2.085, 13.015],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [13.75, 0.25, 15.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 1.1",
+			"from": [5.29, 1.975, 7.545],
+			"to": [7.89, 2.705, 9.155],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 1.2",
+			"from": [8.11, 1.975, 7.545],
+			"to": [10.71, 2.705, 9.155],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 2.1",
+			"from": [5.29, 1.975, 9.375],
+			"to": [7.89, 2.705, 10.985],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 2.2",
+			"from": [8.11, 1.975, 9.375],
+			"to": [10.71, 2.705, 10.985],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 3.1",
+			"from": [5.29, 1.975, 11.205],
+			"to": [7.89, 2.705, 12.815],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Truffle 3.2",
+			"from": [8.11, 1.975, 11.205],
+			"to": [10.71, 2.705, 12.815],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Scarlet paper",
+			"from": [4.86, 1, 2.785],
+			"to": [11.14, 2.94, 8.415],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 5.75, 2], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 5.75, 2], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 5.75, 2], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 5.75, 2], "texture": "#skin"},
+				"up": {"uv": [10.25, 2, 13.25, 4.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foil fold",
+			"from": [4.77, 1.02, 7.68],
+			"to": [11.23, 3.04, 8.64],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"east": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 1.75, 14.5, 2.5], "texture": "#skin"},
+				"down": {"uv": [15, 1.75, 15.75, 2], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Turned corner",
+			"from": [4.735, 2.855, 7.28],
+			"to": [6.305, 3.305, 8.62],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.52, 3.08, 7.95]},
+			"faces": {
+				"north": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"east": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [6.25, 1, 7.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 1.75, 14.5, 2.5], "texture": "#skin"},
+				"down": {"uv": [15, 1.75, 15.75, 2], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Cacao | scored squares",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [1, 2, 3, 4, 5, 6, 7]
+		},
+		{
+			"name": "03 | Wrapper | gilt seal",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 2,
+			"children": [8, 9, 10]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 3.305, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

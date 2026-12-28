@@ -115,27 +115,6 @@ public final class SveAnimalCompatibility {
     }
 
     @Nullable
-    public static AnimalBuildingRecord findContainingIncubatorBuilding(
-            ServerLevel level,
-            BlockPos incubatorPos,
-            ItemStack input
-    ) {
-        String animalTypeId = animalTypeForIncubatorInput(input);
-        SveAnimalRules.Definition definition = SveAnimalRules.definition(animalTypeId);
-        if (definition == null) return null;
-
-        String dimensionId = level.dimension().location().toString();
-        return AnimalWorldData.get(level).getBuildings().stream()
-                .filter(AnimalBuildingRecord::active)
-                .filter(building -> dimensionId.equals(building.dimensionId()))
-                .filter(building -> definition.buildingFamily()
-                        .equalsIgnoreCase(building.buildingType().family()))
-                .filter(building -> building.isInBounds(incubatorPos))
-                .findFirst()
-                .orElse(null);
-    }
-
-    @Nullable
     public static FarmAnimalRecord incubate(
             ServerLevel level,
             String animalTypeId,

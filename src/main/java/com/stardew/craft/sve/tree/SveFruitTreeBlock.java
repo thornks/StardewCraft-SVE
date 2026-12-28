@@ -2,6 +2,8 @@ package com.stardew.craft.sve.tree;
 
 import com.stardew.craft.sve.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -82,10 +84,20 @@ public class SveFruitTreeBlock extends Block implements EntityBlock {
     }
 
     public InteractionResult useRootWithoutItem(BlockState state, Level level, BlockPos pos, Player player) {
-        if (level.getBlockEntity(pos) instanceof SveFruitTreeBlockEntity tree && tree.harvestFruit(player)) {
+        if (level.getBlockEntity(pos) instanceof SveFruitTreeBlockEntity tree
+                && (level.isClientSide() ? tree.getFruitCount() > 0 : tree.harvestFruit(player))) {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof SveFruitTreeBlockEntity tree && tree.getLightningDays() > 0) {
+            level.addParticle(ParticleTypes.SMOKE, pos.getX() + .5 + random.nextDouble() * 1.6 - .8,
+                    pos.getY() + type.trunkTopY() + .4, pos.getZ() + .5 + random.nextDouble() * 1.6 - .8,
+                    0, .04, 0);
+        }
     }
 
     @Override

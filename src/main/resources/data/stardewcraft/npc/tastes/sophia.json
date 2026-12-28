@@ -1,14 +1,14 @@
 {
   "npc_id": "sophia",
   "loved": [
-    "stardewcraft:vegan_cone",
-    "stardewcraft:candy",
+    "stardewcraftsve:vegan_cone",
+    "stardewcraftsve:candy",
     "stardewcraftsve:golden_goose_egg",
     "stardewcraftsve:prismatic_pop",
     "stardewcraftsve:puppyfish",
-    "stardewcraft:mixed_berry_pie",
-    "stardewcraft:grampleton_orange_chicken",
-    "stardewcraft:flower_cookie"
+    "stardewcraftsve:mixed_berry_pie",
+    "stardewcraftsve:grampleton_orange_chicken",
+    "stardewcraftsve:flower_cookie"
   ],
   "liked": [
     "stardewcraftsve:gold_carrot"
@@ -22,7 +22,7 @@
   ],
   "disliked": [
     "stardewcraftsve:super_joja_cola",
-    "stardewcraft:seaweed_salad",
+    "stardewcraftsve:seaweed_salad",
     "stardewcraftsve:mushroom_colony",
     "stardewcraftsve:dulse_seaweed"
   ],
@@ -33,8 +33,8 @@
     "stardewcraftsve:sea_sponge",
     "stardewcraftsve:minnow",
     "stardewcraftsve:king_salmon",
-    "stardewcraft:frog_legs",
+    "stardewcraftsve:frog_legs",
     "stardewcraftsve:clownfish",
-    "stardewcraft:big_bark_burger"
+    "stardewcraftsve:big_bark_burger"
   ]
 }

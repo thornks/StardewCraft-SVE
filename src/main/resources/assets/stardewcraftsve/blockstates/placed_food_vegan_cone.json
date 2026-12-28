@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/vegan_cone"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/vegan_cone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/vegan_cone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/vegan_cone",
+      "y": 270
+    }
+  }
+}

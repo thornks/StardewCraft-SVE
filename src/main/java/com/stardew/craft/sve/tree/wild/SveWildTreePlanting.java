@@ -1,5 +1,6 @@
 package com.stardew.craft.sve.tree.wild;
 
+import com.stardew.craft.block.terrain.TerrainSoils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -25,7 +26,7 @@ public final class SveWildTreePlanting {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            level.setBlock(placePos, sapling, Block.UPDATE_ALL);
+            if (!level.setBlock(placePos, sapling, Block.UPDATE_ALL)) return InteractionResult.FAIL;
             level.playSound(null, placePos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.9F, 1.0F);
             if (context.getPlayer() == null || !context.getPlayer().isCreative()) {
                 context.getItemInHand().shrink(1);
@@ -35,7 +36,8 @@ public final class SveWildTreePlanting {
     }
 
     public static boolean isPlantableGround(BlockState ground) {
-        return !(ground.getBlock() instanceof FarmBlock)
+        return TerrainSoils.treeSeedGround(ground)
+                || !(ground.getBlock() instanceof FarmBlock)
                 && (ground.is(BlockTags.DIRT) || ground.is(Blocks.GRASS_BLOCK));
     }
 

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/chocolate_truffle_bar"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/chocolate_truffle_bar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/chocolate_truffle_bar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/chocolate_truffle_bar",
+      "y": 270
+    }
+  }
+}

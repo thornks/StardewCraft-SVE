@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 
+import java.util.function.IntPredicate;
+
 public final class SveFruitTreeRules {
     private SveFruitTreeRules() {
     }
@@ -17,8 +19,8 @@ public final class SveFruitTreeRules {
     }
 
     public static boolean canPlantSapling(LevelReader level, BlockPos lowerPos) {
-        return FruitTreeRules.canPlantSapling(level, lowerPos)
-                && !isTooCloseToSveTree(level, lowerPos);
+        // The host queries registered addon trees as part of its spacing test.
+        return FruitTreeRules.canPlantSapling(level, lowerPos);
     }
 
     public static boolean isGrowthBlocked(LevelReader level, BlockPos lowerPos) {
@@ -36,12 +38,11 @@ public final class SveFruitTreeRules {
 
     public static boolean canFruitOnSeason(Level level, BlockPos pos, SveFruitTreeType type,
                                            StardewTreeData data, int season) {
-        if (level.isClientSide()) {
-            return true;
-        }
-        if (SeasonLocationRules.seedsIgnoreSeasonsHere(level, pos)) {
-            return true;
-        }
+        return level.isClientSide() || SeasonLocationRules.seedsIgnoreSeasonsHere(level, pos)
+                || bearsIn(type, data, season);
+    }
+
+    static boolean bearsIn(SveFruitTreeType type, StardewTreeData data, int season) {
         if (data == null || data.fruitSeasons().isEmpty()) {
             return season == type.fruitSeason();
         }
@@ -55,25 +56,46 @@ public final class SveFruitTreeRules {
         return data.fruitSeasons().stream().anyMatch(currentSeason::equalsIgnoreCase);
     }
 
-    private static boolean isTooCloseToSveTree(LevelReader level, BlockPos lowerPos) {
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (dx == 0 && dz == 0) {
-                    continue;
-                }
-                BlockPos check = lowerPos.offset(dx, 0, dz);
-                if (isSveTreeAt(level.getBlockState(check))
-                        || isSveTreeAt(level.getBlockState(check.above()))
-                        || isSveTreeAt(level.getBlockState(check.below()))) {
-                    return true;
-                }
+    // Count season spans, not ticks or individual days. Even a years-old save needs at most
+    // four full-season queries and five partial ones. The first day is inclusive.
+    static int productionDays(int firstDay, int days, IntPredicate inSeason) {
+        int years = days / 112;
+        int result = 0;
+        if (years > 0) {
+            for (int season = 0; season < 4; season++) {
+                if (inSeason.test(season)) result += 28 * years;
             }
         }
-        return false;
+        int remaining = days % 112;
+        while (remaining > 0) {
+            int span = Math.min(remaining, 28 - Math.floorMod(firstDay - 1, 28));
+            if (inSeason.test(seasonOfAbsoluteDay(firstDay))) result += span;
+            remaining -= span;
+            firstDay += span;
+        }
+        return result;
     }
 
-    private static boolean isSveTreeAt(net.minecraft.world.level.block.state.BlockState state) {
-        return state.getBlock() instanceof SveFruitTreeBlock
-                || state.getBlock() instanceof SveFruitTreeSaplingBlock;
+    record Stock(int count, int lightningDays) {
+        static final int RECOVERY_DAYS = 4;
+
+        Stock advance(int firstDay, int days, boolean evergreen, IntPredicate inSeason,
+                      int daily, int capacity) {
+            if (days <= 0) return this;
+            int stored = count;
+            int remaining = Math.max(0, lightningDays - days);
+            if (lightningDays > 0 && remaining == 0) {
+                // On the recovery morning unpicked coal disappears BEFORE normal fruit grows.
+                stored = 0;
+                firstDay += lightningDays - 1;
+                days -= lightningDays - 1;
+            }
+            if (stored < capacity && daily > 0) {
+                int productive = evergreen ? days : productionDays(firstDay, days,
+                        season -> remaining > 0 && season != 3 || inSeason.test(season));
+                stored = (int) Math.min(capacity, stored + (long) productive * daily);
+            }
+            return new Stock(stored, remaining);
+        }
     }
 }

@@ -1,0 +1,38 @@
+{
+    "npc":  "stardewcraft:krobus",
+    "priority":  1000,
+    "required":  false,
+    "add":  {
+                "disliked":  [
+                                 "stardewcraftsve:swamp_essence",
+                                 "stardewcraftsve:sludge",
+                                 "stardewcraftsve:gold_carrot",
+                                 "stardewcraftsve:slime_berry",
+                                 "stardewcraftsve:radioactive_bass",
+                                 "stardewcraftsve:monster_mushroom",
+                                 "stardewcraftsve:monster_fruit"
+                             ],
+                "neutral":  [
+                                "stardewcraftsve:stamina_capsule",
+                                "stardewcraftsve:sports_drink",
+                                "stardewcraftsve:seaweed_salad",
+                                "stardewcraftsve:mushroom_colony",
+                                "stardewcraftsve:flower_cookie",
+                                "stardewcraftsve:dulse_seaweed"
+                            ],
+                "loved":  [
+                              "stardewcraftsve:stone_of_yoba",
+                              "stardewcraftsve:golden_goose_egg",
+                              "stardewcraftsve:prismatic_pop",
+                              "stardewcraftsve:void_soul",
+                              "stardewcraftsve:void_shard",
+                              "stardewcraftsve:void_salmon_sushi",
+                              "stardewcraftsve:void_root",
+                              "stardewcraftsve:void_pebble",
+                              "stardewcraftsve:void_delight",
+                              "stardewcraftsve:swirl_stone",
+                              "stardewcraftsve:poison_mushroom",
+                              "stardewcraftsve:meteor_carp"
+                          ]
+            }
+}

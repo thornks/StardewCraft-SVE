@@ -19,10 +19,6 @@ repositories {
         url = 'https://maven.blamejared.com/'
     }
     maven {
-        name = 'GeckoLib'
-        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-    }
-    maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
     }
@@ -30,9 +26,12 @@ repositories {
 
 def configuredStardewCraftJar = providers.gradleProperty('stardewcraft_jar')
         .orElse(providers.environmentVariable('STARDEWCRAFT_JAR'))
+        .getOrElse('')
 def defaultStardewCraftJar = layout.projectDirectory
         .file("../stardewcraft-${stardewcraft_version}.jar").asFile.absolutePath
-def stardewCraftJar = file(configuredStardewCraftJar.getOrElse(defaultStardewCraftJar))
+def stardewCraftJar = file(configuredStardewCraftJar.trim().isEmpty()
+        ? defaultStardewCraftJar
+        : configuredStardewCraftJar)
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
@@ -42,8 +41,6 @@ dependencies {
     testRuntimeOnly files(stardewCraftJar)
 
     compileOnly "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
-    compileOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"
-    runtimeOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"
     compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
     runtimeOnly "maven.modrinth:jade:${jade_version}+neoforge"
 }
@@ -52,6 +49,10 @@ runs {
     server {
         server()
         arguments.add 'nogui'
+        modSource sourceSets.main
+    }
+    client {
+        client()
         modSource sourceSets.main
     }
 }
@@ -71,8 +72,9 @@ tasks.withType(AbstractArchiveTask).configureEach {
 
 tasks.named('processResources', ProcessResources) {
     inputs.property 'mod_version', project.version
+    inputs.property 'stardewcraft_version', stardewcraft_version
     filesMatching('META-INF/neoforge.mods.toml') {
-        expand mod_version: project.version
+        expand mod_version: project.version, stardewcraft_version: stardewcraft_version
     }
 }
 
@@ -86,7 +88,7 @@ tasks.register('verifyStardewCraftDependency') {
                     "Missing StardewCraft dependency: ${stardewCraftJar}. " +
                     'Set -Pstardewcraft_jar=<path> or STARDEWCRAFT_JAR.')
         }
-        if (!configuredStardewCraftJar.isPresent()) {
+        if (configuredStardewCraftJar.trim().isEmpty()) {
             def digest = java.security.MessageDigest.getInstance('SHA-256')
             stardewCraftJar.withInputStream { input ->
                 byte[] buffer = new byte[8192]
@@ -150,7 +152,6 @@ tasks.register('releaseBundle') {
                         "stardewcraft_source_commit=${stardewcraft_source_commit}",
                         "stardewcraft_dependency_sha256=${stardewHash}",
                         "jei_version=${jei_version}",
-                        "geckolib_version=${geckolib_version}",
                         "jade_version=${jade_version}",
                         'java_version=21',
                         "gradle_version=${gradle.gradleVersion}"
@@ -166,6 +167,14 @@ tasks.register('animalRegressionTest', JavaExec) {
     mainClass = 'com.stardew.craft.sve.animal.SveAnimalRulesTest'
 }
 
+tasks.register('livestockCompatibilityRegressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Decodes SVE goose/camel farm-animal data through the 0.6 livestock runtime contract.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.stardew.craft.sve.SveLivestockCompatibilityTest'
+}
+
 tasks.register('animalProductRegressionTest', JavaExec) {
     group = 'verification'
     description = 'Runs the SVE animal-product machine and metadata regression suite.'
@@ -179,6 +188,7 @@ tasks.register('bundleRegressionTest', JavaExec) {
     description = 'Runs the SVE community-center catalog regression suite.'
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
+    systemProperty 'sve.test.hostJar', stardewCraftJar.absolutePath
     mainClass = 'com.stardew.craft.sve.SveBundleRegressionTest'
 }
 
@@ -188,6 +198,14 @@ tasks.register('treeRegressionTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.stardew.craft.sve.tree.SveTreeRulesTest'
+}
+
+tasks.register('blockModelRegressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks tree, machine, fish and forage models, animations, atlases and Java sapling exports.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.stardew.craft.sve.SveBlockModelRegressionTest'
 }
 
 tasks.register('fishPondRegressionTest', JavaExec) {
@@ -236,6 +254,22 @@ tasks.register('mixinConfigRegressionTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.stardew.craft.sve.SveMixinConfigTest'
+}
+
+tasks.register('mixinTargetRegressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Resolves every SVE Mixin shadow/injection target against the pinned host jar.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.stardew.craft.sve.SveMixinTargetTest'
+}
+tasks.register('hostCompatibilityRegressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Locks the host-version compatibility fixes for NPC data, shop overrides and taste namespaces.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.stardew.craft.sve.SveHostCompatibilityRegressionTest'
+    systemProperty 'sve.test.hostJar', stardewCraftJar.absolutePath
 }
 
 tasks.register('debugSeasonRegressionTest', JavaExec) {
@@ -310,6 +344,14 @@ tasks.register('weaponRegressionTest', JavaExec) {
     mainClass = 'com.stardew.craft.sve.SveWeaponRegressionTest'
 }
 
+tasks.register('weaponVisualRegressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks SVE weapon geometry, painted UVs, motion and both handedness/skin grip rigs.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.stardew.craft.sve.client.weapon.SveWeaponVisualTest'
+}
+
 tasks.register('updateCheckerRegressionTest', JavaExec) {
     group = 'verification'
     description = 'Runs the CurseForge update filtering and prompt-state regression suite.'
@@ -320,15 +362,19 @@ tasks.register('updateCheckerRegressionTest', JavaExec) {
 
 tasks.named('check') {
     dependsOn animalRegressionTest
+    dependsOn livestockCompatibilityRegressionTest
     dependsOn animalProductRegressionTest
     dependsOn bundleRegressionTest
     dependsOn treeRegressionTest
+    dependsOn blockModelRegressionTest
     dependsOn fishPondRegressionTest
     dependsOn fishingRegressionTest
     dependsOn objectMetadataRegressionTest
     dependsOn contentAcquisitionRegressionTest
     dependsOn cropForageRegressionTest
     dependsOn mixinConfigRegressionTest
+    dependsOn mixinTargetRegressionTest
+    dependsOn hostCompatibilityRegressionTest
     dependsOn debugSeasonRegressionTest
     dependsOn kegRegressionTest
     dependsOn preservesRegressionTest
@@ -338,5 +384,6 @@ tasks.named('check') {
     dependsOn shopRegressionTest
     dependsOn consumableRegressionTest
     dependsOn weaponRegressionTest
+    dependsOn weaponVisualRegressionTest
     dependsOn updateCheckerRegressionTest
 }

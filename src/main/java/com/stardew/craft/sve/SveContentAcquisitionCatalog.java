@@ -123,9 +123,9 @@ public final class SveContentAcquisitionCatalog {
                 "void_mayo_sandwich", "super_joja_cola", "super_starfruit");
         exclude(exclusions, ExclusionType.PLANNED_CONTENT,
                 "Requires an SVE map, monster, or resource zone that is not ported",
-                "green_mushroom", "mega_purple_mushroom", "sea_sponge",
+                "green_mushroom", "mega_purple_mushroom",
                 "sludge", "supernatural_goo", "swamp_crab", "swamp_essence", "swamp_flower",
-                "smoked_sea_sponge", "smoked_swamp_crab",
+                "smoked_swamp_crab",
                 "void_shard", "void_soul", "rusty_blade", "gold_slime_egg",
                 "bombardier_elixir", "marsh_tonic",
                 "diamond_wand", "heavy_shield", "monster_splitter");
@@ -141,21 +141,6 @@ public final class SveContentAcquisitionCatalog {
                 java.util.Arrays.stream(mapLockedFish)
                         .map(path -> "smoked_" + path)
                         .toArray(String[]::new));
-        String[] gingerIslandLockedFish = {
-                "baby_lunaloo", "barred_knifejaw", "blue_tang", "clownfish",
-                "ocean_sunfish", "seahorse", "shark", "viper_eel"
-        };
-        exclude(exclusions, ExclusionType.PLANNED_CONTENT,
-                "Only available in a registered but currently inaccessible Ginger Island area",
-                gingerIslandLockedFish);
-        exclude(exclusions, ExclusionType.PLANNED_CONTENT,
-                "Source fish is only available in an inaccessible Ginger Island area",
-                java.util.Arrays.stream(gingerIslandLockedFish)
-                        .map(path -> "smoked_" + path)
-                        .toArray(String[]::new));
-        exclude(exclusions, ExclusionType.PLANNED_CONTENT,
-                "Only produced by a fish pond whose source fish is Ginger Island-locked",
-                "shark_tooth", "fireworks_red", "fireworks_purple", "fireworks_green");
         exclude(exclusions, ExclusionType.PLANNED_CONTENT,
                 "Requires an unported SVE quest, event, or special interaction",
                 "dewdrop_berry", "honey_jar", "golden_key", "mermaid_bracelet", "tree_coin",

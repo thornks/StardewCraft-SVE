@@ -1,8 +1,1 @@
-{
-  "render_type": "minecraft:cutout",
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "stardewcraftsve:block/tree/fruit/sapling/persimmon_sapling_stage0_top",
-    "particle": "stardewcraftsve:block/tree/fruit/sapling/persimmon_sapling_stage0_top"
-  }
-}
+{"parent":"minecraft:block/block","render_type":"minecraft:cutout","ambientocclusion":false,"textures":{"particle":"stardewcraftsve:block/tree/fruit/persimmon_tree_particle","crop":"stardewcraftsve:block/tree/fruit/sapling/persimmon_sapling"},"elements":[]}

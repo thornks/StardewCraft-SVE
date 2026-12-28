@@ -3,7 +3,7 @@ package com.stardew.craft.sve;
 import com.mojang.brigadier.context.CommandContext;
 import com.stardew.craft.block.ModBlocks;
 import com.stardew.craft.block.utility.TapperBlock;
-import com.stardew.craft.core.ModDimensions;
+import com.stardew.craft.sve.tree.SveSaplingSchedule;
 import com.stardew.craft.sve.tree.SveFruitTreeBlock;
 import com.stardew.craft.sve.tree.SveFruitTreeBlockEntity;
 import com.stardew.craft.sve.tree.SveFruitTreeExtensionBlock;
@@ -43,14 +43,12 @@ public final class SveTreeAudit {
 
     public static int run(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        ServerLevel level = source.getServer().getLevel(ModDimensions.STARDEW_VALLEY);
-        if (level == null) {
-            source.sendFailure(net.minecraft.network.chat.Component.literal(
-                    "Stardew Valley dimension is not loaded"));
-            return 0;
+        Audit audit = new Audit();
+        for (ServerLevel level : source.getServer().getAllLevels()) {
+            if (!SveSaplingSchedule.supports(level.dimension())) continue;
+            auditSavedSaplings(level, audit);
+            scanLoadedPlayerAreas(level, audit);
         }
-
-        Audit audit = audit(level);
         ChatFormatting color = audit.errors == 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
         source.sendSuccess(() -> net.minecraft.network.chat.Component.literal(
                 "SVE tree audit: fruit_saplings=" + audit.fruitSaplings
@@ -78,13 +76,6 @@ public final class SveTreeAudit {
         return audit.errors == 0 ? 1 : 0;
     }
 
-    public static Audit audit(ServerLevel level) {
-        Audit audit = new Audit();
-        auditSavedSaplings(level, audit);
-        scanLoadedPlayerAreas(level, audit);
-        return audit;
-    }
-
     private static void auditSavedSaplings(ServerLevel level, Audit audit) {
         SveFruitTreeGrowthManager fruitManager = SveFruitTreeGrowthManager.get(level);
         for (SveFruitTreeGrowthManager.SaplingSnapshot snapshot : fruitManager.snapshots()) {
@@ -93,35 +84,35 @@ public final class SveTreeAudit {
             BlockPos pos = snapshot.pos().pos();
             if (snapshot.daysRemaining() < 0
                     || snapshot.daysRemaining() > SveFruitTreeType.DAYS_TO_MATURE) {
-                audit.error("Fruit sapling " + format(pos) + " has invalid days remaining "
+                audit.error("Fruit sapling " + format(level, pos) + " has invalid days remaining "
                         + snapshot.daysRemaining());
             }
             if (!level.isLoaded(pos)) {
-                audit.warning("Fruit sapling " + format(pos) + " is in an unloaded chunk; skipped world check");
+                audit.warning("Fruit sapling " + format(level, pos) + " is in an unloaded chunk; skipped world check");
                 continue;
             }
             BlockState state = level.getBlockState(pos);
             if (!(state.getBlock() instanceof SveFruitTreeSaplingBlock sapling)) {
-                audit.error("Fruit sapling entry " + format(pos) + " is not a sapling block");
+                audit.error("Fruit sapling entry " + format(level, pos) + " is not a sapling block");
                 continue;
             }
             if (sapling.getType() != snapshot.type()) {
-                audit.error("Fruit sapling " + format(pos) + " type mismatch: data="
+                audit.error("Fruit sapling " + format(level, pos) + " type mismatch: data="
                         + snapshot.type().id() + ", block=" + sapling.getType().id());
             }
             if (state.getValue(SveFruitTreeSaplingBlock.HALF) != DoubleBlockHalf.LOWER) {
-                audit.error("Fruit sapling entry " + format(pos) + " is not the lower half");
+                audit.error("Fruit sapling entry " + format(level, pos) + " is not the lower half");
             }
             int expectedStage = snapshot.type().visualStageFromDaysRemaining(snapshot.daysRemaining());
             if (state.getValue(SveFruitTreeSaplingBlock.AGE) != expectedStage) {
-                audit.warning("Fruit sapling " + format(pos) + " visual stage "
+                audit.warning("Fruit sapling " + format(level, pos) + " visual stage "
                         + state.getValue(SveFruitTreeSaplingBlock.AGE) + ", expected " + expectedStage);
             }
             BlockState upper = level.getBlockState(pos.above());
             if (!(upper.getBlock() instanceof SveFruitTreeSaplingBlock)
                     || upper.getValue(SveFruitTreeSaplingBlock.HALF) != DoubleBlockHalf.UPPER
                     || upper.getValue(SveFruitTreeSaplingBlock.AGE) != state.getValue(SveFruitTreeSaplingBlock.AGE)) {
-                audit.error("Fruit sapling " + format(pos) + " is missing a matching upper half");
+                audit.error("Fruit sapling " + format(level, pos) + " is missing a matching upper half");
             }
         }
 
@@ -131,24 +122,24 @@ public final class SveTreeAudit {
             audit.wildSaplings++;
             BlockPos pos = snapshot.pos().pos();
             if (snapshot.stage() < 0 || snapshot.stage() > SveWildTreeGrowthManager.MATURE_STAGE) {
-                audit.error("Wild sapling " + format(pos) + " has invalid stage " + snapshot.stage());
+                audit.error("Wild sapling " + format(level, pos) + " has invalid stage " + snapshot.stage());
             }
             if (!level.isLoaded(pos)) {
-                audit.warning("Wild sapling " + format(pos) + " is in an unloaded chunk; skipped world check");
+                audit.warning("Wild sapling " + format(level, pos) + " is in an unloaded chunk; skipped world check");
                 continue;
             }
             BlockState state = level.getBlockState(pos);
             if (!(state.getBlock() instanceof SveWildTreeSaplingBlock sapling)) {
-                audit.error("Wild sapling entry " + format(pos) + " is not a sapling block");
+                audit.error("Wild sapling entry " + format(level, pos) + " is not a sapling block");
                 continue;
             }
             if (sapling.getType() != snapshot.type()) {
-                audit.error("Wild sapling " + format(pos) + " type mismatch: data="
+                audit.error("Wild sapling " + format(level, pos) + " type mismatch: data="
                         + snapshot.type().id() + ", block=" + sapling.getType().id());
             }
             int expectedStage = Math.min(SveWildTreeGrowthManager.MATURE_STAGE - 1, snapshot.stage());
             if (state.getValue(SveWildTreeSaplingBlock.STAGE) != expectedStage) {
-                audit.warning("Wild sapling " + format(pos) + " visual stage "
+                audit.warning("Wild sapling " + format(level, pos) + " visual stage "
                         + state.getValue(SveWildTreeSaplingBlock.STAGE) + ", expected " + expectedStage);
             }
         }
@@ -181,18 +172,18 @@ public final class SveTreeAudit {
         if (state.getBlock() instanceof SveFruitTreeBlock tree) {
             audit.loadedBlocks++;
             if (level.getBlockEntity(pos) == null) {
-                audit.error("Fruit tree " + format(pos) + " is missing its block entity");
+                audit.error("Fruit tree " + format(level, pos) + " is missing its block entity");
             }
             for (int y = 1; y <= tree.getType().trunkTopY(); y++) {
                 BlockState extension = level.getBlockState(pos.above(y));
                 if (!(extension.getBlock() instanceof SveFruitTreeExtensionBlock part)
                         || part.getType() != tree.getType()) {
-                    audit.warning("Fruit tree " + format(pos) + " is missing extension at y+" + y);
+                    audit.warning("Fruit tree " + format(level, pos) + " is missing extension at y+" + y);
                 }
             }
         } else if (state.getBlock() instanceof SveFruitTreeExtensionBlock extension
                 && SveFruitTreeBlock.findRoot(level, pos, extension.getType()) == null) {
-            audit.warning("Orphan fruit tree extension at " + format(pos));
+            audit.warning("Orphan fruit tree extension at " + format(level, pos));
         } else if (state.getBlock() instanceof SveWildTreeBlock tree) {
             audit.loadedBlocks++;
             if (!state.getValue(SveWildTreeBlock.STUMP)) {
@@ -200,16 +191,16 @@ public final class SveTreeAudit {
                     BlockState extension = level.getBlockState(pos.above(y));
                     if (!(extension.getBlock() instanceof SveWildTreeExtensionBlock part)
                             || part.getType() != tree.getType()) {
-                        audit.warning("Wild tree " + format(pos) + " is missing extension at y+" + y);
+                        audit.warning("Wild tree " + format(level, pos) + " is missing extension at y+" + y);
                     }
                 }
             }
             if (level.getBlockEntity(pos) == null) {
-                audit.error("Wild tree " + format(pos) + " is missing its block entity");
+                audit.error("Wild tree " + format(level, pos) + " is missing its block entity");
             }
         } else if (state.getBlock() instanceof SveWildTreeExtensionBlock extension
                 && SveWildTreeBlock.findRoot(level, pos, extension.getType()) == null) {
-            audit.warning("Orphan wild tree extension at " + format(pos));
+            audit.warning("Orphan wild tree extension at " + format(level, pos));
         } else if (state.is(ModBlocks.TAPPER.get())) {
             inspectTapper(level, pos, state, audit);
         }
@@ -218,19 +209,20 @@ public final class SveTreeAudit {
     private static void inspectTapper(ServerLevel level, BlockPos pos, BlockState state, Audit audit) {
         if (!state.hasProperty(TapperBlock.FACING)) return;
         BlockPos support = pos.relative(state.getValue(TapperBlock.FACING));
+        if (!level.isLoaded(support)) return;
         BlockState supportState = level.getBlockState(support);
         if (supportState.getBlock() instanceof SveWildTreeBlock tree
                 && SveWildTreeBlock.findRoot(level, support, tree.getType()) == null) {
-            audit.warning("Tapper " + format(pos) + " is attached to an invalid SVE tree root");
+            audit.warning("Tapper " + format(level, pos) + " is attached to an invalid SVE tree root");
         }
         if (supportState.getBlock() instanceof SveWildTreeExtensionBlock extension
                 && SveWildTreeBlock.findRoot(level, support, extension.getType()) == null) {
-            audit.warning("Tapper " + format(pos) + " is attached to an orphan SVE extension");
+            audit.warning("Tapper " + format(level, pos) + " is attached to an orphan SVE extension");
         }
     }
 
-    private static String format(BlockPos pos) {
-        return "(" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + ")";
+    private static String format(ServerLevel level, BlockPos pos) {
+        return level.dimension().location() + " (" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + ")";
     }
 
     public static final class Audit {

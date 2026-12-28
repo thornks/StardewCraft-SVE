@@ -4,6 +4,22 @@
   "owner_dialogue": "stardewcraft.shop.carpenter.dialogue",
   "entries": [
     {
+      "item": "stardewcraft:ginger_basic_window",
+      "price": 300
+    },
+    {
+      "item": "stardewcraft:small_window",
+      "price": 300
+    },
+    {
+      "item": "stardewcraft:wall_calendar",
+      "price": 2000
+    },
+    {
+      "item": "stardewcraft:telephone",
+      "price": 2000
+    },
+    {
       "item": "stardewcraft:wood_normal",
       "price": 10
     },
@@ -28,21 +44,96 @@
       "price": 2
     },
     {
+      "item": "stardewcraft:cinema_traffic_cone",
+      "price": 250
+    },
+    {
       "item": "stardewcraft:bed_1",
-      "price": 100
+      "price": 500
     },
     {
       "item": "stardewcraft:bed_2",
+      "price": 2000,
+      "available_when": [
+        {
+          "type": "stardewcraft:farmhouse_tier",
+          "data": 1
+        }
+      ]
+    },
+    {
+      "item": "stardewcraft:child_bed",
+      "price": 2000,
+      "available_when": [
+        {
+          "type": "stardewcraft:farmhouse_tier",
+          "data": 2
+        }
+      ]
+    },
+    {
+      "item": "stardewcraft:deluxe_red_double_bed",
       "price": 6000,
-      "mail_flag": "robinDeluxeBed"
+      "available_when": [
+        {
+          "type": "stardewcraft:seen_event",
+          "data": {
+            "id": "special_order_robin_deluxe_bed"
+          }
+        }
+      ]
+    },
+    {
+      "item": "stardewcraft:blue_pinstripe_bed",
+      "price": 500,
+      "available_when": [
+        {
+          "type": "stardewcraft:prizes_claimed",
+          "data": 6
+        }
+      ]
+    },
+    {
+      "item": "stardewcraft:blue_pinstripe_double_bed",
+      "price": 500,
+      "available_when": [
+        {
+          "type": "stardewcraft:prizes_claimed",
+          "data": 6
+        },
+        {
+          "type": "stardewcraft:farmhouse_tier",
+          "data": 1
+        }
+      ]
     },
     {
       "item": "stardewcraft:chair_1",
-      "price": 50
+      "price": 350,
+      "day_of_week": 0
     },
     {
       "item": "stardewcraft:oak_table",
-      "price": 100
+      "price": 750,
+      "day_of_week": 0
+    },
+    {
+      "item": "stardewcraft:budget_tv",
+      "price": 750
+    },
+    {
+      "item": "stardewcraft:tv_1",
+      "price": 700
+    },
+    {
+      "item": "stardewcraft:tv_2",
+      "price": 4500,
+      "available_when": [
+        {
+          "type": "stardewcraft:farmhouse_tier",
+          "data": 1
+        }
+      ]
     },
     {
       "item": "stardewcraft:light_1",
@@ -70,7 +161,9 @@
     },
     {
       "item": "stardewcraft:shipping_bin",
-      "price": 2500
+      "price": 250,
+      "trade_item": "stardewcraft:wood_normal",
+      "trade_item_count": 150
     },
     {
       "item": "stardewcraft:incubator",
@@ -97,8 +190,106 @@
       "price": 250
     },
     {
+      "item": "stardewcraft:oak_dresser",
+      "price": 5000,
+      "day_of_week": 0
+    },
+    {
+      "item": "stardewcraft:oak_dresser",
+      "price": 5000,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:walnut_bench",
+      "price": 750,
+      "day_of_week": 0
+    },
+    {
+      "item": "stardewcraft:walnut_bench",
+      "price": 750,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:walnut_bench",
+      "price": 750,
+      "day_of_week": 2
+    },
+    {
+      "item": "stardewcraft:walnut_table",
+      "price": 750,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:stone_fireplace",
+      "price": 1500
+    },
+    {
+      "item": "stardewcraft:fireplace_large",
+      "price": 1000
+    },
+    {
+      "item": "stardewcraft:ginger_stove_fireplace",
+      "price": 3000
+    },
+    {
+      "item": "stardewcraft:oak_end_table",
+      "price": 500,
+      "day_of_week": 0
+    },
+    {
+      "item": "stardewcraft:oak_end_table",
+      "price": 500,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:walnut_chair",
+      "price": 350,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:chair_1",
+      "price": 350,
+      "day_of_week": 2
+    },
+    {
+      "item": "stardewcraft:dresser_2",
+      "price": 5000,
+      "day_of_week": 2
+    },
+    {
+      "item": "stardewcraft:oak_table",
+      "price": 750,
+      "day_of_week": 2
+    },
+    {
+      "item": "stardewcraft:oak_end_table",
+      "price": 500,
+      "day_of_week": 2
+    },
+    {
+      "item": "stardewcraft:oak_tea_table",
+      "price": 750,
+      "day_of_week": 0
+    },
+    {
+      "item": "stardewcraft:oak_tea_table",
+      "price": 750,
+      "day_of_week": 1
+    },
+    {
+      "item": "stardewcraft:oak_tea_table",
+      "price": 750,
+      "day_of_week": 2
+    },
+    {
       "item": "stardewcraft:furniture_catalogue",
-      "price": 200000
+      "price": 200000,
+      "available_when": [
+        {
+          "type": "stardewcraft:farmhouse_tier",
+          "data": 1
+        }
+      ]
     },
     {
       "item": "stardewcraft:paintbrush"
@@ -108,8 +299,74 @@
       "price": 500
     },
     {
+      "item": "stardewcraft:template_workbench",
+      "price": 500
+    },
+    {
       "item": "stardewcraft:stone_workbench",
       "price": 500
+    },
+    {
+      "item": "recipe:stardewcraft:wood_floor",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:rustic_plank_floor",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:stone_floor",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:brick_floor",
+      "price": 500,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:stone_walkway_floor",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:stepping_stone_path",
+      "price": 100,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:straw_floor",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:crystal_path",
+      "price": 200,
+      "stock": 1
+    },
+    {
+      "item": "recipe:stardewcraft:big_chest",
+      "price": 5000,
+      "stock": 1
+    },
+    {
+      "item": "stardewcraft:wood_chipper",
+      "price": 1000,
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "item": "stardewcraft:wood_chipper",
+      "price": 1000,
+      "seasons": [
+        0,
+        1,
+        2
+      ],
+      "min_year": 2
     },
     {
       "item": "recipe:stardewcraftsve:small_hardwood_fence",

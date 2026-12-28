@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/prismatic_pop"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/prismatic_pop",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/prismatic_pop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/prismatic_pop",
+      "y": 270
+    }
+  }
+}

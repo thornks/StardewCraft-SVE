@@ -1,6 +1,9 @@
 package com.stardew.craft.sve;
 
 import com.stardew.craft.api.v1.world.StardewForageZoneDefinition;
+import com.stardew.craft.manager.ForageSpawnService;
+import com.stardew.craft.manager.SecretWoodsAccessManager;
+import com.stardew.craft.time.StardewTimeManager;
 import com.stardew.craft.world.data.ForageZoneData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,10 +17,64 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.List;
+import java.util.function.IntSupplier;
 
-/** Debug placement helper backed by StardewCraft's reloadable forage zones. */
+/** Natural spawns use the host's day ledger; only the debug wand places blocks directly. */
 public final class SveForageSpawnService {
+    // The host passes the zone to the scan, but not to the per-column counter.
+    private static final ThreadLocal<Boolean> COUNT_SVE = new ThreadLocal<>();
+
     private SveForageSpawnService() {}
+
+    public static int countInZone(String name, IntSupplier scan) {
+        Boolean sve = switch (name) {
+            case "stardewcraftsve:beach", "stardewcraftsve:mountain", "stardewcraftsve:forest",
+                    "stardewcraftsve:secret_woods" -> Boolean.TRUE;
+            case "stardewcraft:beach", "stardewcraft:mountain", "stardewcraft:forest",
+                    "stardewcraft:secret_woods" -> Boolean.FALSE;
+            default -> null;
+        };
+        Boolean previous = COUNT_SVE.get();
+        COUNT_SVE.set(sve);
+        try {
+            return scan.getAsInt();
+        } finally {
+            if (previous == null) COUNT_SVE.remove();
+            else COUNT_SVE.set(previous);
+        }
+    }
+
+    public static boolean countsHere(Block block) {
+        Boolean sve = COUNT_SVE.get();
+        return sve == null || sve == (block instanceof SveForageBlock);
+    }
+
+    static void ensureVisitedZones(ServerLevel level) {
+        if (level.players().isEmpty()) return;
+        var time = StardewTimeManager.get();
+        if (time == null) return;
+        for (var zone : ForageZoneData.snapshot().definitions().entrySet()) {
+            ResourceLocation id = zone.getKey();
+            if (!id.getNamespace().equals(StardewcraftsveMod.MODID)) continue;
+            for (var player : level.players()) {
+                if (player.isSpectator() || !player.isAlive()) continue;
+                if (!inside(zone.getValue().areas(), player.blockPosition())) continue;
+                if (id.getPath().equals("secret_woods") && !SecretWoodsAccessManager.isUnlocked(player)) continue;
+                // Rechecks availability and loaded chunks, then skips days already settled on world update.
+                ForageSpawnService.ensureZoneSpawned(level, id, time.getCurrentSeason());
+                break;
+            }
+        }
+    }
+
+    static boolean inside(List<StardewForageZoneDefinition.Rect> areas, BlockPos pos) {
+        for (var area : areas) {
+            if (pos.getX() >= area.minX() && pos.getX() <= area.maxX()
+                    && pos.getZ() >= area.minZ() && pos.getZ() <= area.maxZ()
+                    && pos.getY() >= area.minY() && pos.getY() <= area.maxY() + 1) return true;
+        }
+        return false;
+    }
 
     public static BlockPos spawnOneForBlock(ServerLevel level, Block block) {
         ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(block);

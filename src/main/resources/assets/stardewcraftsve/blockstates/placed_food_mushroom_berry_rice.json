@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/mushroom_berry_rice"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/mushroom_berry_rice",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/mushroom_berry_rice",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/mushroom_berry_rice",
+      "y": 270
+    }
+  }
+}

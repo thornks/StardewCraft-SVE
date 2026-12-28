@@ -14,12 +14,13 @@ public final class SveAnimalRulesTest {
     private SveAnimalRulesTest() {
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws java.io.IOException {
         shopAndGrowthRulesMatchSveDesign();
         salePricesClampFriendshipAndReachExactCaps();
         camelCannotReproduce();
         definitionsDriveCompatibilityAdapters();
         incubationAndProductionRulesMatchRuntimeFlow();
+        SveAnimalMotionTest.verify();
         System.out.println("SVE animal rule regression suite passed");
     }
 

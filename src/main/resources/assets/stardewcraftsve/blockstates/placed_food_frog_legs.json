@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/frog_legs"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/frog_legs",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/frog_legs",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/frog_legs",
+      "y": 270
+    }
+  }
+}

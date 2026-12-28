@@ -40,7 +40,7 @@ public final class SveArtifactSpotSpawnService {
     }
 
     private static void spawnForDay(ServerLevel level) {
-        Block spotBlock = com.stardew.craft.block.ModBlocks.ARTIFACT_SPOT_DIRT.get();
+        Block spotBlock = com.stardew.craft.block.ModBlocks.ARTIFACT_SPOT.get();
         Block yellowDirt = com.stardew.craft.block.ModBlocks.YELLOW_DIRT.get();
         RandomSource random = level.getRandom();
 

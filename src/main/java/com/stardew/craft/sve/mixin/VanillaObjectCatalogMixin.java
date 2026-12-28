@@ -20,7 +20,7 @@ public abstract class VanillaObjectCatalogMixin {
             int collectionTab,
             CallbackInfoReturnable<List<VanillaObjectCatalog.Entry>> cir
     ) {
-        List<VanillaObjectCatalog.Entry> additions = SveCollectionCatalog.entriesForTab(collectionTab);
+        List<VanillaObjectCatalog.Entry> additions = SveCollectionCatalog.progressEntries(collectionTab);
         if (additions.isEmpty()) {
             return;
         }

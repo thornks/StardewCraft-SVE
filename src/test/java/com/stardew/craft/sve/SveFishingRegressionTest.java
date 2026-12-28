@@ -9,11 +9,13 @@ import com.stardew.craft.api.v1.fishing.StardewFishingTreasureEntry;
 import com.stardew.craft.api.v1.fishing.StardewFishingTreasurePoolDefinition;
 import com.stardew.craft.api.v1.internal.BuiltinApiTypes;
 import com.stardew.craft.fishing.data.FishingDataManager;
-import com.stardew.craft.fishing.data.SpawnFishRule;
+import com.stardew.craft.fishing.data.FishingLocationData;
+import com.stardew.craft.sve.collection.SveCollectionCatalog;
+import com.stardew.craft.api.v1.fishing.StardewFishingRuleConditions.Decision;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.biome.Biome;
 
 import java.io.IOException;
@@ -46,12 +48,6 @@ public final class SveFishingRegressionTest {
                     + "sve_rare_treasure.json");
     private static final Path LEGACY_TREASURE = Path.of(
             "src/main/resources/data/stardewcraft/fishing/fishing_treasure.json");
-    private static final Path LOCATION_MIXIN = Path.of(
-            "src/main/java/com/stardew/craft/sve/mixin/FishingLocationKeysMixin.java");
-    private static final Path INFO_MIXIN = Path.of(
-            "src/main/java/com/stardew/craft/sve/mixin/FishingInfoCategoryMixin.java");
-    private static final Path FESTIVAL_MIXIN = Path.of(
-            "src/main/java/com/stardew/craft/sve/mixin/MoonlightJelliesFishingMixin.java");
     private static final Path FESTIVAL_BLOCK_MIXIN = Path.of(
             "src/main/java/com/stardew/craft/sve/mixin/"
                     + "MoonlightJelliesFestivalFishingBlockMixin.java");
@@ -72,6 +68,7 @@ public final class SveFishingRegressionTest {
             tags("bull_trout", "is_forest_river", "is_mountain_lake"),
             tags("butterfish", "is_forest_river"),
             tags("clownfish", "is_ginger_island_ocean"),
+            tags("dulse_seaweed", "is_beach", "is_ocean"),
             tags("frog", "is_mountain_lake"),
             tags("gar", "is_forest_river"),
             tags("goldfish", "is_town_river"),
@@ -87,7 +84,7 @@ public final class SveFishingRegressionTest {
             tags("shark", "is_ginger_island_ocean"),
             tags("shiny_lunaloo", "is_ginger_island_ocean"),
             tags("snatcher_worm", "is_mutant_bug_lair"),
-            tags("starfish", "is_beach", "is_ginger_island_ocean"),
+            tags("starfish", "is_beach", "is_ocean", "is_ginger_island_ocean"),
             tags("tadpole", "is_mountain_lake"),
             tags("viper_eel", "is_ginger_island_ocean"),
             tags("void_eel", "is_witch_swamp"),
@@ -111,16 +108,17 @@ public final class SveFishingRegressionTest {
         validateRuleSet(reference, rules);
         validateFishItems(reference);
         validateLocations(rules);
+        validateProgressAndIslandWaters(rules);
+        validateFarmInheritance(rules);
         validateHost052Contract(rules);
         validateMoonlightJelliesFestival();
         validateTreasure();
-        System.out.println("SVE fishing regression suite passed: original=44, catchRules=43, "
+        System.out.println("SVE fishing regression suite passed: original=44, catchRules=" + rules.size() + ", "
                 + "locationOnly=" + LOCATION_ONLY.size());
     }
 
     private static void validateRuleSet(JsonObject reference, Map<String, JsonObject> rules) {
         Set<String> expectedRules = new LinkedHashSet<>(reference.keySet());
-        expectedRules.remove("dulse_seaweed");
         expect(rules.keySet().equals(expectedRules), "Catch rule set differs: " + rules.keySet());
 
         for (String id : expectedRules) {
@@ -130,7 +128,10 @@ public final class SveFishingRegressionTest {
                     id + " must share the base location-fish precedence");
             expect(Math.abs(decimal(actual, "chance") - 1.0) < 0.000001,
                     id + " must not duplicate the original spawn-rate roll");
-            equal(integer(actual, "difficulty"), integer(expected, "difficulty"), id + " difficulty");
+            boolean instant = expected.get("difficulty").isJsonNull();
+            equal(integer(actual, "difficulty"), instant ? 0 : integer(expected, "difficulty"), id + " difficulty");
+            equal(actual.has("skipMinigame") && actual.get("skipMinigame").getAsBoolean(),
+                    instant, id + " non-fish minigame policy");
             equal(integer(actual, "motionType"), MOTION_TYPES.get(string(expected, "behavior")),
                     id + " motion type");
             for (String field : List.of("minFishSize", "maxFishSize", "minFishingLevel", "maxDepth")) {
@@ -171,8 +172,6 @@ public final class SveFishingRegressionTest {
     }
 
     private static void validateLocations(Map<String, JsonObject> rules) throws IOException {
-        String locationMixin = Files.readString(LOCATION_MIXIN);
-        String infoMixin = Files.readString(INFO_MIXIN);
         Set<String> customLocations = new LinkedHashSet<>();
 
         for (Map.Entry<String, JsonObject> entry : rules.entrySet()) {
@@ -197,23 +196,53 @@ public final class SveFishingRegressionTest {
             }
         }
 
-        expect(locationMixin.contains("withSvePool.add(SVE_FISHING_POOL)"),
-                "SVE cross-location pool is not appended");
-        expect(locationMixin.contains("withSvePool.add(MOONLIGHT_JELLIES_POOL)"),
-                "Moonlight Jellies pool is not appended");
+        List<String> previous = List.of("Default", "other:custom");
+        List<String> valley = SveFishing.locationKeys(ResourceLocation.parse("stardewcraft:stardew_valley"), previous);
+        equal(valley, List.of("Default", "other:custom", SveFishing.POOL, SveFishing.FESTIVAL),
+                "Valley keys must preserve earlier providers");
+        expect(SveFishing.locationKeys(ResourceLocation.parse("stardewcraft:stardew_valley"), valley) == null,
+                "Repeated lookup must not double the pool");
+        for (String dimension : List.of("stardew_mining", "ginger_island")) {
+            equal(SveFishing.locationKeys(ResourceLocation.parse("stardewcraft:" + dimension), previous),
+                    List.of("Default", "other:custom", SveFishing.POOL), dimension + " pool");
+        }
+        for (String dimension : List.of("minecraft:overworld", "stardewcraft:volcano_caldera", "other:ginger_island")) {
+            expect(SveFishing.locationKeys(ResourceLocation.parse(dimension), previous) == null,
+                    "SVE fish must not leak to " + dimension);
+        }
         for (String location : customLocations) {
-            expect(infoMixin.contains("location(\"" + location + "\")"),
-                    "JEI has no name mapping for " + location);
+            equal(SveFishing.translationKey("stardewcraftsve:" + location),
+                    "stardewcraftsve.jei.location." + location, "JEI location " + location);
         }
-        for (Map.Entry<String, String> entry : PRECISE_JEI_TAGS.entrySet()) {
-            expect(infoMixin.contains("tag(\"" + entry.getKey() + "\", \""
-                            + entry.getValue() + "\")"),
-                    "JEI does not preserve the precise name for " + entry.getKey());
+        PRECISE_JEI_TAGS.forEach((tag, key) -> equal(SveFishing.translationKey("#stardewcraft:" + tag),
+                "stardewcraftsve.jei.location." + key, "JEI tag " + tag));
+        expect(SveFishing.translationKey("other:pond") == null, "Leave third-party labels alone");
+    }
+
+    private static void validateProgressAndIslandWaters(Map<String, JsonObject> rules) throws IOException {
+        Set<String> required = Set.copyOf(SveCollectionCatalog.requiredPaths(1));
+        equal(required, VANILLA_TAGS.keySet(), "Catch goals must include only ported rod catches");
+        expect(required.contains("dulse_seaweed") && !SveFishData.SVE_FISH.contains("dulse_seaweed"),
+                "Dulse must be a catch, not a fish-pond or smoker input");
+        var pool = FishingLocationData.fromJson(JsonParser.parseString(Files.readString(RULES)).getAsJsonObject());
+        equal(pool.fish().size(), rules.size(), "Host parser dropped SVE rules");
+        Set<String> island = new LinkedHashSet<>();
+        for (var rule : pool.fish()) {
+            if (rule.biomeTags().contains("#stardewcraft:is_ginger_island_ocean")) {
+                island.add(rule.id());
+                expect(rule.matchesSeason("summer"), rule.id() + " cannot spawn during island summer");
+                expect(!rule.biomeTags().contains("#stardewcraft:is_ginger_island_river")
+                        && !rule.biomeTags().contains("#stardewcraft:is_ginger_island_pond"),
+                        rule.id() + " leaked into island freshwater");
+            }
         }
-        expect(!locationMixin.contains("\"stardewcraft:is_ocean\""),
-                "Broad ocean injection would leak SVE fish into normal oceans");
-        expect(!locationMixin.contains("\"stardewcraft:is_river\""),
-                "Broad river injection would leak SVE fish into normal rivers");
+        equal(island.size(), 12, "Island ocean rules, including the existing Viper Eel route");
+        for (String coast : List.of("IslandSouth", "IslandSouthEast", "IslandWest")) {
+            validateHostFishingPool("/data/stardewcraft/fishing/locations/"
+                    + coast.toLowerCase(java.util.Locale.ROOT) + ".json", coast, "#stardewcraft:is_ginger_island_ocean");
+            equal(SveFishing.locationKeys(ResourceLocation.parse("stardewcraft:ginger_island"), List.of(coast)),
+                    List.of(coast, SveFishing.POOL), coast + " must append the SVE pool once");
+        }
     }
 
     private static void validateHost052Contract(Map<String, JsonObject> rules) throws Exception {
@@ -223,12 +252,6 @@ public final class SveFishingRegressionTest {
         equal(locationResolver.getReturnType(), List.class,
                 "0.5.5 fishing location resolver return type");
 
-        Method conditionMatcher = FishingDataManager.class.getDeclaredMethod(
-                "matchesVanillaCondition",
-                ServerPlayer.class, ServerLevel.class, BlockPos.class, Holder.class,
-                SpawnFishRule.class, boolean.class);
-        equal(conditionMatcher.getReturnType(), boolean.class,
-                "0.5.5 fishing condition matcher return type");
 
         Method lookupResolver = FishingDataManager.class.getDeclaredMethod(
                 "resolveFishingLookupKeys", boolean.class, boolean.class, List.class);
@@ -239,12 +262,9 @@ public final class SveFishingRegressionTest {
         equal(lookupResolver.invoke(null, false, true, ordinaryKeys), List.of("Temp"),
                 "Ice Festival fishing must replace ordinary and SVE pools");
 
-        String jeiClass = classFileText(
-                "/com/stardew/craft/integration/jei/FishingInfoCategory.class");
-        expect(jeiClass.contains("location")
-                        && jeiClass.contains(
-                        "(Ljava/lang/String;)Lnet/minecraft/network/chat/Component;"),
-                "0.5.5 FishingInfoCategory location Mixin target changed");
+        expect(classFileText("/com/stardew/craft/integration/jei/FishingInfoCategory.class")
+                        .contains("StardewFishingLocationDisplayRegistry"),
+                "Host JEI is no longer dispatching public location providers");
 
         expect(resourceExists("/com/stardew/craft/world/MutantBugLairService.class"),
                 "0.5.5 mutant bug lair runtime is absent");
@@ -269,6 +289,54 @@ public final class SveFishingRegressionTest {
                 "void eel 0.5.5 location");
     }
 
+    private static void validateFarmInheritance(Map<String, JsonObject> rules) throws IOException {
+        Map<String, Set<String>> expected = Map.of(
+                "Forest", Set.of("bull_trout", "butterfish", "gar", "king_salmon", "minnow", "puppyfish"),
+                "Town", Set.of("goldfish", "minnow"),
+                "Mountain", Set.of("bull_trout", "frog", "minnow", "tadpole"),
+                "Beach", Set.of("dulse_seaweed", "starfish"));
+        Map<String, Set<String>> environment = Map.of(
+                "Forest", Set.of("is_forest_river"),
+                "Town", Set.of("is_freshwater", "is_town_river"),
+                "Mountain", Set.of("is_freshwater", "is_mountain_lake"),
+                "Beach", Set.of("is_ocean"));
+        for (var entry : expected.entrySet()) {
+            String location = entry.getKey();
+            List<String> base = List.of(location);
+            List<String> inherited = SveFarmFishing.extendLookupKeys(false, false, base);
+            equal(inherited, List.of(location, SveFishing.POOL), location + " inherited lookup");
+            expect(SveFarmFishing.extendLookupKeys(false, false, inherited) == inherited,
+                    location + " must append SVE only once");
+            expect(SveFarmFishing.extendLookupKeys(true, false, base) == base, "Fair pool isolation");
+            expect(SveFarmFishing.extendLookupKeys(false, true, base) == base, "Ice pool isolation");
+            Set<String> matched = new LinkedHashSet<>();
+            rules.forEach((id, rule) -> {
+                if (SveFarmFishing.matchesWater(strings(rule.getAsJsonArray("biomes")),
+                        strings(rule.getAsJsonArray("biomeTags")), biome -> false,
+                        tag -> tag.getNamespace().equals("stardewcraft")
+                                && environment.get(location).contains(tag.getPath()))) matched.add(id);
+            });
+            equal(matched, entry.getValue(), location + " inherited SVE species");
+        }
+        for (List<String> keys : List.of(List.<String>of(), List.of("Default"), List.of("Farm"),
+                List.of("fishingGame"), List.of("Temp"), List.of("IslandNorth"),
+                List.of("other:Forest"), List.of("Forest", "other:custom"))) {
+            expect(SveFarmFishing.extendLookupKeys(false, false, keys) == keys,
+                    "Do not replace explicit, standard or third-party pools " + keys);
+        }
+        expect(SveFarmFishing.matchesWater(List.of("other:water"), List.of(),
+                id -> id.toString().equals("other:water"), id -> false), "Direct biome matching");
+        expect(!SveFarmFishing.matchesWater(List.of("INVALID ID"), List.of("#INVALID TAG"),
+                id -> true, id -> true), "Malformed water IDs must fail closed");
+        expect(SveFarmFishing.matchesWater(List.of(), List.of(), id -> false, id -> false),
+                "Explicit unrestricted datapack rules retain their meaning");
+        String bridge = Files.readString(Path.of("src/main/java/com/stardew/craft/sve/mixin/FarmFishingPoolMixin.java"));
+        expect(bridge.contains("resolveFishingLookupKeys(ZZLjava/util/List;)Ljava/util/List;"),
+                "Farm adapter must run after the host's special/junk farm rolls");
+        expect(!bridge.contains("RandomSource") && !bridge.contains("setOwnerAt"),
+                "Farm adapter must not reroll fish or change farm ownership");
+    }
+
     private static void validateHostFishingPool(
             String resourcePath,
             String location,
@@ -278,8 +346,8 @@ public final class SveFishingRegressionTest {
         equal(string(data, "location"), location, location + " host pool id");
         boolean hasTag = false;
         for (JsonElement element : data.getAsJsonArray("fish")) {
-            if (strings(element.getAsJsonObject().getAsJsonArray("biomeTags"))
-                    .contains(biomeTag)) {
+            JsonArray tags = element.getAsJsonObject().getAsJsonArray("biomeTags");
+            if (tags != null && strings(tags).contains(biomeTag)) {
                 hasTag = true;
                 break;
             }
@@ -438,22 +506,11 @@ public final class SveFishingRegressionTest {
                     entry.getKey() + " festival date");
         }
 
-        String locationMixin = Files.readString(LOCATION_MIXIN);
-        String infoMixin = Files.readString(INFO_MIXIN);
-        String festivalMixin = Files.readString(FESTIVAL_MIXIN);
         String festivalBlockMixin = Files.readString(FESTIVAL_BLOCK_MIXIN);
-        expect(locationMixin.contains("stardewcraftsve:moonlight_jellies_festival"),
-                "Beach location resolver does not include the festival pool");
-        expect(locationMixin.contains("level.dimension().location().toString()"),
-                "Fishing pool injection must compare stable dimension ids");
-        expect(!locationMixin.contains("isStardewFishingDimensionPublic(level)"),
-                "Fishing pool injection must not inherit the host's identity-based dimension check");
-        expect(!locationMixin.contains("SUPPORTED_WATER_TAGS"),
-                "Cross-location pools must rely on each fish rule's own biome filter");
-        expect(infoMixin.contains("location(\"moonlight_jellies_festival\")"),
-                "JEI has no Moonlight Jellies festival location label");
-        expect(festivalMixin.contains("MoonlightJelliesFestivalService.isParticipant(player)"),
-                "Festival catches are not gated by active player participation");
+        equal(SveFishing.translationKey(SveFishing.FESTIVAL),
+                "stardewcraftsve.jei.location.moonlight_jellies_festival", "JEI festival name");
+        equal(SveFishing.festivalDecision(false), Decision.DENY, "Non-participant festival fishing");
+        equal(SveFishing.festivalDecision(true), Decision.PASS, "Retain host eligibility for participants");
         expect(festivalBlockMixin.contains("blocksFishingDuringActiveFestival"),
                 "Moonlight Jellies does not override the host festival fishing block");
         expect(festivalBlockMixin.contains("MoonlightJelliesFestivalService.isParticipant(player)"),

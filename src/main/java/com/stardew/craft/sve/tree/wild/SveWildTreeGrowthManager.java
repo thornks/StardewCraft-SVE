@@ -1,5 +1,8 @@
 package com.stardew.craft.sve.tree.wild;
 
+import com.stardew.craft.gingerisland.IslandClimate;
+import com.stardew.craft.greenhouse.GreenhouseManager;
+import com.stardew.craft.sve.tree.SveSaplingSchedule;
 import com.stardew.craft.time.StardewTimeManager;
 import com.stardew.craft.tree.WildTrees;
 import net.minecraft.core.BlockPos;
@@ -17,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,7 +86,7 @@ public final class SveWildTreeGrowthManager extends SavedData {
     public boolean isBlocked(ServerLevel level, BlockPos pos) {
         Entry entry = entry(level, pos);
         if (entry == null) return false;
-        if (StardewTimeManager.get().getCurrentSeason() == 3 && !entry.fertilized) return true;
+        if (!canGrowInSeason(level, pos, entry, StardewTimeManager.get().getCurrentSeason())) return true;
         return entry.stage >= MATURE_STAGE - 1 && !canMatureHere(level, pos, entry.type);
     }
 
@@ -96,23 +98,24 @@ public final class SveWildTreeGrowthManager extends SavedData {
         if (entry != null) processDay(level, pos, entry, StardewTimeManager.get().getCurrentSeason());
     }
 
-    public void tick(ServerLevel level) {
+    private final SveSaplingSchedule schedule = new SveSaplingSchedule();
+
+    public void tick(net.minecraft.server.MinecraftServer server) {
         int today = absoluteDay();
-        boolean changed = false;
-        for (Map.Entry<GlobalPos, Entry> mapEntry : new ArrayList<>(saplings.entrySet())) {
-            GlobalPos globalPos = mapEntry.getKey();
-            Entry entry = mapEntry.getValue();
-            if (!globalPos.dimension().equals(level.dimension()) || entry.lastProcessedDay >= today) continue;
+        schedule.tick(server, today, saplings, entry -> entry.lastProcessedDay, (level, pos, entry) -> {
             int elapsed = Math.min(1120, today - entry.lastProcessedDay);
-            if (!level.isLoaded(globalPos.pos())) continue;
             int firstDay = entry.lastProcessedDay + 1;
-            for (int offset = 0; offset < elapsed && saplings.containsKey(globalPos); offset++) {
-                processDay(level, globalPos.pos(), entry, seasonOfAbsoluteDay(firstDay + offset));
+            for (int offset = 0; offset < elapsed && saplings.get(pos) == entry; offset++) {
+                processDay(level, pos.pos(), entry, seasonOfAbsoluteDay(firstDay + offset));
             }
             entry.lastProcessedDay = today;
-            changed = true;
-        }
-        if (changed) setDirty();
+            setDirty();
+        });
+    }
+
+    private static boolean canGrowInSeason(ServerLevel level, BlockPos pos, Entry entry, int season) {
+        return entry.fertilized || IslandClimate.seasonAt(level, pos, season) != 3
+                || GreenhouseManager.isInGreenhouseInterior(level, pos);
     }
 
     private void processDay(ServerLevel level, BlockPos pos, Entry entry, int season) {
@@ -126,7 +129,7 @@ public final class SveWildTreeGrowthManager extends SavedData {
             tryMature(level, pos, entry.type);
             return;
         }
-        if (season == 3 && !entry.fertilized) return;
+        if (!canGrowInSeason(level, pos, entry, season)) return;
         if (entry.stage >= MATURE_STAGE - 1 && !canMatureHere(level, pos, entry.type)) return;
         float chance = entry.fertilized
                 ? SveWildTreeType.FERTILIZED_GROWTH_CHANCE : SveWildTreeType.GROWTH_CHANCE;
@@ -154,7 +157,7 @@ public final class SveWildTreeGrowthManager extends SavedData {
                 if (dx == 0 && dz == 0) continue;
                 BlockState nearby = level.getBlockState(pos.offset(dx, 0, dz));
                 if (nearby.getBlock() instanceof SveWildTreeBlock
-                        || WildTrees.findByTrunk0(nearby) != null
+                        || WildTrees.findByModernPart(nearby) != null
                         || WildTrees.findByModernRoot(nearby) != null) return false;
             }
         }
@@ -166,6 +169,7 @@ public final class SveWildTreeGrowthManager extends SavedData {
         int dz = Mth.nextInt(level.random, -3, 3);
         if (dx == 0 && dz == 0) return false;
         BlockPos target = root.offset(dx, 0, dz);
+        if (!level.isLoaded(target)) return false;
         if (!SveWildTreePlanting.isPlantableGround(level.getBlockState(target.below()))) return false;
         BlockState sapling = type.saplingBlock().defaultBlockState();
         if (!level.getBlockState(target).canBeReplaced() || !sapling.canSurvive(level, target)) return false;
@@ -220,8 +224,7 @@ public final class SveWildTreeGrowthManager extends SavedData {
     }
 
     private static int absoluteDay() {
-        StardewTimeManager time = StardewTimeManager.get();
-        return (time.getCurrentYear() - 1) * 112 + time.getCurrentSeason() * 28 + time.getCurrentDay();
+        return StardewTimeManager.get().getAbsoluteDay();
     }
 
     private static int seasonOfAbsoluteDay(int day) { return Math.floorMod((day - 1) / 28, 4); }

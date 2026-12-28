@@ -105,6 +105,13 @@ final class StardewCraftAcquisitionSnapshotAdapter {
                 problems);
     }
 
+    // Keep all recipe IDs for shop/mail unlock resolution. Only inspect material selectors
+    // for SVE recipes or SVE outputs: other mods may intentionally leave their own tags empty.
+    static boolean needsIngredientAudit(ResourceLocation id, String output) {
+        return StardewcraftsveMod.MODID.equals(id.getNamespace())
+                || output.startsWith(StardewcraftsveMod.MODID + ":");
+    }
+
     static Map<String, SveAcquisitionEntrypoints.Recipe> captureCookingRecipes(
             List<String> problems
     ) {
@@ -115,10 +122,10 @@ final class StardewCraftAcquisitionSnapshotAdapter {
                 .forEach(entry -> {
                     StardewCookingRecipeDefinition definition = entry.getValue();
                     List<SveContentAcquisitionGraph.Requirement> ingredients =
-                            definition.ingredients().stream()
-                                    .map(ingredient -> cookingRequirement(
-                                            entry.getKey(), ingredient, problems))
-                                    .toList();
+                            needsIngredientAudit(entry.getKey(), definition.output().toString())
+                                    ? definition.ingredients().stream().map(ingredient ->
+                                            cookingRequirement(entry.getKey(), ingredient, problems)).toList()
+                                    : List.of();
                     recipes.put(entry.getKey().toString(),
                             new SveAcquisitionEntrypoints.Recipe(
                                     definition.output().toString(), ingredients, List.of()));
@@ -140,10 +147,10 @@ final class StardewCraftAcquisitionSnapshotAdapter {
                         return;
                     }
                     List<SveContentAcquisitionGraph.Requirement> ingredients =
-                            definition.ingredients().stream()
-                            .map(ingredient -> craftingRequirement(
-                                    entry.getKey(), ingredient, problems))
-                            .toList();
+                            needsIngredientAudit(entry.getKey(), definition.output().item())
+                                    ? definition.ingredients().stream().map(ingredient ->
+                                            craftingRequirement(entry.getKey(), ingredient, problems)).toList()
+                                    : List.of();
                     List<String> intrinsicUnlocks = new ArrayList<>();
                     if (!definition.unlockWhen().isEmpty()) {
                         intrinsicUnlocks.add("intrinsic conditions");
@@ -664,6 +671,8 @@ final class StardewCraftAcquisitionSnapshotAdapter {
                 server.getLevel(ModDimensions.STARDEW_VALLEY), registeredBiomes, result);
         addFishingEnvironments(
                 server.getLevel(ModMiningDimensions.STARDEW_MINING), registeredBiomes, result);
+        addFishingEnvironments(
+                server.getLevel(ModDimensions.GINGER_ISLAND), registeredBiomes, result);
         return List.copyOf(result);
     }
 
@@ -674,7 +683,10 @@ final class StardewCraftAcquisitionSnapshotAdapter {
     ) {
         if (level == null) return;
         // Stardew dimensions use flat generators; their real map biomes are patched later.
+        boolean island = level.dimension().equals(ModDimensions.GINGER_ISLAND);
         for (Holder<Biome> biome : registeredBiomes) {
+            // The biome registry is shared. Do not infer an island catch from a valley instance.
+            if (island != isIslandBiome(biome) || isLocationPoolPreempted(biome)) continue;
             Set<String> keys = new LinkedHashSet<>(
                     FishingDataManager.resolveVanillaAlignedLocationKeysStatic(
                             level, biome, BlockPos.ZERO));
@@ -690,10 +702,6 @@ final class StardewCraftAcquisitionSnapshotAdapter {
             List<FishingEnvironment> environments
     ) {
         for (FishingEnvironment environment : environments) {
-            if (!isCurrentlyAccessibleFishingEnvironment(environment.biome())
-                    || isLocationPoolPreempted(environment.biome())) {
-                continue;
-            }
             if (environment.locationKeys().contains(poolKey)
                     && rule.matchesBiome(environment.biome())) {
                 return true;
@@ -707,11 +715,10 @@ final class StardewCraftAcquisitionSnapshotAdapter {
                 rule.itemId(), rule.randomItemIds());
     }
 
-    private static boolean isCurrentlyAccessibleFishingEnvironment(Holder<Biome> biome) {
-        return !biome.is(GINGER_ISLAND_OCEAN)
-                && biome.unwrapKey().map(key -> !key.location().equals(
-                        ResourceLocation.fromNamespaceAndPath(
-                                "stardewcraft", "ginger_island_ocean"))).orElse(true);
+    private static boolean isIslandBiome(Holder<Biome> biome) {
+        return biome.is(GINGER_ISLAND_OCEAN) || biome.unwrapKey().map(key ->
+                key.location().getNamespace().equals("stardewcraft")
+                        && key.location().getPath().startsWith("ginger_island_")).orElse(false);
     }
 
     /** Mirrors the early-return ordering in StardewCraft 0.5.5's mine catch override. */

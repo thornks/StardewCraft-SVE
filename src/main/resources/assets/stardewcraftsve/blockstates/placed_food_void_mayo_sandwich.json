@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/void_mayo_sandwich"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/void_mayo_sandwich",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/void_mayo_sandwich",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/void_mayo_sandwich",
+      "y": 270
+    }
+  }
+}

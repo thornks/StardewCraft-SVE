@@ -1,0 +1,146 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/gingerbread_man",
+		"particle": "stardewcraftsve:block/cooking/gingerbread_man_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Face",
+			"from": [5.85, 1, 9.6],
+			"to": [10.15, 2.78, 13.68],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.89, 11.64]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [4.25, 1, 6.5, 3.25], "rotation": 180, "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Temples",
+			"from": [5.44, 1.12, 10.455],
+			"to": [10.56, 2.56, 12.865],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.84, 11.66]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13.5, 1.5], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Torso",
+			"from": [6.105, 1, 5],
+			"to": [9.895, 2.67, 9.6],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.835, 7.3]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [14, 0.25, 15.75, 3], "rotation": 180, "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foot -1",
+			"from": [5.06, 1.02, 2.245],
+			"to": [7.24, 2.62, 6.215],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [6.15, 1.82, 4.23]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [10.25, 1.75, 11.25, 3.5], "rotation": 180, "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Hand -1",
+			"from": [3.14, 1.02, 7.555],
+			"to": [6.84, 2.6, 9.725],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [4.99, 1.81, 8.64]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [10.25, 1.75, 11.25, 3.5], "rotation": 90, "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foot 1",
+			"from": [8.76, 1.02, 2.245],
+			"to": [10.94, 2.62, 6.215],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [9.85, 1.82, 4.23]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [10.25, 1.75, 11.25, 3.5], "rotation": 180, "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Hand 1",
+			"from": [9.16, 1.02, 7.555],
+			"to": [12.86, 2.6, 9.725],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.01, 1.81, 8.64]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"},
+				"up": {"uv": [10.25, 1.75, 11.25, 3.5], "rotation": 270, "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1.25], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Cookie | gingerbread",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 3,
+			"children": [1, 2, 3, 4, 5, 6, 7]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 2.78, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

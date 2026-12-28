@@ -1,6 +1,14 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "stardewcraftsve:item/weapon/tempered_galaxy_dagger"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "stardewcraftsve:item/weapon_3d/tempered_galaxy_dagger"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "stardewcraftsve:item/weapon/tempered_galaxy_dagger"
+      }
+    }
   }
 }

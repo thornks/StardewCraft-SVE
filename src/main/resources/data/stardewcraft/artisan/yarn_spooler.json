@@ -1,5 +1,5 @@
 {
-  "machine": "yarn_spooler",
+  "machine": "stardewcraftsve:yarn_spooler",
   "recipes": [
     {
       "input": "stardewcraftsve:camel_wool",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/glazed_pear"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/glazed_pear",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/glazed_pear",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/glazed_pear",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/birch_syrup",
+		"particle": "stardewcraftsve:block/cooking/birch_syrup_particle"
+	},
+	"elements": [
+		{
+			"name": "Heel",
+			"from": [4.44, 0, 5.31],
+			"to": [9.82, 0.83, 10.69],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 0.415, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"down": {"uv": [13.5, 0.25, 14.25, 0.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Reservoir",
+			"from": [3.89, 0.83, 4.76],
+			"to": [10.37, 7.9, 11.24],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 4.365, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"up": {"uv": [7.75, 0.25, 8.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Birch label",
+			"from": [3.84, 2.16, 4.71],
+			"to": [10.42, 6.6, 11.29],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 4.38, 8]},
+			"faces": {
+				"north": {"uv": [2.75, 0.25, 5.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [6.25, 1.75, 7.25, 3.25], "texture": "#skin"},
+				"south": {"uv": [6.25, 1.75, 7.25, 3.25], "texture": "#skin"},
+				"west": {"uv": [6.25, 1.75, 7.25, 3.25], "texture": "#skin"},
+				"up": {"uv": [6.25, 1.75, 7.25, 3.25], "texture": "#skin"},
+				"down": {"uv": [6.25, 1.75, 7.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Sloping shoulder",
+			"from": [4.58, 7.9, 5.45],
+			"to": [9.68, 9.13, 10.55],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 8.515, 8]},
+			"faces": {
+				"north": {"uv": [6.25, 0.25, 7.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [6.25, 0.25, 7.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [6.25, 0.25, 7.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [6.25, 0.25, 7.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [7.75, 0.25, 8.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Throat",
+			"from": [5.44, 9.13, 6.31],
+			"to": [8.82, 10.85, 9.69],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 9.99, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 2.25, 2.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rolled lip",
+			"from": [5.005, 10.85, 5.875],
+			"to": [9.255, 11.86, 10.125],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 11.355, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.5, 0.25, 14.25, 0.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Stopper",
+			"from": [5.82, 11.86, 6.69],
+			"to": [8.44, 12.85, 9.31],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.13, 12.355, 8]},
+			"faces": {
+				"north": {"uv": [14.75, 0.25, 15.75, 1.25], "texture": "#skin"},
+				"east": {"uv": [14.75, 0.25, 15.75, 1.25], "texture": "#skin"},
+				"south": {"uv": [14.75, 0.25, 15.75, 1.25], "texture": "#skin"},
+				"west": {"uv": [14.75, 0.25, 15.75, 1.25], "texture": "#skin"},
+				"up": {"uv": [9.25, 1.5, 10.25, 2.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Lower crook",
+			"from": [9.785, 1.905, 7.255],
+			"to": [12.795, 2.935, 8.745],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [11.29, 2.42, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.5, 0.25, 14.25, 0.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Grip",
+			"from": [11.89, 2.67, 7.305],
+			"to": [12.97, 6.93, 8.695],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12.43, 4.8, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.5, 0.25, 14.25, 0.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Upper crook",
+			"from": [9.7, 6.695, 7.265],
+			"to": [12.82, 7.765, 8.735],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [11.26, 7.23, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"up": {"uv": [12, 0.25, 13, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.5, 0.25, 14.25, 0.5], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Jug | dark amber",
+			"origin": [7.3, 0, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [0, 1, 2, 3, 4, 5, 6]
+		},
+		{
+			"name": "02 | Handle | hand blown",
+			"origin": [10, 6.58, 8],
+			"scope": 0,
+			"color": 3,
+			"children": [7, 8, 9]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [3.84, 0, 4.71],
+				"to": [12.97, 12.85, 11.29]
+			}
+		],
+		"policy": "aabb"
+	}
+}

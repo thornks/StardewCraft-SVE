@@ -1,8 +1,281 @@
 {
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "stardewcraftsve:item/forage/shark_tooth",
-    "particle": "stardewcraftsve:item/forage/shark_tooth"
-  },
-  "render_type": "minecraft:cutout"
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/forage/shark_tooth",
+		"particle": "stardewcraftsve:block/forage/shark_tooth_particle"
+	},
+	"elements": [
+		{
+			"name": "left molar",
+			"from": [2.505, 0, 2.71],
+			"to": [8.015, 2.82, 6.05],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.26, 1.41, 4.38]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"west": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.5, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "right molar",
+			"from": [7.975, 0.042, 2.895],
+			"to": [13.385, 3.022, 6.145],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.68, 1.532, 4.52]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"east": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"up": {"uv": [4.25, 0.25, 5.5, 1.25], "texture": "#skin"},
+				"down": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "bridge",
+			"from": [5.745, 0.21, 3.915],
+			"to": [10.235, 2.59, 6.825],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.99, 1.4, 5.37]},
+			"faces": {
+				"east": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"up": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"down": {"uv": [6.25, 0.25, 7.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "left lobe",
+			"from": [3.04, 2.555, 3.195],
+			"to": [6.38, 3.345, 5.685],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [4.71, 2.95, 4.44]},
+			"faces": {
+				"north": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "right lobe",
+			"from": [9.855, 2.645, 3.06],
+			"to": [12.765, 3.495, 5.48],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.31, 3.07, 4.27]},
+			"faces": {
+				"north": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [2.25, 0.25, 3.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 1.25, 1], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 1",
+			"from": [3.3, 0.1, 5.14],
+			"to": [12.7, 2.68, 6.77],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.39, 5.955]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.5, 1], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 2",
+			"from": [4.255, 0.114, 6.77],
+			"to": [11.965, 2.574, 8.81],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.11, 1.344, 7.79]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"up": {"uv": [2.25, 2.25, 3.5, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 3",
+			"from": [5.22, 0.128, 8.81],
+			"to": [11.06, 2.238, 10.84],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.14, 1.183, 9.825]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 4",
+			"from": [6.345, 0.142, 10.84],
+			"to": [10.175, 1.902, 12.48],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.26, 1.022, 11.66]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"up": {"uv": [2.25, 2.25, 3.5, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 5",
+			"from": [7.165, 0.156, 12.48],
+			"to": [9.735, 1.506, 13.93],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.45, 0.831, 13.205]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "enamel 6",
+			"from": [8.03, 0.17, 13.93],
+			"to": [9.19, 1.1, 15.04],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.61, 0.635, 14.485]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11, 1.25], "texture": "#skin"},
+				"up": {"uv": [8.25, 2.25, 9, 3], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "edge 0",
+			"from": [3.2, 0.235, 5.07],
+			"to": [4.44, 2.185, 9.67],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [3.82, 1.21, 7.37]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [8.25, 2.25, 9, 3], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "blade 0",
+			"from": [4.83, 0.28, 8.2],
+			"to": [6.23, 1.76, 12.72],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.53, 1.02, 10.46]},
+			"faces": {
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "edge 1",
+			"from": [11.56, 0.235, 5.07],
+			"to": [12.8, 2.185, 9.67],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [12.18, 1.21, 7.37]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [8.25, 2.25, 9, 3], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "blade 1",
+			"from": [10.13, 0.28, 8.2],
+			"to": [11.53, 1.76, 12.72],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.83, 1.02, 10.46]},
+			"faces": {
+				"north": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"east": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 2.25, 1.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "raised face",
+			"from": [6.32, 2.235, 5.375],
+			"to": [9.74, 2.945, 8.825],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.03, 2.59, 7.1]},
+			"faces": {
+				"north": {"uv": [14.25, 0.25, 15.5, 1], "texture": "#skin"},
+				"east": {"uv": [14.25, 0.25, 15.5, 1], "texture": "#skin"},
+				"south": {"uv": [14.25, 0.25, 15.5, 1], "texture": "#skin"},
+				"west": {"uv": [14.25, 0.25, 15.5, 1], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "keel",
+			"from": [6.98, 1.88, 8.64],
+			"to": [9.4, 2.46, 11.28],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.19, 2.17, 9.96]},
+			"faces": {
+				"east": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "tip of ridge",
+			"from": [7.635, 1.45, 10.885],
+			"to": [9.125, 2.07, 12.575],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.38, 1.76, 11.73]},
+			"faces": {
+				"east": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"south": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"west": {"uv": [12.25, 0.25, 13.25, 1], "texture": "#skin"},
+				"up": {"uv": [6.25, 2.25, 7, 3.25], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Forked fossil root",
+			"origin": [8, 0, 4.13],
+			"scope": 0,
+			"color": 5,
+			"children": [0, 1, 2, 3, 4]
+		},
+		{
+			"name": "02 | Enamel crown",
+			"origin": [8, 1.14, 5.25],
+			"scope": 0,
+			"color": 8,
+			"children": [5, 6, 7, 8, 9, 10]
+		},
+		{
+			"name": "03 | Cutting edges",
+			"origin": [8, 1, 7],
+			"scope": 0,
+			"color": 2,
+			"children": [11, 12, 13, 14, 15, 16, 17]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [2.07563, 0, 1.78283],
+				"to": [13.80095, 3.495, 15.04]
+			}
+		],
+		"policy": "aabb"
+	}
 }

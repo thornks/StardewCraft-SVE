@@ -1,16 +1,112 @@
 {
   "variants": {
-    "age=0": {
-      "model": "stardewcraftsve:block/crops/slime_berry_stage0"
+    "age=0,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
     },
-    "age=1": {
-      "model": "stardewcraftsve:block/crops/slime_berry_stage1"
+    "age=0,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
     },
-    "age=2": {
-      "model": "stardewcraftsve:block/crops/slime_berry_stage2"
+    "age=0,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
     },
-    "age=3": {
-      "model": "stardewcraftsve:block/crops/slime_berry_stage3"
+    "age=0,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=0,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=0,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=0,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=0,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=0,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=1,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_01_sprout"
+    },
+    "age=1,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=1,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_01_sprout"
+    },
+    "age=1,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_02_stem"
+    },
+    "age=1,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_03_branching"
+    },
+    "age=1,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_04_budding"
+    },
+    "age=1,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=1,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=1,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_06_regrow"
+    },
+    "age=2,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_02_stem"
+    },
+    "age=2,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_00_seed"
+    },
+    "age=2,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_01_sprout"
+    },
+    "age=2,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_02_stem"
+    },
+    "age=2,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_03_branching"
+    },
+    "age=2,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_04_budding"
+    },
+    "age=2,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=2,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=2,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_06_regrow"
+    },
+    "age=3,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
+    },
+    "age=3,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/slime_berry/phase_05_mature"
     }
   }
 }

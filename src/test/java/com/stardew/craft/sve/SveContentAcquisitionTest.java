@@ -35,10 +35,18 @@ public final class SveContentAcquisitionTest {
         SveContentAcquisitionGraph.Evaluation evaluation = snapshot.evaluation();
 
         validateCandidateSnapshot(resources, snapshot);
+        ResourceLocation baseRecipe = ResourceLocation.parse("stardewcraft:stone_from_any_stone");
+        expect(!StardewCraftAcquisitionSnapshotAdapter.needsIngredientAudit(baseRecipe, "stardewcraft:stone"),
+                "An empty host-only ingredient tag must not reject SVE content");
+        expect(StardewCraftAcquisitionSnapshotAdapter.needsIngredientAudit(baseRecipe, "stardewcraftsve:butter"),
+                "A host recipe with SVE output must be validated");
+        expect(StardewCraftAcquisitionSnapshotAdapter.needsIngredientAudit(
+                ResourceLocation.parse("stardewcraftsve:conversion"), "stardewcraft:stone"),
+                "An SVE recipe with host output must be validated");
         if (registered.size() != 281) {
             throw new AssertionError("Unexpected SVE item registry size: " + registered.size());
         }
-        validateCollections(registered, evaluation);
+        validateCollections(registered, snapshot);
         validateRecipeQueryRoutes(resources, registered, snapshot.routes());
         validateMailTriggers(snapshot);
         validateLiveShopAdapter();
@@ -438,7 +446,7 @@ public final class SveContentAcquisitionTest {
         FishPondDataService.PondData acceptedPond = new FishPondDataService.PondData(
                 "stardewcraftsve:accepted_pond",
                 Set.of("item_id:stardewcraftsve:void_eel"),
-                -1, -1, 0.15D, 0.95D, List.of(), List.of(
+                -1, -1, -1, 0.15D, 0.95D, List.of(), List.of(
                 new FishPondDataService.ProducedItem(
                         "money", "stardewcraftsve:money_bag",
                         8, 0.5D, 0, "", 1, 1),
@@ -728,8 +736,26 @@ public final class SveContentAcquisitionTest {
 
     private static void validateCollections(
             Set<String> registered,
-            SveContentAcquisitionGraph.Evaluation evaluation
+            SveContentAcquisitionService.Snapshot snapshot
     ) {
+        var evaluation = snapshot.evaluation();
+        for (int tab : List.of(0, 1)) {
+            List<String> shown = SveCollectionCatalog.configuredItemIdsForTab(tab);
+            var goals = SveCollectionCatalog.requiredPaths(tab).stream()
+                    .map(path -> StardewcraftsveMod.MODID + ":" + path).toList();
+            expect(shown.size() == (tab == 0 ? 50 : 43), "Missing display entries for tab " + tab);
+            expect(goals.size() == (tab == 0 ? 35 : 27), "Unexpected completion goals for tab " + tab + ": " + goals);
+            expect(shown.containsAll(goals) && evaluation.reachable().containsAll(goals),
+                    "Every completion goal must be visible and reachable: " + tab);
+            for (String item : shown) {
+                boolean obtainable = tab == 0 ? !SveContentAcquisitionCatalog.exclusions().containsKey(item)
+                        : hasRoute(snapshot, item, "fishing");
+                expect(goals.contains(item) == obtainable, "Invalid completion requirement: " + item);
+            }
+        }
+        expect(hasRoute(snapshot, "stardewcraftsve:dulse_seaweed", "forage")
+                        && hasRoute(snapshot, "stardewcraftsve:dulse_seaweed", "fishing"),
+                "Dulse must be both a beach pickup and a rod catch");
         for (int tab = 0; tab <= 3; tab++) {
             for (String item : SveCollectionCatalog.configuredItemIdsForTab(tab)) {
                 if (!registered.contains(item)) {
@@ -1187,9 +1213,9 @@ public final class SveContentAcquisitionTest {
                 "positive chanceBoostPerLuckLevel did not make a zero-base rule reachable");
         List<SveAcquisitionEntrypoints.FishingRule> gingerOnly = fishingRules(
                 location, "ginger_only");
-        expect(gingerOnly.stream().noneMatch(
+        expect(gingerOnly.stream().allMatch(
                         SveAcquisitionEntrypoints.FishingRule::isAcquisitionSource),
-                "registered but inaccessible Ginger Island ocean became an acquisition source");
+                "Ginger Island ocean must be an acquisition source in 0.7.1");
         List<SveAcquisitionEntrypoints.FishingRule> gingerOrBeach = fishingRules(
                 location, "ginger_or_beach");
         expect(gingerOrBeach.stream().allMatch(
@@ -1222,19 +1248,19 @@ public final class SveContentAcquisitionTest {
                 SveContentAcquisitionCatalog.exclusions();
         for (String path : List.of(
                 "baby_lunaloo", "barred_knifejaw", "blue_tang", "clownfish",
-                "ocean_sunfish", "seahorse", "shark", "viper_eel")) {
-            expect(exclusions.containsKey("stardewcraftsve:" + path),
-                    "Ginger Island-only fish lacks an explicit exclusion: " + path);
-            expect(exclusions.containsKey("stardewcraftsve:smoked_" + path),
-                    "Ginger Island-only smoked fish lacks an explicit exclusion: " + path);
+                "ocean_sunfish", "sea_sponge", "seahorse", "shark", "viper_eel")) {
+            expect(!exclusions.containsKey("stardewcraftsve:" + path),
+                    "Ginger Island-only fish still excluded: " + path);
+            expect(!exclusions.containsKey("stardewcraftsve:smoked_" + path),
+                    "Ginger Island-only smoked fish still excluded: " + path);
         }
         expect(!exclusions.containsKey("stardewcraftsve:lunaloo")
                         && !exclusions.containsKey("stardewcraftsve:shiny_lunaloo"),
                 "Moonlight Jellies catches were incorrectly locked with Ginger Island");
         for (String path : List.of(
                 "shark_tooth", "fireworks_red", "fireworks_purple", "fireworks_green")) {
-            expect(exclusions.containsKey("stardewcraftsve:" + path),
-                    "Ginger Island-locked fish pond output lacks an exclusion: " + path);
+            expect(!exclusions.containsKey("stardewcraftsve:" + path),
+                    "Ginger Island-locked fish pond output still excluded: " + path);
         }
         expect(!exclusions.containsKey("stardewcraftsve:red_slime_egg"),
                 "Shiny Lunaloo's reachable red slime egg output was incorrectly excluded");

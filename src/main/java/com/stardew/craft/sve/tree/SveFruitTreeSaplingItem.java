@@ -46,7 +46,7 @@ public class SveFruitTreeSaplingItem extends StardewBlockItem {
         }
 
         if (!level.isClientSide()) {
-            level.setBlock(placePos, saplingState, Block.UPDATE_ALL);
+            if (!level.setBlock(placePos, saplingState, Block.UPDATE_ALL)) return InteractionResult.FAIL;
             level.playSound(null, placePos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.9F, 1.0F);
             if (context.getPlayer() == null || !context.getPlayer().isCreative()) {
                 ItemStack stack = context.getItemInHand();

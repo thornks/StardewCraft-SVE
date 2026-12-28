@@ -1,13 +1,24 @@
 package com.stardew.craft.sve;
 
+import com.stardew.craft.block.crop.CropModelShapes;
 import com.stardew.craft.block.crop.StardewCropBlock;
+import com.stardew.craft.block.decor.GardenPlanterBlock;
+import com.stardew.craft.block.shape.LightThreadReads;
+import com.stardew.craft.block.shape.ModelVoxelShapeCache;
+import com.stardew.craft.block.utility.GardenPotBlock;
 import com.stardew.craft.item.quality.QualityHelper;
-import com.stardew.craft.time.StardewTimeManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.function.Supplier;
 
@@ -41,6 +52,37 @@ public class SveCropBlock extends StardewCropBlock {
         return definition;
     }
 
+    // SC 0.7.1's CropModelShapes.shape only accepts stardewcraft:block/crop3d/*.
+    // Use the same cached variant and support pose for this add-on's single-block crops.
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        String key = "age=" + state.getValue(AGE) + ",growth_stage=" + state.getValue(GROWTH_STAGE);
+        String model = ModelVoxelShapeCache.variantModel(StardewcraftsveMod.MODID + ":" + definition.blockPath(), key);
+        if (model == null) return super.getShape(state, level, pos, context);
+        VoxelShape shape = ModelVoxelShapeCache.shape(model);
+        if (shape.isEmpty()) return super.getShape(state, level, pos, context);
+
+        BlockPos below = pos.below();
+        BlockState support = LightThreadReads.state(level, below);
+        if (support.getBlock() instanceof GardenPotBlock) {
+            return CropModelShapes.place(shape.bounds(), 0, true, false, false);
+        }
+        double offset = 0;
+        if (support.getBlock() instanceof GardenPlanterBlock) {
+            offset = -0.25;
+        } else if (support.getBlock() instanceof FarmBlock) {
+            VoxelShape soil = support.getCollisionShape(level, below);
+            if (!soil.isEmpty()) offset = soil.max(Direction.Axis.Y) - 1;
+        }
+        return offset == 0 ? shape : shape.move(0, offset, 0);
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (!definition.raised() || GardenPotBlock.isPottedPlant(level, pos, state)) return Shapes.empty();
+        return getShape(state, level, pos, context);
+    }
+
     @Override
     protected Supplier<Item> getSeedsItem() {
         return seedsItem;
@@ -53,8 +95,7 @@ public class SveCropBlock extends StardewCropBlock {
 
     @Override
     protected boolean isInSeason(Level level) {
-        int current = StardewTimeManager.get().getCurrentSeason();
-        return definition.isInSeason(current);
+        return definition.isInSeason(seasonForGrowth());
     }
 
     @Override

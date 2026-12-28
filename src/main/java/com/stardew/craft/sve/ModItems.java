@@ -7,6 +7,7 @@ import com.stardew.craft.item.SimpleStardewItem;
 import com.stardew.craft.item.EdibleSimpleStardewItem;
 import com.stardew.craft.item.StardewQualityItem;
 import com.stardew.craft.item.artisan.ArtisanDrinkItem;
+import com.stardew.craft.item.artisan.PlaceableArtisanDrinkItem;
 import com.stardew.craft.item.artisan.PreserveType;
 import com.stardew.craft.item.artisan.PreservesItem;
 import com.stardew.craft.item.artisan.SmokedFishItem;
@@ -827,7 +828,8 @@ public final class ModItems {
 
     private static DeferredHolder<Item, ArtisanDrinkItem> kegProduct(String inputPath) {
         SveKegData.Product product = SveKegData.byInputPath(inputPath);
-        return ARTISAN_ITEMS.register(product.outputPath(), () -> new ArtisanDrinkItem(
+        String bottle = product.type() == SveKegData.ProductType.WINE ? "wine" : "juice";
+        return ARTISAN_ITEMS.register(product.outputPath(), () -> new PlaceableArtisanDrinkItem(bottle,
                 product.sellPrice(), product.energy(), product.health(), 0, 0,
                 product.supportsQuality(), stackableProperties()));
     }

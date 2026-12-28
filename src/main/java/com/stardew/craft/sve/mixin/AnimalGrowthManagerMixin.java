@@ -3,6 +3,7 @@ package com.stardew.craft.sve.mixin;
 import com.stardew.craft.api.v1.agriculture.StardewAnimalData;
 import com.stardew.craft.animal.data.AnimalWorldData;
 import com.stardew.craft.animal.model.FarmAnimalRecord;
+import com.stardew.craft.animal.model.FarmAnimalDefinitions;
 import com.stardew.craft.manager.AnimalGrowthManager;
 import com.stardew.craft.sve.animal.SveAnimalCompatibility;
 import com.stardew.craft.sve.animal.SveAnimalProduction;
@@ -33,6 +34,14 @@ public abstract class AnimalGrowthManagerMixin {
             boolean offlineCatchUp,
             CallbackInfoReturnable<Boolean> cir
     ) {
+        // Once the host's data-driven livestock definition is available, its
+        // daily reducer invokes our public StardewAnimalDailyHandlers hook.
+        // Keep this legacy injection only for worlds where the SVE definition
+        // was removed or a pre-0.6 datapack reload left the animal unknown;
+        // otherwise it would place a second egg/wool stack on the same day.
+        if (FarmAnimalDefinitions.find(record.animalTypeId()) != null) {
+            return;
+        }
         SveAnimalProduction.beforeDailyUpdate(level, worldData, record, absoluteDaysPlayed, offlineCatchUp);
     }
 

@@ -1,5 +1,7 @@
 package com.stardew.craft.sve;
 
+import com.stardew.craft.api.v1.communitycenter.StardewBundleDefinition;
+import com.stardew.craft.api.v1.communitycenter.StardewCommunityCenterVariants;
 import com.stardew.craft.communitycenter.data.BundleDefinition;
 import com.stardew.craft.communitycenter.data.BundleIngredient;
 import com.stardew.craft.communitycenter.state.CommunityCenterSavedData;
@@ -66,8 +68,10 @@ public final class SveBundleAudit {
 
     public static Audit audit(ServerLevel level) {
         Audit audit = new Audit();
-        Map<Integer, BundleDefinition> standard = SveCommunityBundles.standardBundlesSnapshot();
-        Map<Integer, BundleDefinition> hard = SveCommunityBundles.hardBundlesSnapshot();
+        var snapshot = SveCommunityBundles.snapshot();
+        Map<Integer, BundleDefinition> standard = snapshot.standard();
+        Map<Integer, BundleDefinition> hard = snapshot.hard();
+        if (standard.isEmpty() || hard.isEmpty()) audit.error("SVE bundle variants are unavailable");
         audit.standardBundles = standard.size();
         audit.hardBundles = hard.size();
 
@@ -80,9 +84,7 @@ public final class SveBundleAudit {
         validateAcquisitionRoutes(level, standard, hard, audit);
 
         CommunityCenterSavedData savedData = CommunityCenterSavedData.get(level);
-        FarmInstanceRegistry farms = FarmInstanceRegistry.get();
-        Map<UUID, ?> rawPlayers = savedData instanceof SveCommunityCenterDataView view
-                ? view.stardewcraftsve$getPlayerDataView() : Map.of();
+        FarmInstanceRegistry farms = FarmInstanceRegistry.get(level.getServer());
         for (UUID player : savedData.getAllPlayers()) {
             audit.players++;
             UUID owner = farms.getOwnerForPlayer(player);
@@ -91,8 +93,8 @@ public final class SveBundleAudit {
                 continue;
             }
             boolean hardMode = SveBundleDifficultyData.get(level).isHard(owner);
-            Map<Integer, BundleDefinition> catalog = hardMode ? hard : standard;
-            validateProgress(rawPlayers.get(player), player, catalog, hardMode, audit);
+            var catalog = StardewCommunityCenterVariants.catalog(level.getServer(), player);
+            validateProgress(savedData, player, catalog.definitions(), hardMode, audit);
         }
 
         for (UUID owner : SveBundleDifficultyData.get(level).hardFarmOwners()) {
@@ -157,44 +159,39 @@ public final class SveBundleAudit {
     }
 
     private static void validateProgress(
-            Object rawProgress,
+            CommunityCenterSavedData savedData,
             UUID player,
-            Map<Integer, BundleDefinition> catalog,
+            List<StardewBundleDefinition> catalog,
             boolean hardMode,
             Audit audit
     ) {
-        var progress = SveCommunityCenterDataView.progress(rawProgress);
-        if (progress == null) {
-            audit.error("Player " + player + " has an unreadable community-center progress record");
-            return;
-        }
-        Map<Integer, boolean[]> slotsByBundle = progress.stardewcraftsve$getBundleSlots();
-        Map<Integer, Boolean> rewards = progress.stardewcraftsve$getBundleRewards();
+        Map<Integer, boolean[]> slotsByBundle = savedData.getBundleSlotsView(player);
         String label = "Player " + player + (hardMode ? " (hard)" : " (standard)");
-        for (BundleDefinition definition : catalog.values()) {
+        for (StardewBundleDefinition definition : catalog) {
             if (!SveCommunityBundles.isImplementedBundleArea(definition.areaId())) continue;
             boolean[] slots = slotsByBundle.get(definition.bundleId());
             if (slots == null) {
                 continue;
             }
-            if (slots.length != definition.totalSlots()) {
+            if (slots.length < definition.totalSlots()) {
                 audit.error(label + " bundle " + definition.bundleId() + " has "
                         + slots.length + " slots; expected " + definition.totalSlots());
                 continue;
             }
-            int filled = 0;
-            for (boolean slot : slots) if (slot) filled++;
-            if (filled > slots.length) {
-                audit.error(label + " bundle " + definition.bundleId() + " has invalid filled-slot count");
+            if (slots.length > definition.totalSlots()) {
+                audit.warning(label + " bundle " + definition.bundleId() + " retains "
+                        + (slots.length - definition.totalSlots()) + " inactive progress slots");
             }
-            if (Boolean.TRUE.equals(rewards.get(definition.bundleId()))
+            int filled = 0;
+            for (int i = 0; i < definition.totalSlots(); i++) if (slots[i]) filled++;
+            if (savedData.isRewardAvailable(player, definition.bundleId())
                     && filled < definition.requiredCount()) {
                 audit.error(label + " bundle " + definition.bundleId()
                         + " is complete below required count " + definition.requiredCount());
             }
         }
         for (Integer bundleId : slotsByBundle.keySet()) {
-            if (!catalog.containsKey(bundleId)) {
+            if (catalog.stream().noneMatch(def -> def.bundleId() == bundleId)) {
                 audit.warning(label + " contains progress for unknown bundle " + bundleId);
             }
         }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/seaweed_salad"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/seaweed_salad",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/seaweed_salad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/seaweed_salad",
+      "y": 270
+    }
+  }
+}

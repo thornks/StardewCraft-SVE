@@ -1,16 +1,112 @@
 {
   "variants": {
-    "age=0": {
-      "model": "stardewcraftsve:block/crops/void_root_stage0"
+    "age=0,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
     },
-    "age=1": {
-      "model": "stardewcraftsve:block/crops/void_root_stage1"
+    "age=0,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
     },
-    "age=2": {
-      "model": "stardewcraftsve:block/crops/void_root_stage2"
+    "age=0,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
     },
-    "age=3": {
-      "model": "stardewcraftsve:block/crops/void_root_stage3"
+    "age=0,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=0,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=0,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=0,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=0,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=0,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=1,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_01_sprout"
+    },
+    "age=1,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=1,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_01_sprout"
+    },
+    "age=1,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_02_tendrils"
+    },
+    "age=1,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_03_crown"
+    },
+    "age=1,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=1,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=1,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=1,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=2,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_02_tendrils"
+    },
+    "age=2,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_00_seed"
+    },
+    "age=2,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_01_sprout"
+    },
+    "age=2,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_02_tendrils"
+    },
+    "age=2,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_03_crown"
+    },
+    "age=2,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=2,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=2,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=2,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
+    },
+    "age=3,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/void_root/phase_04_mature"
     }
   }
 }

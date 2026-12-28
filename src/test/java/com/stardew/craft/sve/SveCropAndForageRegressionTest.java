@@ -4,6 +4,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
+import com.stardew.craft.api.v1.world.StardewForageZoneDefinition;
+import net.minecraft.core.BlockPos;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,8 +29,10 @@ public final class SveCropAndForageRegressionTest {
 
     public static void main(String[] args) throws IOException {
         validateCrops();
+        validateCropModels();
         validateCropTags();
         validateForageZones();
+        validateLocationPools();
         validateFarmCaveFruits();
         System.out.println("SVE crop and forage regression suite passed");
     }
@@ -65,6 +70,79 @@ public final class SveCropAndForageRegressionTest {
         }
     }
 
+    private static void validateCropModels() throws IOException {
+        for (SveCropData.Definition crop : SveCropData.all()) {
+            String id = crop.producePath();
+            String base = "stardewcraftsve:block/crop3d/" + id;
+            int mature = crop.phaseDays().size();
+            var blockstate = ASSET_ROOT.resolve("blockstates/" + crop.blockPath() + ".json");
+            var variants = JsonParser.parseString(Files.readString(blockstate)).getAsJsonObject()
+                    .getAsJsonObject("variants");
+            // Potted and normal carriers select the same model; only the pose changes.
+            expectEquals(36, variants.size(), id + " age/stage combinations");
+            Set<String> models = new HashSet<>();
+            for (int age = 0; age <= 3; age++) {
+                for (int stage = 0; stage <= 8; stage++) {
+                    String key = "age=" + age + ",growth_stage=" + stage;
+                    String model = variants.getAsJsonObject(key).get("model").getAsString();
+                    int phase = switch (age) {
+                        case 0 -> 0;
+                        case 3 -> mature;
+                        default -> stage == 0 ? age : stage == 8 && crop.regrows()
+                                ? mature + 1 : Math.min(stage - 1, mature);
+                    };
+                    expect(model.startsWith(base + "/phase_0" + phase + "_"), id + " " + key + " -> " + model);
+                    if (phase == mature) expect(model.endsWith("_mature"), model);
+                    if (phase > mature) expect(model.endsWith("_regrow"), model);
+                    if (models.add(model)) validateCropGeometry(base, model);
+                }
+            }
+            expectEquals(mature + 1 + (crop.regrows() ? 1 : 0), models.size(), id + " distinct growth phases");
+        }
+    }
+
+    private static void validateCropGeometry(String base, String model) throws IOException {
+        Path path = ASSET_ROOT.resolve("models/" + model.substring(model.indexOf(':') + 1) + ".json");
+        JsonObject data = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+        expectEquals("stardewcraft:crop_geometry", data.get("loader").getAsString(), model + " loader");
+        expectEquals("minecraft:cutout", data.get("render_type").getAsString(), model + " cutout");
+        JsonObject textures = data.getAsJsonObject("textures");
+        expectEquals(base, textures.get("crop").getAsString(), model + " atlas");
+        for (String key : List.of("crop", "particle")) {
+            String value = textures.get(key).getAsString();
+            expect(value.startsWith(base), model + " " + key);
+            Path texture = ASSET_ROOT.resolve("textures/" + value.substring(value.indexOf(':') + 1) + ".png");
+            expect(Files.isRegularFile(texture), "Missing texture: " + texture);
+        }
+        JsonArray faces = data.getAsJsonArray("quads");
+        expect(faces.size() > 0, model + " faces");
+        double[] min = {16, 16, 16}, max = {0, 0, 0};
+        for (JsonElement face : faces) {
+            JsonArray q = face.getAsJsonArray();
+            expectEquals(20, q.size(), model + " quad xyzuv");
+            for (int i = 0; i < 20; i++) {
+                double value = q.get(i).getAsDouble();
+                int component = i % 5;
+                if (component < 3) {
+                    expect(value >= -0.01 && value <= 16.01, model);
+                    min[component] = Math.min(min[component], value);
+                    max[component] = Math.max(max[component], value);
+                } else {
+                    expect(value >= 0 && value <= 1, model);
+                }
+            }
+        }
+        JsonObject collision = data.getAsJsonObject("stardewcraft:collision");
+        expectEquals("custom", collision.get("mode").getAsString(), model + " shape");
+        JsonArray boxes = collision.getAsJsonArray("boxes");
+        expectEquals(1, boxes.size(), model + " outline");
+        JsonObject box = boxes.get(0).getAsJsonObject();
+        for (int axis = 0; axis < 3; axis++) {
+            expectClose(min[axis], box.getAsJsonArray("from").get(axis).getAsDouble(), model + " min");
+            expectClose(max[axis], box.getAsJsonArray("to").get(axis).getAsDouble(), model + " max");
+        }
+    }
+
     private static void validateCropTags() throws IOException {
         Set<String> allProduce = new HashSet<>();
         Set<String> fruit = new HashSet<>();
@@ -90,7 +168,7 @@ public final class SveCropAndForageRegressionTest {
     private static void validateForageZones() throws IOException {
         Map<String, List<String>> expected = Map.ofEntries(
                 forage("beach", "big_conch"),
-                forage("beach", "dried_sand_dollar"),
+                forage("beach", "dried_sand_dollar", "summer", "fall"),
                 forage("beach", "dulse_seaweed"),
                 forage("beach", "golden_ocean_flower"),
                 forage("forest", "mushroom_colony", "fall"),
@@ -111,6 +189,16 @@ public final class SveCropAndForageRegressionTest {
             for (Path path : paths.filter(file -> file.toString().endsWith(".json")).sorted().toList()) {
                 String zone = path.getFileName().toString().replaceFirst("\\.json$", "");
                 JsonObject data = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                var areas = StardewForageZoneDefinition.CODEC.parse(JsonOps.INSTANCE, data).getOrThrow().areas();
+                expect(!areas.isEmpty(), zone + " empty forage zone");
+                for (var area : areas) {
+                    var min = new BlockPos(area.minX(), area.minY(), area.minZ());
+                    var max = new BlockPos(area.maxX(), area.maxY(), area.maxZ());
+                    expect(SveForageSpawnService.inside(areas, min)
+                            && SveForageSpawnService.inside(areas, max.above()), zone + " visit on boundary");
+                    expect(!SveForageSpawnService.inside(List.of(area), min.west())
+                            && !SveForageSpawnService.inside(List.of(area), max.above(2)), zone + " outside visit");
+                }
                 int minimum = data.get("min_daily_spawn").getAsInt();
                 int maximum = data.get("max_daily_spawn").getAsInt();
                 int cap = data.get("max_spawned_at_once").getAsInt();
@@ -131,6 +219,25 @@ public final class SveCropAndForageRegressionTest {
             }
         }
         expectEquals(expected, actual, "forage zone seasons");
+    }
+
+    private static void validateLocationPools() throws IOException {
+        var beach = SveLocationArchive.seasonalPools(SveLocationArchive.zone("beach"));
+        expectEquals(List.of(List.of("spring", "winter"), List.of("summer", "fall")),
+                List.copyOf(beach.values()), "only merge seasons with identical forage pools");
+        for (var group : beach.entrySet()) {
+            double weight = group.getKey().stream().mapToDouble(StardewForageZoneDefinition.Entry::chance).sum();
+            expectClose(group.getValue().contains("summer") ? 1.25 : 0.85, weight, "seasonal beach denominator");
+        }
+        var forest = SveLocationArchive.seasonalPools(SveLocationArchive.zone("forest"));
+        expectEquals(List.of(List.of("fall")), List.copyOf(forest.values()), "mushroom colony season");
+        for (var lang : List.of("en_us", "zh_cn")) {
+            var translations = JsonParser.parseString(Files.readString(ASSET_ROOT.resolve("lang/" + lang + ".json")))
+                    .getAsJsonObject();
+            for (var key : List.of("forage", "cap", "forage_note", "digs", "community_center", "forest_pond", "forest_other")) {
+                expect(translations.has("jei.stardewcraftsve.location." + key), lang + " location " + key);
+            }
+        }
     }
 
     private static void validateFarmCaveFruits() {

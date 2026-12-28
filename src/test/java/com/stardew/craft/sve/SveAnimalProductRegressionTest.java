@@ -40,7 +40,7 @@ public final class SveAnimalProductRegressionTest {
 
     private static void validateButterChurner() throws IOException {
         JsonObject root = readJson(ARTISAN.resolve("butter_churner.json"));
-        expectEquals("butter_churner", root.get("machine").getAsString(),
+        expectEquals("stardewcraftsve:butter_churner", root.get("machine").getAsString(),
                 "butter churner machine id");
 
         Set<String> expectedInputs = Set.of(
@@ -62,16 +62,17 @@ public final class SveAnimalProductRegressionTest {
         expectEquals(expectedInputs, actualInputs, "butter input set");
 
         String source = Files.readString(TIMED_MACHINE_SOURCE);
-        expect(source.contains("recipe.minutes() > 0 ? recipe.minutes() : fallbackProcessingMinutes"),
+        expect(source.contains("recipeMinutes(recipe)") && source.contains("prepareProduction(")
+                        && source.contains("collectProduction()") && source.contains("source.getCount() < consume"),
                 "butter churner runtime must use recipe processing time");
         expectEquals(1, countOccurrences(source,
-                        "readyAtAbsMinute = getCurrentAbsMinute()"),
+                        "commitProduction("),
                 "butter churner must have one shared recipe-start path");
     }
 
     private static void validateYarnSpooler() throws IOException {
         JsonObject root = readJson(ARTISAN.resolve("yarn_spooler.json"));
-        expectEquals("yarn_spooler", root.get("machine").getAsString(),
+        expectEquals("stardewcraftsve:yarn_spooler", root.get("machine").getAsString(),
                 "yarn spooler machine id");
         JsonObject recipe = onlyRecipe(root, "yarn spooler");
         expectEquals("stardewcraftsve:camel_wool", recipe.get("input").getAsString(),

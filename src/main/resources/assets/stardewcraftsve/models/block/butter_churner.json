@@ -1,3 +1,6 @@
 {
-  "parent": "stardewcraft:block/utility/cheese_press"
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "stardewcraftsve:block/machine/butter_churner_particle"
+  }
 }

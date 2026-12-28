@@ -1,16 +1,112 @@
 {
   "variants": {
-    "age=0": {
-      "model": "stardewcraftsve:block/crops/sweet_potato_stage0"
+    "age=0,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
     },
-    "age=1": {
-      "model": "stardewcraftsve:block/crops/sweet_potato_stage1"
+    "age=0,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
     },
-    "age=2": {
-      "model": "stardewcraftsve:block/crops/sweet_potato_stage2"
+    "age=0,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
     },
-    "age=3": {
-      "model": "stardewcraftsve:block/crops/sweet_potato_stage3"
+    "age=0,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=0,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=0,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=0,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=0,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=0,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=1,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_01_sprout"
+    },
+    "age=1,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=1,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_01_sprout"
+    },
+    "age=1,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_02_forked"
+    },
+    "age=1,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_03_runners"
+    },
+    "age=1,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_04_tubers"
+    },
+    "age=1,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=1,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=1,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=2,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_02_forked"
+    },
+    "age=2,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_00_seed"
+    },
+    "age=2,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_01_sprout"
+    },
+    "age=2,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_02_forked"
+    },
+    "age=2,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_03_runners"
+    },
+    "age=2,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_04_tubers"
+    },
+    "age=2,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=2,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=2,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=0": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=1": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=2": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=3": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=4": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=5": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=6": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=7": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
+    },
+    "age=3,growth_stage=8": {
+      "model": "stardewcraftsve:block/crop3d/sweet_potato/phase_05_mature"
     }
   }
 }

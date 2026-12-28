@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/blue_moon_wine"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/blue_moon_wine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/blue_moon_wine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/blue_moon_wine",
+      "y": 270
+    }
+  }
+}

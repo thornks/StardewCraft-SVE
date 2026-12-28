@@ -2,6 +2,16 @@
   "legacy_id": "DesertTrade",
   "entries": [
     {
+      "item": "stardewcraft:void_ghost_pendant",
+      "trade_item": "stardewcraft:void_essence",
+      "trade_item_count": 200
+    },
+    {
+      "item": "stardewcraft:dark_piano",
+      "trade_item": "stardewcraft:coal",
+      "trade_item_count": 999
+    },
+    {
       "item": "stardewcraft:artifact_trove",
       "trade_item": "stardewcraft:omni_geode",
       "trade_item_count": 5
@@ -30,6 +40,38 @@
       "item": "stardewcraft:bomb_item",
       "trade_item": "stardewcraft:quartz",
       "trade_item_count": 5
+    },
+    {
+      "item": "stardewcraft:green_turban",
+      "trade_item": "stardewcraft:omni_geode",
+      "trade_item_count": 50
+    },
+    {
+      "item": "stardewcraft:magic_cowboy_hat",
+      "trade_item": "stardewcraft:omni_geode",
+      "trade_item_count": 333,
+      "day_of_month_parity": 1
+    },
+    {
+      "item": "stardewcraft:magic_turban",
+      "trade_item": "stardewcraft:omni_geode",
+      "trade_item_count": 333,
+      "day_of_month_parity": 2
+    },
+    {
+      "item": "stardewcraft:midnight_beach_bed",
+      "trade_item": "stardewcraft:iridium_bar",
+      "trade_item_count": 15
+    },
+    {
+      "item": "stardewcraft:midnight_beach_double_bed",
+      "trade_item": "stardewcraft:iridium_bar",
+      "trade_item_count": 30
+    },
+    {
+      "item": "stardewcraft:birch_double_bed",
+      "trade_item": "stardewcraft:pearl",
+      "trade_item_count": 1
     },
     {
       "item": "stardewcraft:hay",
@@ -88,16 +130,27 @@
       "day_of_week": 5
     },
     {
-      "item": "stardewcraft:mine_ladder",
+      "item": "stardewcraft:staircase",
       "trade_item": "stardewcraft:jade",
       "trade_item_count": 1,
       "day_of_week": 6
+    },
+    {
+      "item": "stardewcraft:butterfly_hutch",
+      "trade_item": "stardewcraft:bat_wing",
+      "trade_item_count": 200
     },
     {
       "item": "recipe:stardewcraft:warp_totem_desert",
       "stock": 1,
       "trade_item": "stardewcraft:iridium_bar",
       "trade_item_count": 10
+    },
+    {
+      "item": "stardewcraft:mine_ladder",
+      "trade_item": "stardewcraft:jade",
+      "trade_item_count": 1,
+      "day_of_week": 6
     },
     {
       "item": "stardewcraftsve:gold_carrot_seed",

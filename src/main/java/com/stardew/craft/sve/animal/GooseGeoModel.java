@@ -1,10 +1,10 @@
 package com.stardew.craft.sve.animal;
 
 import com.stardew.craft.sve.StardewcraftsveMod;
+import com.stardew.craft.client.model.nativebb.BlockbenchModel;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
 
-public final class GooseGeoModel extends GeoModel<GooseEntity> {
+public final class GooseGeoModel extends BlockbenchModel<GooseEntity> {
     @Override
     public ResourceLocation getModelResource(GooseEntity goose) {
         return resource("geo/entity/animal/" + agePrefix(goose) + "goose_entity.geo.json");

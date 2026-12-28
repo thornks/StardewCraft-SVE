@@ -1,81 +1,49 @@
 package com.stardew.craft.sve.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.stardew.craft.communitycenter.data.BundleDefinition;
-import com.stardew.craft.communitycenter.state.CommunityCenterSavedData;
-import com.stardew.craft.sve.SveBundleContext;
 import com.stardew.craft.sve.SveCommunityBundles;
-import com.stardew.craft.sve.SveCommunityCenterDataView;
+import com.stardew.craft.communitycenter.state.CommunityCenterSavedData;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.UUID;
 
+/** Only migrate already-created, short slot arrays; the host owns progress and completion. */
 @Mixin(value = CommunityCenterSavedData.class, remap = false)
-public abstract class CommunityCenterSavedDataMixin implements SveCommunityCenterDataView {
+public abstract class CommunityCenterSavedDataMixin {
     @Shadow @Final private Map<UUID, ?> playerData;
+    @Invoker("progressKey")
+    protected abstract UUID stardewcraftsve$progressKey(UUID player);
 
-    @Override
-    public Map<UUID, ?> stardewcraftsve$getPlayerDataView() {
-        return Map.copyOf(playerData);
+    @Inject(method = "getSlots(Ljava/util/UUID;I)[Z", at = @At("RETURN"), cancellable = true)
+    private void stardewcraftsve$expandBeforeDeposit(
+            UUID player, int bundleId, CallbackInfoReturnable<boolean[]> cir) {
+        if (!SveCommunityBundles.mayExpand(bundleId, cir.getReturnValue().length)) return;
+        boolean[] expanded = stardewcraftsve$expandExisting(player, bundleId);
+        if (expanded != null) cir.setReturnValue(expanded);
     }
 
-    @Inject(method = "getSlots(Ljava/util/UUID;I)[Z", at = @At("RETURN"), cancellable = true, require = 1)
-    private void stardewcraftsve$resizeBundleSlots(
-            UUID player,
-            int bundleId,
-            CallbackInfoReturnable<boolean[]> cir
-    ) {
-        BundleDefinition definition = SveCommunityBundles.getBundleForPlayer(player, bundleId);
-        boolean[] current = cir.getReturnValue();
-        if (definition == null || current.length == definition.totalSlots()) return;
-
-        boolean[] resized = Arrays.copyOf(current, definition.totalSlots());
-        Object progress = playerData.get(player);
-        if (progress instanceof CommunityCenterPlayerProgressAccessor accessor) {
-            accessor.stardewcraftsve$getBundleSlots().put(bundleId, resized);
-            ((CommunityCenterSavedData) (Object) this).setDirty();
-            cir.setReturnValue(resized);
-        }
+    @Inject(method = "getBundleSlotsView", at = @At("HEAD"))
+    private void stardewcraftsve$expandBeforeSync(
+            UUID player, CallbackInfoReturnable<Map<Integer, boolean[]>> cir) {
+        stardewcraftsve$expandExisting(player, -1);
     }
 
-    @Inject(method = "getBundleSlotsView", at = @At("HEAD"), require = 1)
-    private void stardewcraftsve$normalizeBeforeSync(
-            UUID player,
-            CallbackInfoReturnable<Map<Integer, boolean[]>> cir
-    ) {
-        CommunityCenterSavedData self = (CommunityCenterSavedData) (Object) this;
-        for (BundleDefinition definition : SveCommunityBundles.getAllBundlesForPlayer(player)) {
-            self.getSlots(player, definition.bundleId());
+    private boolean[] stardewcraftsve$expandExisting(UUID player, int requested) {
+        if (!(playerData.get(stardewcraftsve$progressKey(player)) instanceof CommunityCenterPlayerProgressAccessor progress)) {
+            return null;
         }
-    }
-
-    @Inject(method = "isBundleComplete", at = @At("HEAD"), cancellable = true, require = 1)
-    private void stardewcraftsve$useFarmRequiredCount(
-            UUID player, int bundleId, CallbackInfoReturnable<Boolean> cir) {
-        BundleDefinition definition = SveCommunityBundles.getBundleForPlayer(player, bundleId);
-        if (definition == null) {
-            cir.setReturnValue(false);
-            return;
+        var slots = progress.stardewcraftsve$getBundleSlots();
+        if (!SveCommunityBundles.expandShortSlots(ServerLifecycleHooks.getCurrentServer(), player, slots, requested)) {
+            return null;
         }
-        CommunityCenterSavedData self = (CommunityCenterSavedData) (Object) this;
-        cir.setReturnValue(self.countFilledSlots(player, bundleId) >= definition.requiredCount());
-    }
-
-    @WrapMethod(method = "completeAll", require = 1)
-    private void stardewcraftsve$withCompleteAllContext(UUID player, Operation<Void> original) {
-        SveBundleContext.enter(player);
-        try {
-            original.call(player);
-        } finally {
-            SveBundleContext.exit();
-        }
+        ((CommunityCenterSavedData) (Object) this).setDirty();
+        return requested == -1 ? null : slots.get(requested);
     }
 }

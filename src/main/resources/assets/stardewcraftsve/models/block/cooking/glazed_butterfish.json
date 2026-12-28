@@ -1,0 +1,278 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/glazed_butterfish",
+		"particle": "stardewcraftsve:block/cooking/glazed_butterfish_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed lip and well",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 5.5, 7.75, 5.75], "texture": "#skin"},
+				"east": {"uv": [4.25, 5.5, 7.75, 5.75], "texture": "#skin"},
+				"south": {"uv": [4.25, 5.5, 7.75, 5.75], "texture": "#skin"},
+				"west": {"uv": [4.25, 5.5, 7.75, 5.75], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [4.25, 0.25, 6.25, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Seared bottom",
+			"from": [4.45475, 1, 5.55094],
+			"to": [10.32176, 1.62, 9.8159],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [7.38825, 1.31, 7.68342]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Puffed batter",
+			"from": [4.42863, 1.62, 5.05248],
+			"to": [10.33136, 3.32, 10.30752],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [7.38, 2.47, 7.68]},
+			"faces": {
+				"north": {"uv": [13.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"east": {"uv": [4.25, 4.25, 5.25, 5], "texture": "#skin"},
+				"south": {"uv": [13.25, 0.25, 15.25, 1], "texture": "#skin"},
+				"west": {"uv": [4.25, 4.25, 5.25, 5], "texture": "#skin"},
+				"up": {"uv": [6.75, 0.25, 8.25, 1.5], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Head",
+			"from": [3.50195, 1.605, 4.10338],
+			"to": [4.72536, 3.275, 8.40642],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [4.11365, 2.44, 6.2549]},
+			"faces": {
+				"north": {"uv": [8.5, 4.25, 9, 5], "texture": "#skin"},
+				"east": {"uv": [8.5, 4.25, 9, 5], "texture": "#skin"},
+				"south": {"uv": [8.5, 4.25, 9, 5], "texture": "#skin"},
+				"west": {"uv": [9.5, 4.25, 10.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [8.75, 0.25, 9.25, 1.5], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Muzzle",
+			"from": [2.81403, 1.775, 4.60735],
+			"to": [3.59094, 2.885, 7.16823],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [3.20248, 2.33, 5.88779]},
+			"faces": {
+				"north": {"uv": [1.75, 5.5, 2.5, 6], "texture": "#skin"},
+				"south": {"uv": [1.75, 5.5, 2.5, 6], "texture": "#skin"},
+				"west": {"uv": [11.25, 4.25, 12.25, 4.75], "texture": "#skin"},
+				"up": {"uv": [11.75, 0.25, 12.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Taper",
+			"from": [10.04601, 1.7, 7.4248],
+			"to": [11.16226, 3.22, 10.7092],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.60413, 2.46, 9.067]},
+			"faces": {
+				"north": {"uv": [8.5, 4.25, 9, 5], "texture": "#skin"},
+				"east": {"uv": [9.5, 4.25, 10.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [8.5, 4.25, 9, 5], "texture": "#skin"},
+				"up": {"uv": [11.75, 0.25, 12.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Tail stock",
+			"from": [10.61957, 1.825, 8.61691],
+			"to": [12.11981, 2.895, 10.25435],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [11.36969, 2.36, 9.43563]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [2.5, 4.25, 3.75, 5], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fork -1",
+			"from": [11.37012, 1.92, 8.141],
+			"to": [13.79015, 2.77, 9.69276],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12.58013, 2.345, 8.91688]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [5.75, 4.25, 6.75, 5], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crisp fin -1",
+			"from": [7.83686, 2.11, 4.85669],
+			"to": [10.38191, 2.75, 5.98005],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9.10939, 2.43, 5.41837]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 4.25, 15.25, 4.75], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fork 1",
+			"from": [10.6342, 2.01, 9.91765],
+			"to": [13.05423, 2.86, 11.46941],
+			"rotation": {"angle": -45, "axis": "y", "origin": [11.84422, 2.435, 10.69353]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [5.75, 4.25, 6.75, 5], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Crisp fin 1",
+			"from": [5.73113, 2.23, 9.9404],
+			"to": [8.27618, 2.87, 11.06376],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.00365, 2.55, 10.50208]},
+			"faces": {
+				"north": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"east": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"south": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"west": {"uv": [12.75, 4.25, 13.75, 4.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 4.25, 15.25, 4.75], "texture": "#skin"},
+				"down": {"uv": [0.25, 4.25, 2, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glazed crown",
+			"from": [4.83214, 3.32, 5.56912],
+			"to": [9.77936, 3.84, 9.72936],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [7.30575, 3.58, 7.64924]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"south": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [9.75, 0.25, 11.25, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Batter ridge 1",
+			"from": [5.54221, 3.805, 5.68192],
+			"to": [6.35484, 4.155, 8.84256],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.94853, 3.98, 7.26224]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"south": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [7.25, 4.25, 8, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Batter ridge 2",
+			"from": [6.86107, 3.805, 6.23386],
+			"to": [7.6737, 4.155, 9.1565],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.26739, 3.98, 7.69518]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"south": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [7.25, 4.25, 8, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Batter ridge 3",
+			"from": [8.17994, 3.805, 6.7858],
+			"to": [8.99257, 4.155, 9.47044],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.58625, 3.98, 8.12812]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"south": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [7.25, 4.25, 8, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glaze spill",
+			"from": [6.07799, 3.215, 4.51235],
+			"to": [7.43535, 3.605, 5.55003],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [6.75667, 3.41, 5.03119]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [3, 5.5, 3.75, 6], "texture": "#skin"},
+				"down": {"uv": [9.5, 4.25, 10.75, 4.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glaze edge",
+			"from": [6.26143, 2.62, 4.52923],
+			"to": [7.56521, 3.52, 4.77675],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [6.91332, 3.07, 4.65299]},
+			"faces": {
+				"north": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"east": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"west": {"uv": [0.25, 5.5, 1.25, 6], "texture": "#skin"},
+				"up": {"uv": [3, 5.5, 3.75, 6], "texture": "#skin"},
+				"down": {"uv": [9.5, 4.25, 10.75, 4.75], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain plate",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Whole butterfish",
+			"origin": [7.38, 1, 7.68],
+			"scope": 0,
+			"color": 2,
+			"children": [1, 2, 3, 4, 5]
+		},
+		{
+			"name": "03 | Crisp fins and forked tail",
+			"origin": [7.38, 1, 7.68],
+			"scope": 0,
+			"color": 1,
+			"children": [6, 7, 8, 9, 10]
+		},
+		{
+			"name": "04 | Lemon gold glaze",
+			"origin": [7.38, 1, 7.68],
+			"scope": 0,
+			"color": 2,
+			"children": [11, 12, 13, 14, 15, 16]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 4.155, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

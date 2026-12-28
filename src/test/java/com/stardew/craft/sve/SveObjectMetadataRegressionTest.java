@@ -4,16 +4,15 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.stardew.craft.blockentity.FishSmokerBlockEntity;
 import com.stardew.craft.sve.collection.SveCollectionCatalog;
-import net.minecraft.world.item.ItemStack;
 
 import java.io.IOException;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -21,8 +20,6 @@ import java.util.regex.Pattern;
 /** Locks object metadata that is easy to confuse with acquisition or collection grouping. */
 public final class SveObjectMetadataRegressionTest {
     private static final Path SOURCE = Path.of("src/main/java/com/stardew/craft/sve/ModItems.java");
-    private static final Path FISH_SMOKER_MIXIN = Path.of(
-            "src/main/java/com/stardew/craft/sve/mixin/FishSmokerBlockEntityMixin.java");
     private static final Path FORAGE_MENU = Path.of(
             "src/main/java/com/stardew/craft/sve/ForageSelectionMenu.java");
     private static final Path CREATIVE_TABS = Path.of(
@@ -49,9 +46,94 @@ public final class SveObjectMetadataRegressionTest {
         validateSmokedFish(source);
         validateFishSmokerCompatibility();
         validateMuseumData();
+        validateTailoring();
         System.out.println("SVE object metadata regression suite passed: artifacts="
                 + ARTIFACTS.size() + ", fishCollection=43, smokerInputs="
                 + SveFishData.SVE_FISH.size());
+    }
+
+    private static void validateTailoring() throws IOException {
+        var registered = SveTestContentResources.registeredItems();
+        var raw = JsonParser.parseString(Files.readString(DATA.resolve("stardewcraftsve/tailoring/materials.json")))
+                .getAsJsonObject();
+        int colors = 0, medium = 0, strong = 0;
+        for (String path : raw.keySet()) {
+            expect(registered.contains("stardewcraftsve:" + path), "Unknown material " + path);
+            var tags = SveTailoring.tags(path);
+            long palette = tags.stream().filter(t -> t.startsWith("color_")).count();
+            expect(palette <= 1, "Non-deterministic dye color " + path);
+            if (palette == 1) colors++;
+            if (tags.contains("dye_medium")) medium++;
+            if (tags.contains("dye_strong")) strong++;
+        }
+        expect(colors == 138 && strong == 8 && medium == 5, "SVE color or strength coverage changed");
+        expect(SveTailoring.tags("prismatic_pop").contains("color_prismatic"), "custom dye picker");
+        expect(SveTailoring.tags("diamond_flower").containsAll(Set.of("color_light_cyan", "dye_medium", "flower_item")),
+                "diamond flower colour and sewing");
+        expect(SveTailoring.tags("shark").containsAll(Set.of("category_fish", "fish_ocean", "color_gray")),
+                "shark sewing and dye");
+        expect(SveTailoring.tags("nectarine").containsAll(Set.of("fruit_tree_item", "season_summer")),
+                "summer tree fruit recipe");
+        expect(!SveTailoring.tags("void_mayo_sandwich").contains("category_fruits"), "sandwich is not fruit");
+        for (var crop : SveCropData.all()) {
+            String category = crop.produceType() == SveCropData.ProduceType.FRUIT ? "category_fruits" : "category_vegetable";
+            expect(SveTailoring.tags(crop.producePath()).contains(category), "Sewing " + crop.producePath());
+        }
+        for (var product : SveKegData.all()) {
+            expect(SveKegData.byOutputPath(product.outputPath()) == product, "keg product reverse lookup");
+            var tags = SveTailoring.tags(product.outputPath());
+            expect(tags.contains(product.supportsQuality() ? "alcohol_item" : "juice_item")
+                    && tags.size() == 2 && tags.stream().anyMatch(tag -> tag.startsWith("color_")),
+                    "Bottle must not inherit raw crop category or strength: " + product.outputPath());
+        }
+        for (var product : SvePreservesData.preservesJar()) {
+            var tags = SveTailoring.tags(product.displayOutputPath());
+            expect(tags.contains(product.displayOutputPath().endsWith("_jelly") ? "jelly_item" : "pickle_item")
+                    && tags.size() == 2 && tags.stream().anyMatch(tag -> tag.startsWith("color_")),
+                    "Preserve must not inherit raw crop category or strength: " + product.displayOutputPath());
+        }
+        var jelly = Set.of("color_dark_red", "jelly_item", "quality_gold");
+        expect(SveTailoring.mergeTags(jelly, Set.of()) == jelly, "plain host material must not change");
+        var flavored = SveTailoring.mergeTags(jelly, SveTailoring.tags("salal_berry_jelly"));
+        expect(flavored.equals(Set.of("jelly_item", "quality_gold", "color_purple")),
+                "the host's default red must not mask the SVE jelly's dye pot");
+        expect(SveTailoring.mergeTags(Set.of("color_orange", "item_roe"), Set.of("color_blue"))
+                .equals(Set.of("item_roe", "color_blue")), "roe keeps its source colour, not a raw fish recipe");
+        expect(SveTailoring.mergeTags(Set.of("color_red"), Set.of("flower_item")).contains("color_red"),
+                "a sewing-only tag never clears a colour");
+        validateSewingPriority();
+    }
+
+    private static void validateSewingPriority() throws IOException {
+        // SC chooses the first matching row, so the presence of a tag alone does not prove the result.
+        String resource = "/data/stardewcraft/tailoring/recipes.json";
+        try (var stream = SveObjectMetadataRegressionTest.class.getResourceAsStream(resource)) {
+            if (stream == null) throw new AssertionError("Missing host resource " + resource);
+            var recipes = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonArray();
+            var expected = Map.ofEntries(
+                    Map.entry("cucumber", "(S)1159"), Map.entry("butternut_squash", "(S)1129"),
+                    Map.entry("sweet_potato", "(S)1140"), Map.entry("shark", "(S)1259"),
+                    Map.entry("viper_eel", "(H)55"), Map.entry("tadpole", "(S)1157"),
+                    Map.entry("nectarine", "(P)13"), Map.entry("pear", "(P)12"),
+                    Map.entry("winter_star_rose", "(P)2"), Map.entry("salal_berry_wine", "(S)1138"),
+                    Map.entry("salal_berry_jelly", "(S)1092"), Map.entry("cucumber_pickles", "(S)1091"),
+                    Map.entry("cucumber_juice", "(S)1209"), Map.entry("birch_seed", "(H)53"));
+            for (var pair : expected.entrySet()) {
+                var tags = new LinkedHashSet<>(SveTailoring.tags(pair.getKey()));
+                tags.add("item_" + pair.getKey());
+                String found = null;
+                for (var element : recipes) {
+                    var recipe = element.getAsJsonObject();
+                    var feed = recipe.getAsJsonArray("FirstItemTags");
+                    if (feed.size() != 1 || !"item_cloth".equals(feed.get(0).getAsString())) continue;
+                    var spool = recipe.getAsJsonArray("SecondItemTags");
+                    if (!spool.asList().stream().map(JsonElement::getAsString).allMatch(tags::contains)) continue;
+                    found = recipe.get("CraftedItemId").getAsString();
+                    break;
+                }
+                expect(pair.getValue().equals(found), "Cloth + " + pair.getKey() + " produced " + found);
+            }
+        }
     }
 
     private static void validateCollections() throws IOException {
@@ -159,9 +241,9 @@ public final class SveObjectMetadataRegressionTest {
         Set<String> expected = Set.copyOf(SveFishData.SVE_FISH);
         expect(expected.size() == 43, "Expected 43 category -4 smoker inputs");
         expect(!expected.contains("dulse_seaweed"), "Dulse Seaweed must not be smokeable");
-        expect(SveContentAcquisitionCatalog.exclusions().containsKey(
+        expect(!SveContentAcquisitionCatalog.exclusions().containsKey(
                         "stardewcraftsve:smoked_sea_sponge"),
-                "Smoked Sea Sponge must remain planned until its SVE resource zone is ported");
+                "Ginger Island Sea Sponge must unlock its smoked variant");
         expect(SveContentAcquisitionCatalog.exclusions().containsKey(
                         "stardewcraftsve:smoked_swamp_crab"),
                 "Smoked Swamp Crab must remain planned until its SVE resource zone is ported");
@@ -199,28 +281,14 @@ public final class SveObjectMetadataRegressionTest {
     }
 
     private static void validateFishSmokerCompatibility() throws IOException {
-        Method hostMethod;
-        try {
-            hostMethod = FishSmokerBlockEntity.class.getDeclaredMethod(
-                    "createSmokedOutput", ItemStack.class);
-        } catch (ReflectiveOperationException exception) {
-            throw new AssertionError(
-                    "StardewCraft fish smoker output hook changed; update the SVE compatibility Mixin",
-                    exception);
-        }
-        expect(Modifier.isPrivate(hostMethod.getModifiers())
-                        && Modifier.isStatic(hostMethod.getModifiers())
-                        && hostMethod.getReturnType() == ItemStack.class,
-                "Unexpected StardewCraft createSmokedOutput signature");
-
-        String mixin = Files.readString(FISH_SMOKER_MIXIN);
-        expect(mixin.contains("@Inject(method = \"createSmokedOutput\"")
-                        && mixin.contains("require = 1"),
-                "Fish smoker compatibility hook must fail loudly when the host method changes");
-        expect(mixin.contains("StardewcraftsveMod.MODID")
-                        && mixin.contains("\"smoked_\" + inputId.getPath()")
-                        && mixin.contains("output instanceof SmokedFishItem"),
-                "Fish smoker compatibility hook no longer resolves validated SVE smoked items");
+        String machines = Files.readString(SOURCE.resolveSibling("SveArtisanMachines.java"));
+        expect(machines.contains("StardewArtisanResolvers.registerSmokedOutput(")
+                        && machines.contains("StardewArtisanResolvers.registerSeedMakerOutput(")
+                        && machines.contains("StardewMachineTypes.register("),
+                "The archive and runtime must share the public machine types and output resolvers");
+        expect(Files.readString(SOURCE.resolveSibling("StardewcraftsveMod.java"))
+                        .contains("SveArtisanMachines.register();"),
+                "SVE must register its machine descriptors before the JEI registry freezes");
     }
 
     private static void validateMuseumData() throws IOException {

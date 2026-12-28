@@ -1,5 +1,7 @@
 package com.stardew.craft.sve.tree;
 
+import com.stardew.craft.core.ModDimensions;
+import com.stardew.craft.core.ModMiningDimensions;
 import com.stardew.craft.sve.tree.wild.SveWildTreeType;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
@@ -17,14 +19,14 @@ import java.nio.file.Path;
 public final class SveTreeRulesTest {
     private static final Path WILD_GROWTH_MANAGER = Path.of(
             "src/main/java/com/stardew/craft/sve/tree/wild/SveWildTreeGrowthManager.java");
-    private static final Path DAILY_DEBRIS_MIXIN = Path.of(
-            "src/main/java/com/stardew/craft/sve/mixin/FarmDebrisDailyServiceMixin.java");
+    private static final Path DAILY_DEBRIS_ADAPTER = Path.of(
+            "src/main/java/com/stardew/craft/sve/tree/wild/SveFarmWildTreeGeneration.java");
+    private static final Path TREE_RUNTIME_ADAPTER = Path.of(
+            "src/main/java/com/stardew/craft/sve/tree/SveTreeRuntimeData.java");
     private static final Path INTERACTION_HINT_PROVIDER = Path.of(
             "src/main/java/com/stardew/craft/sve/SveInteractionHintProvider.java");
     private static final String DAILY_DEBRIS_CLASS =
             "/com/stardew/craft/farm/FarmDebrisDailyService.class";
-    private static final String SPAWN_RANDOM_DEBRIS_DESCRIPTOR =
-            "(Lnet/minecraft/server/level/ServerLevel;Lcom/stardew/craft/farm/FarmInstance;IZI)V";
 
     private SveTreeRulesTest() {
     }
@@ -32,7 +34,12 @@ public final class SveTreeRulesTest {
     public static void main(String[] args) throws IOException {
         fruitTreeGrowthStagesAndSeasons();
         offlineDaysUseTheCorrectSeason();
+        fruitTreeHarvestAndRecovery();
+        expect(SveSaplingSchedule.supports(ModDimensions.STARDEW_VALLEY), "Valley tree growth");
+        expect(SveSaplingSchedule.supports(ModDimensions.GINGER_ISLAND), "Island tree growth");
+        expect(!SveSaplingSchedule.supports(ModMiningDimensions.STARDEW_MINING), "No new mine growth");
         wildTreeGeometryAndTapperRules();
+        wildTreeTapperRejectsStumps();
         wildTreeInteractionHintUsesPublicApi();
         dailyWildTreeSpawningStaysHostOwned();
         System.out.println("SVE tree rule regression suite passed");
@@ -48,6 +55,32 @@ public final class SveTreeRulesTest {
         expectEquals(2, SveFruitTreeType.PEAR.visualStageFromDaysRemaining(14), "stage three");
         expectEquals(3, SveFruitTreeType.PEAR.visualStageFromDaysRemaining(7), "stage four");
         expectEquals(3, SveFruitTreeType.PEAR.visualStageFromDaysRemaining(0), "last sapling stage");
+    }
+
+    private static void fruitTreeHarvestAndRecovery() {
+        expectEquals(28, SveFruitTreeGrowthManager.morningsToMaturity(28, 0, false), "fertile soil");
+        expectEquals(35, SveFruitTreeGrowthManager.morningsToMaturity(28, 0, true), "infertile soil");
+        expectEquals(1, SveFruitTreeGrowthManager.morningsToMaturity(1, 1, true), "infertile carry");
+        var empty = new SveFruitTreeRules.Stock(0, 0);
+        var struck = new SveFruitTreeRules.Stock(0, 4);
+        expectEquals(1, empty.advance(28, 1, false, s -> s == 0, 1, 3).count(), "age-zero pear");
+        expectEquals(3, empty.advance(28, 4, false, s -> s == 1, 1, 3).count(), "offline first summer");
+        expectEquals(2, empty.advance(85, 1, true, s -> false, 2, 4).count(), "greenhouse provider");
+        expectEquals(3, struck.advance(29, 3, false, s -> s == 0, 1, 3).count(), "out of season coal");
+        expectEquals(0, struck.advance(85, 3, false, s -> s == 1, 1, 3).count(), "winter no coal");
+        expectEquals(0, struck.advance(29, 4, false, s -> s == 0, 1, 3).count(), "discard unpicked coal");
+        expectEquals(1, struck.advance(26, 4, false, s -> s == 1, 1, 3).count(), "recovery fruit");
+        for (int start = 1; start <= 112; start++) {
+            for (int remaining = 0; remaining <= 4; remaining++) {
+                var original = new SveFruitTreeRules.Stock(2, remaining);
+                var stepped = original;
+                for (int days = 1; days <= 245; days++) {
+                    stepped = stepped.advance(start + days - 1, 1, false, s -> s == 2, 2, 150);
+                    var jumped = original.advance(start, days, false, s -> s == 2, 2, 150);
+                    if (!stepped.equals(jumped)) throw new AssertionError("offline yield: " + start + "/" + days);
+                }
+            }
+        }
     }
 
     private static void offlineDaysUseTheCorrectSeason() {
@@ -71,6 +104,12 @@ public final class SveTreeRulesTest {
                 "birch trunk must be taller than fir");
     }
 
+    private static void wildTreeTapperRejectsStumps() throws IOException {
+        String source = Files.readString(TREE_RUNTIME_ADAPTER);
+        expect(source.contains("SveWildTreeBlock.isLiveTree(state, type)"),
+                "wild-tree runtime must reject felled stumps for tapper/debug operations");
+    }
+
     private static void wildTreeInteractionHintUsesPublicApi() throws IOException {
         String source = Files.readString(INTERACTION_HINT_PROVIDER);
         expect(source.contains("StardewInteractionHints.register"),
@@ -92,15 +131,13 @@ public final class SveTreeRulesTest {
         expect(!managerSource.contains("LastNaturalFarmSpawnDay"),
                 "legacy independent farm-spawn state must not be persisted");
 
-        String mixinSource = Files.readString(DAILY_DEBRIS_MIXIN);
-        expect(mixinSource.contains("@Mixin(FarmDebrisDailyService.class)"),
-                "daily debris integration must target the host service");
-        expect(mixinSource.contains("method = \"spawnRandomDebris\""),
-                "daily debris integration must only wrap host random debris placement");
-        expect(mixinSource.contains("SveFarmWildTreeGeneration.placeDebrisBlock"),
-                "daily debris integration must reuse the initial-farm sapling replacement rules");
-        expect(mixinSource.contains("require = 2"),
-                "daily debris integration must fail fast if the 0.5.5 host call count changes");
+        String adapterSource = Files.readString(DAILY_DEBRIS_ADAPTER);
+        expect(adapterSource.contains("StardewFarmDebrisPlacements.register"),
+                "daily debris integration must use the host public placement registry");
+        expect(adapterSource.contains("Stage.YOUNG_TREE"),
+                "daily debris integration must only replace host young-tree placements");
+        expect(adapterSource.contains("placeDebrisBlock("),
+                "initial farm generation must retain its dedicated placement path");
 
         ClassNode hostClass = new ClassNode();
         try (InputStream stream = SveTreeRulesTest.class.getResourceAsStream(DAILY_DEBRIS_CLASS)) {
@@ -108,24 +145,21 @@ public final class SveTreeRulesTest {
             new ClassReader(stream).accept(hostClass, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         }
         MethodNode target = hostClass.methods.stream()
-                .filter(method -> method.name.equals("spawnRandomDebris")
-                        && method.desc.equals(SPAWN_RANDOM_DEBRIS_DESCRIPTOR))
+                .filter(method -> method.name.equals("spawnRandomDebris"))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError(
-                        "StardewCraft 0.5.5 spawnRandomDebris signature changed"));
-        int setBlockCalls = 0;
+                        "StardewCraft daily debris service no longer exposes spawnRandomDebris"));
+        boolean usesRegistry = false;
         for (AbstractInsnNode instruction : target.instructions) {
-            if (instruction.getOpcode() == Opcodes.INVOKEVIRTUAL
-                    && instruction instanceof MethodInsnNode method
-                    && method.owner.equals("net/minecraft/server/level/ServerLevel")
-                    && method.name.equals("setBlock")
-                    && method.desc.equals(
-                            "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z")) {
-                setBlockCalls++;
+            if (instruction instanceof MethodInsnNode method
+                    && method.owner.contains("StardewFarmDebrisPlacementRegistry")
+                    && method.name.equals("resolve")) {
+                usesRegistry = true;
+                break;
             }
         }
-        expectEquals(2, setBlockCalls,
-                "StardewCraft 0.5.5 daily debris setBlock call count");
+        expect(usesRegistry,
+                "StardewCraft daily debris service must invoke the public placement registry");
     }
 
     private static void expect(boolean condition, String label) {

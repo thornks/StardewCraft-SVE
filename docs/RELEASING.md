@@ -7,8 +7,9 @@ The release pipeline builds StardewCraftSVE from pinned inputs and refuses to pu
 The authoritative versions are stored in `gradle.properties`:
 
 - `mod_version` controls the archive name and the version embedded in `neoforge.mods.toml`;
+- `stardewcraft_version` is the minimum runtime version; `stardewcraft_prebuilt_sha256` verifies the official development dependency;
 - `stardewcraft_source_commit` pins the exact Starfield Pastoral source used as the compile dependency;
-- NeoForge, JEI, GeckoLib, and Jade use fixed versions;
+- NeoForge, JEI, and Jade use fixed versions;
 - Gradle dependency verification records SHA-256 values for resolved Maven artifacts;
 - the Gradle wrapper pins both Gradle 8.9 and its distribution SHA-256;
 - CI and release jobs use Temurin Java `21.0.8+9.0.LTS` on `ubuntu-24.04`.
@@ -18,7 +19,7 @@ Archive entry order, file timestamps, and file permissions are normalized by `bu
 
 ## Local Verification
 
-With the official `stardewcraft-0.5.5.jar` in the parent directory:
+With the official `stardewcraft-0.7.1.jar` in the parent directory:
 
 ```powershell
 .\gradlew.bat clean releaseBundle --no-daemon
@@ -28,7 +29,7 @@ The default local JAR is checked against the pinned SHA-256 before compilation. 
 
 ```powershell
 .\gradlew.bat clean releaseBundle --no-daemon `
-  -Pstardewcraft_jar=C:\path\to\stardewcraft-0.5.5.jar
+  -Pstardewcraft_jar=C:\path\to\stardewcraft-0.7.1.jar
 ```
 
 Release files are written to `build/release`:
@@ -39,6 +40,12 @@ Release files are written to `build/release`:
 
 On Linux or Git Bash, `tools/prepare_stardewcraft.sh` clones and builds the pinned StardewCraft source automatically.
 
+## Compatibility checks
+
+Before tagging a new host version, verify the official JAR as well as the pinned source build. The host compatibility tests read the dependency JAR directly so addon resources cannot shadow the base shop or NPC data. Check a separate development world on startup and after `/reload` with `/sve contentaudit`, `/sve bundleaudit`, `/sve animalaudit`, `/sve treeaudit` and `/sve fishpondaudit`. Investigate errors and distinguish planned, unported content from broken acquisition routes.
+
+Enter a test world with JEI installed; reaching the main menu does not run recipe registration. After joining and after `/reload`, check the SVE fish, fish pond, gift and machine archive tabs, source-specific roe lookups, four wine qualities and the absence of duplicate subtype errors. Repeat the world-entry check without JEI. Never include temporary run probes in the release build.
+
 ## Publishing
 
 1. Update `mod_version` in `gradle.properties`.
@@ -47,8 +54,8 @@ On Linux or Git Bash, `tools/prepare_stardewcraft.sh` clones and builds the pinn
 4. Create and push the matching annotated tag, for example:
 
 ```bash
-git tag -a v0.2.0 -m "StardewCraftSVE 0.2.0"
-git push origin v0.2.0
+git tag -a v0.2.6 -m "StardewCraftSVE 0.2.6"
+git push origin v0.2.6
 ```
 
 The `Release` workflow then:

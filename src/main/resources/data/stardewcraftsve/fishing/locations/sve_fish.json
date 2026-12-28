@@ -367,6 +367,30 @@
       "depthMultiplier": 0.2
     },
     {
+      "id": "dulse_seaweed",
+      "precedence": 0,
+      "item": "stardewcraftsve:dulse_seaweed",
+      "biomeTags": [
+        "#stardewcraft:is_beach",
+        "#stardewcraft:is_ocean"
+      ],
+      "canBeInherited": true,
+      "biomes": [],
+      "chance": 1,
+      "difficulty": 0,
+      "motionType": 3,
+      "minFishSize": 5,
+      "maxFishSize": 30,
+      "minFishingLevel": 0,
+      "seasons": ["spring", "summer", "fall", "winter"],
+      "weather": "any",
+      "timeRanges": [[600, 2600]],
+      "maxDepth": 0,
+      "spawnRate": 0.1,
+      "depthMultiplier": 0,
+      "skipMinigame": true
+    },
+    {
       "id": "fiber_goby",
       "precedence": 0,
       "item": "stardewcraftsve:fiber_goby",
@@ -1101,6 +1125,7 @@
       "item": "stardewcraftsve:starfish",
       "biomeTags": [
         "#stardewcraft:is_beach",
+        "#stardewcraft:is_ocean",
         "#stardewcraft:is_ginger_island_ocean"
       ],
       "canBeInherited": true,

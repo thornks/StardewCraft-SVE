@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "stardewcraftsve:block/tree/fruit/persimmon_tree",
-    "particle": "stardewcraftsve:block/tree/fruit/persimmon_tree"
+    "particle": "stardewcraftsve:block/tree/fruit/persimmon_tree_particle"
   }
 }

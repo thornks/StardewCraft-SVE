@@ -2,25 +2,28 @@ package com.stardew.craft.sve;
 
 import com.stardew.craft.core.ModDimensions;
 import com.stardew.craft.shop.SaloonService;
+import com.stardew.craft.sve.animal.SveAnimalData;
+import com.stardew.craft.sve.animal.SveAnimalEntities;
+import com.stardew.craft.sve.animal.SveAnimalSounds;
+import com.stardew.craft.sve.animal.SveAnimalRegistrations;
+import com.stardew.craft.sve.client.SveAnimalClientCompatibility;
+import com.stardew.craft.sve.network.SveNetwork;
+import com.stardew.craft.sve.tree.SveFruitTreeGrowthManager;
+import com.stardew.craft.sve.tree.SveTreeData;
+import com.stardew.craft.sve.tree.wild.SveFarmWildTreeGeneration;
+import com.stardew.craft.sve.tree.wild.SveWildTreeGrowthManager;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import com.stardew.craft.sve.tree.SveFruitTreeGrowthManager;
-import com.stardew.craft.sve.tree.wild.SveWildTreeGrowthManager;
-import com.stardew.craft.sve.animal.SveAnimalData;
-import com.stardew.craft.sve.animal.SveAnimalEntities;
-import com.stardew.craft.sve.network.SveNetwork;
-import com.stardew.craft.npc.runtime.NpcSpawnManager;
 
 @Mod(StardewcraftsveMod.MODID)
 public class StardewcraftsveMod {
@@ -34,11 +37,30 @@ public class StardewcraftsveMod {
         }
 
         SveActions.register();
+        SveCommunityBundles.register();
+        SveBundleDifficultyData.register();
         verifyRecipeShopNamespaceCompatibility();
         SveWeaponData.register();
+        com.stardew.craft.sve.combat.SveWeaponSkills.register();
+        SveCaskAgingResolver.register();
+        SveArtisanMachines.register();
         SveHeavyShieldHandler.register();
         SveCropData.register();
+        SveIslandCrops.register();
+        SveFishing.register();
+        SveTreeData.register();
+        SveFarmCaveFruits.register();
+        SveLocationArtifactDrops.register();
+        SveFarmWildTreeGeneration.register();
         SveAnimalData.register();
+        SveAnimalRegistrations.register();
+        // Purchase-display entries are consumed only by the client livestock
+        // screen.  Do not register the client catalogue on a dedicated server:
+        // the public API is common, but its display snapshot is a client view
+        // and should not be populated in the server process.
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            SveAnimalClientCompatibility.register();
+        }
         SveDebugSeasonState.registerSeasonRule();
         SveInteractionHintProvider.register();
 
@@ -46,32 +68,19 @@ public class StardewcraftsveMod {
         ModItems.STARDEWCRAFT_ITEMS.register(modEventBus);
         ModItems.SMOKED_FISH_ITEMS.register(modEventBus);
         ModItems.ARTISAN_ITEMS.register(modEventBus);
+        SvePlacedFoodBlock.register(ModBlocks.BLOCKS, modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenuTypes.MENUS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         SveAnimalEntities.ENTITY_TYPES.register(modEventBus);
+        SveAnimalSounds.SOUNDS.register(modEventBus);
         modEventBus.addListener(SveAnimalEntities::onEntityAttributeCreation);
         modEventBus.addListener(SveNetwork::register);
 
         NeoForge.EVENT_BUS.addListener(
                 PlayerEvent.PlayerLoggedInEvent.class,
                 SveFriendshipRewards::onPlayerLoggedIn);
-        // Run after StardewCraft's own login handler. 0.5.6 keeps NPC existence
-        // maintenance separate from time simulation; re-running the idempotent
-        // entry sweep here recovers entities when the host listener observed a
-        // stale process-local player state during a world switch.
-        NeoForge.EVENT_BUS.addListener(
-                EventPriority.LOWEST,
-                PlayerEvent.PlayerLoggedInEvent.class,
-                event -> {
-                    if (!(event.getEntity() instanceof ServerPlayer player)) return;
-                    ServerLevel level = player.serverLevel();
-                    if (level.dimension().equals(ModDimensions.STARDEW_VALLEY)) {
-                        NpcSpawnManager.onPlayerEntered(level);
-                        NpcSpawnManager.tick(level);
-                    }
-                });
         NeoForge.EVENT_BUS.addListener(
                 PlayerEvent.PlayerLoggedOutEvent.class,
                 event -> SveBundleSelectionPending.remove(event.getEntity().getUUID()));
@@ -83,15 +92,17 @@ public class StardewcraftsveMod {
         SveNpcGiftInteractionProvider.register();
         MorrisDialogueInterceptor.register();
 
-        // The 0.5 public world data API covers loot, but not custom artifact-spot zones.
+        // The host supplies artifact drops; SVE still schedules its own spawn zones.
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> {
             if (event.getServer().getTickCount() % 20 != 0) return;
             ServerLevel svLevel = event.getServer().getLevel(ModDimensions.STARDEW_VALLEY);
             if (svLevel != null) {
                 SveArtifactSpotSpawnService.tick(svLevel);
-                SveFruitTreeGrowthManager.get(svLevel).tick(svLevel);
-                SveWildTreeGrowthManager.get(svLevel).tick(svLevel);
+                SveForageSpawnService.ensureVisitedZones(svLevel);
             }
+            ServerLevel storage = event.getServer().overworld();
+            SveFruitTreeGrowthManager.get(storage).tick(event.getServer());
+            SveWildTreeGrowthManager.get(storage).tick(event.getServer());
         });
 
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event ->

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/big_bark_burger"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/big_bark_burger",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/big_bark_burger",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/big_bark_burger",
+      "y": 270
+    }
+  }
+}

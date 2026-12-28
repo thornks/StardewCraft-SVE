@@ -1,19 +1,22 @@
 package com.stardew.craft.sve;
 
+import com.stardew.craft.api.v1.farm.StardewFarmLifecycle;
+import com.stardew.craft.api.v1.farm.StardewFarmLifecycleListener;
+import com.stardew.craft.communitycenter.network.BundleSyncPayload;
 import com.stardew.craft.farm.FarmInstanceRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
-import javax.annotation.Nonnull;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import javax.annotation.Nonnull;
 
 /** Persistent farm-level selection for SVE's hard community bundles. */
 public final class SveBundleDifficultyData extends SavedData {
@@ -46,11 +49,49 @@ public final class SveBundleDifficultyData extends SavedData {
         return Set.copyOf(hardFarmOwners);
     }
 
-    public static boolean isHardForPlayer(UUID player) {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null) return false;
-        UUID owner = FarmInstanceRegistry.get().getOwnerForPlayer(player);
-        return owner != null && get(server.overworld()).isHard(owner);
+    static void register() {
+        StardewFarmLifecycle.register(ResourceLocation.fromNamespaceAndPath(
+                StardewcraftsveMod.MODID, "bundle_difficulty"), 0, new StardewFarmLifecycleListener() {
+            @Override
+            public void afterCreate(StardewFarmLifecycle.FarmContext context) {
+                MinecraftServer server = context.server();
+                if (server == null) return;
+                UUID owner = context.farm().ownerUuid();
+                Boolean hard = SveBundleSelectionPending.consume(owner);
+                if (hard == null) return;
+                var farm = FarmInstanceRegistry.get(server).getFarm(owner);
+                if (farm == null) return;
+                get(server.overworld()).setHard(owner, hard && farm.remixedBundles().isEmpty());
+                sync(server, owner);
+            }
+
+            @Override
+            public void afterTransfer(StardewFarmLifecycle.TransferResult result) {
+                MinecraftServer server = result.server();
+                if (server == null) return;
+                UUID from = result.source().ownerUuid();
+                UUID to = result.transferred().ownerUuid();
+                get(server.overworld()).transfer(from, to);
+                sync(server, to);
+                for (UUID member : result.transferred().members()) sync(server, member);
+                if (!result.transferred().members().contains(from)) sync(server, from);
+            }
+
+            @Override
+            public void afterDelete(StardewFarmLifecycle.FarmContext context) {
+                MinecraftServer server = context.server();
+                if (server == null) return;
+                UUID owner = context.farm().ownerUuid();
+                get(server.overworld()).remove(owner);
+                sync(server, owner);
+                for (UUID member : context.farm().members()) sync(server, member);
+            }
+        });
+    }
+
+    private static void sync(MinecraftServer server, UUID farmer) {
+        var player = server.getPlayerList().getPlayer(farmer);
+        if (player != null) BundleSyncPayload.sendFullSync(player);
     }
 
     public static SveBundleDifficultyData get(ServerLevel level) {

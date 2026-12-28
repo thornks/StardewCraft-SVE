@@ -1,0 +1,206 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/void_delight",
+		"particle": "stardewcraftsve:block/cooking/void_delight_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.665, 0, 1.665],
+			"to": [14.335, 1, 14.335],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glaze belt",
+			"from": [3.645, 1, 5.3123],
+			"to": [12.355, 1.46, 10.6877],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glaze fore",
+			"from": [5.2923, 1, 10.6877],
+			"to": [10.7077, 1.46, 12.335],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Glaze rear",
+			"from": [5.2923, 1, 3.665],
+			"to": [10.7077, 1.46, 5.3123],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark fillet 1",
+			"from": [4.37, 1.46, 4.71],
+			"to": [11.63, 3.1, 9.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 2.28, 7.23]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"},
+				"down": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shining crust 1",
+			"from": [4.86, 3.1, 4.935],
+			"to": [11.14, 3.38, 9.525],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 3.24, 7.23]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark fillet 2",
+			"from": [4.165, 3.38, 6.015],
+			"to": [11.075, 5.02, 10.865],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [7.62, 4.2, 8.44]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"},
+				"down": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shining crust 2",
+			"from": [4.655, 5.02, 6.24],
+			"to": [10.585, 5.3, 10.64],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [7.62, 5.16, 8.44]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Dark fillet 3",
+			"from": [5.3, 5.3, 5.965],
+			"to": [11.24, 6.94, 10.175],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8.27, 6.12, 8.07]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6, 2.5], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"},
+				"down": {"uv": [6.5, 1, 7.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shining crust 3",
+			"from": [5.79, 6.94, 6.19],
+			"to": [10.75, 7.22, 9.95],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8.27, 7.08, 8.07]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 12.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [12.75, 0.25, 14.75, 2], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fold 0",
+			"from": [4.25699, 6.03435, 8.4878],
+			"to": [8.76599, 6.68565, 10.6922],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.27, 6.36, 9.59]},
+			"faces": {
+				"north": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"south": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"west": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"up": {"uv": [10.25, 1.75, 11.25, 3], "rotation": 90, "texture": "#skin"},
+				"down": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fold 1",
+			"from": [7.87505, 6.03435, 9.1892],
+			"to": [11.46554, 6.68565, 11.3936],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.27, 6.36, 9.59]},
+			"faces": {
+				"north": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"south": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"west": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"},
+				"up": {"uv": [6.5, 2.25, 7.25, 3.5], "rotation": 90, "texture": "#skin"},
+				"down": {"uv": [7.75, 2.25, 8.75, 2.75], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Glaze | black currant",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 9,
+			"children": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+		},
+		{
+			"name": "03 | Mint | two sprigs",
+			"origin": [8.27, 6.36, 9.59],
+			"scope": 0,
+			"color": 4,
+			"children": [10, 11]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.665, 0, 1.665],
+				"to": [14.335, 8.84986, 14.335]
+			}
+		],
+		"policy": "aabb"
+	}
+}

@@ -31,6 +31,7 @@ public enum SveFruitTreeJadeProvider implements IBlockComponentProvider, IServer
     private static final String DAYS_REMAINING = "DaysRemaining";
     private static final String BLOCKED = "Blocked";
     private static final String FRUIT_COUNT = "FruitCount";
+    private static final String LIGHTNING_DAYS = "LightningDays";
     private static final String MAX_FRUIT_COUNT = "MaxFruitCount";
     private static final String DAYS_SINCE_MATURE = "DaysSinceMature";
     private static final String QUALITY = "Quality";
@@ -65,6 +66,7 @@ public enum SveFruitTreeJadeProvider implements IBlockComponentProvider, IServer
         }
         tag.putString(KIND, KIND_MATURE);
         tag.putInt(FRUIT_COUNT, tree.getFruitCount());
+        tag.putInt(LIGHTNING_DAYS, tree.getLightningDays());
         tag.putInt(MAX_FRUIT_COUNT, tree.getMaxStoredFruit());
         tag.putInt(DAYS_SINCE_MATURE, tree.getDaysSinceMature());
         tag.putInt(QUALITY, tree.getCurrentFruitQuality());
@@ -97,11 +99,15 @@ public enum SveFruitTreeJadeProvider implements IBlockComponentProvider, IServer
 
         if (KIND_MATURE.equals(data.getString(KIND))) {
             int fruitCount = data.getInt(FRUIT_COUNT);
-            tooltip.add(Component.translatable(
-                    "stardewcraftsve.tooltip.fruit_tree_fruit", fruitCount, data.getInt(MAX_FRUIT_COUNT)));
+            int lightning = data.getInt(LIGHTNING_DAYS);
+            tooltip.add(Component.translatable(lightning > 0 ? "stardewcraftsve.tooltip.fruit_tree_coal"
+                    : "stardewcraftsve.tooltip.fruit_tree_fruit", fruitCount, data.getInt(MAX_FRUIT_COUNT)));
             tooltip.add(Component.translatable(
                     "stardewcraftsve.tooltip.fruit_tree_age", data.getInt(DAYS_SINCE_MATURE)));
-            if (fruitCount > 0) {
+            if (lightning > 0) {
+                tooltip.add(Component.translatable("stardewcraftsve.tooltip.fruit_tree_recovery", lightning)
+                        .withStyle(ChatFormatting.GRAY));
+            } else if (fruitCount > 0) {
                 tooltip.add(Component.translatable(
                         "stardewcraftsve.tooltip.fruit_tree_quality",
                         QualityHelper.getQualityName(data.getInt(QUALITY))));

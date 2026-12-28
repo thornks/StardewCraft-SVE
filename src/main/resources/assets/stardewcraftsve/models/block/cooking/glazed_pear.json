@@ -1,0 +1,299 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/glazed_pear",
+		"particle": "stardewcraftsve:block/cooking/glazed_pear_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foot belt",
+			"from": [4.885, 1, 6.0687],
+			"to": [11.115, 1.74, 9.9313],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foot fore",
+			"from": [6.0687, 1, 9.9313],
+			"to": [9.9313, 1.74, 11.115],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Foot rear",
+			"from": [6.0687, 1, 4.885],
+			"to": [9.9313, 1.74, 6.0687],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Bowl belt",
+			"from": [3.755, 1.74, 5.3681],
+			"to": [12.245, 3.2, 10.6319],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.74, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Bowl fore",
+			"from": [5.3681, 1.74, 10.6319],
+			"to": [10.6319, 3.2, 12.245],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.74, 8]},
+			"faces": {
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Bowl rear",
+			"from": [5.3681, 1.74, 3.755],
+			"to": [10.6319, 3.2, 5.3681],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.74, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"down": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rim belt",
+			"from": [3.18, 3.2, 5.0116],
+			"to": [12.82, 4.5, 10.9884],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 3.2, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"up": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"},
+				"down": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rim fore",
+			"from": [5.0116, 3.2, 10.9884],
+			"to": [10.9884, 4.5, 12.82],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 3.2, 8]},
+			"faces": {
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"south": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"up": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"},
+				"down": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Rim rear",
+			"from": [5.0116, 3.2, 3.18],
+			"to": [10.9884, 4.5, 5.0116],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 3.2, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"east": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"up": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"},
+				"down": {"uv": [13.5, 1, 15, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Sauce",
+			"from": [4.135, 4.49, 4.135],
+			"to": [11.865, 4.63, 11.865],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.56, 8]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.5, 1], "texture": "#skin"},
+				"up": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"},
+				"down": {"uv": [4.25, 1, 6.25, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Poached base",
+			"from": [5.31, 3.5, 4.595],
+			"to": [10.89, 7.12, 9.865],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.31, 7.23]},
+			"faces": {
+				"north": {"uv": [8.75, 3.5, 10.5, 5.25], "texture": "#skin"},
+				"east": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"south": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"west": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"up": {"uv": [11, 3.75, 12.5, 5.25], "texture": "#skin"},
+				"down": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Taper 1",
+			"from": [5.79, 6.88, 5.12],
+			"to": [10.41, 7.86, 9.34],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.31, 7.23]},
+			"faces": {
+				"north": {"uv": [8.75, 3.5, 10.5, 5.25], "texture": "#skin"},
+				"east": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"south": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"west": {"uv": [13, 3.75, 14.25, 5], "texture": "#skin"},
+				"up": {"uv": [11, 3.75, 12.5, 5.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Taper 2",
+			"from": [6.685, 7.805, 5.475],
+			"to": [10.015, 8.895, 8.985],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.31, 7.23]},
+			"faces": {
+				"north": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"east": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"south": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"west": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"up": {"uv": [6.75, 2.25, 8.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Taper 3",
+			"from": [7.235, 8.875, 5.87],
+			"to": [9.645, 9.985, 8.59],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.31, 7.23]},
+			"faces": {
+				"north": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"east": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"south": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"west": {"uv": [10.25, 1.75, 11.75, 3], "texture": "#skin"},
+				"up": {"uv": [6.75, 2.25, 8.25, 3.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Stalk",
+			"from": [8.135, 9.445, 6.87],
+			"to": [8.745, 11.815, 7.59],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.31, 7.23]},
+			"faces": {
+				"north": {"uv": [4.25, 2.75, 5.5, 3.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 2.75, 5.5, 3.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.75, 5.5, 3.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.75, 5.5, 3.5], "texture": "#skin"},
+				"up": {"uv": [14.75, 3, 15.75, 4], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Cream base",
+			"from": [3.85, 4.62, 7.43],
+			"to": [7.37, 6.11, 11.03],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [5.61, 5.365, 9.23]},
+			"faces": {
+				"north": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"south": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"west": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"up": {"uv": [13.5, 2.25, 14.25, 3], "texture": "#skin"},
+				"down": {"uv": [14.75, 2.25, 15.5, 2.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Swirl",
+			"from": [4.47, 6.11, 8.01],
+			"to": [7.21, 7.26, 10.79],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [5.84, 6.685, 9.4]},
+			"faces": {
+				"north": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"south": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"west": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"up": {"uv": [13.5, 2.25, 14.25, 3], "texture": "#skin"},
+				"down": {"uv": [14.75, 2.25, 15.5, 2.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Peak",
+			"from": [5.39, 7.26, 8.525],
+			"to": [6.85, 8.15, 10.035],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.12, 7.705, 9.28]},
+			"faces": {
+				"north": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"east": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"south": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"west": {"uv": [8.75, 2.25, 9.75, 2.75], "texture": "#skin"},
+				"up": {"uv": [13.5, 2.25, 14.25, 3], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Crock | caramel stoneware",
+			"origin": [8, 1, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+		},
+		{
+			"name": "03 | Pear | honey glaze",
+			"origin": [8.1, 4.3, 7.41],
+			"scope": 0,
+			"color": 1,
+			"children": [11, 12, 13, 14, 15]
+		},
+		{
+			"name": "04 | Cream | hand piped",
+			"origin": [5.49, 4.54, 9.28],
+			"scope": 0,
+			"color": 7,
+			"children": [16, 17, 18]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 11.30644, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

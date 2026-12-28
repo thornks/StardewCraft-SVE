@@ -1,0 +1,145 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/blue_moon_wine",
+		"particle": "stardewcraftsve:block/cooking/blue_moon_wine_particle"
+	},
+	"elements": [
+		{
+			"name": "Kick",
+			"from": [5.69, 0, 5.69],
+			"to": [10.31, 0.74, 10.31],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.37, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 6.25, 1], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 6.25, 1], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 6.25, 1], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 6.25, 1], "texture": "#skin"},
+				"up": {"uv": [9.25, 0.25, 11.25, 2.25], "texture": "#skin"},
+				"down": {"uv": [6.75, 0.25, 8.75, 1.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Cobalt",
+			"from": [5.75, 0.74, 5.75],
+			"to": [10.25, 9.2, 10.25],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.97, 8]},
+			"faces": {
+				"north": {"uv": [11.75, 0.25, 13.75, 3.75], "texture": "#skin"},
+				"east": {"uv": [11.75, 0.25, 13.75, 3.75], "texture": "#skin"},
+				"south": {"uv": [11.75, 0.25, 13.75, 3.75], "texture": "#skin"},
+				"west": {"uv": [11.75, 0.25, 13.75, 3.75], "texture": "#skin"},
+				"up": {"uv": [9.25, 0.25, 11.25, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Shoulder",
+			"from": [6.25, 9.2, 6.25],
+			"to": [9.75, 10.24, 9.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 9.72, 8]},
+			"faces": {
+				"north": {"uv": [6.75, 0.25, 8.75, 1.25], "texture": "#skin"},
+				"east": {"uv": [6.75, 0.25, 8.75, 1.25], "texture": "#skin"},
+				"south": {"uv": [6.75, 0.25, 8.75, 1.25], "texture": "#skin"},
+				"west": {"uv": [6.75, 0.25, 8.75, 1.25], "texture": "#skin"},
+				"up": {"uv": [9.25, 0.25, 11.25, 2.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Neck",
+			"from": [6.965, 10.24, 6.965],
+			"to": [9.035, 12.52, 9.035],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 11.38, 8]},
+			"faces": {
+				"north": {"uv": [14.25, 0.25, 15.25, 1.75], "texture": "#skin"},
+				"east": {"uv": [14.25, 0.25, 15.25, 1.75], "texture": "#skin"},
+				"south": {"uv": [14.25, 0.25, 15.25, 1.75], "texture": "#skin"},
+				"west": {"uv": [14.25, 0.25, 15.25, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Paper label",
+			"from": [5.675, 3.2, 5.675],
+			"to": [10.325, 6.08, 10.325],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.64, 8]},
+			"faces": {
+				"north": {"uv": [5.75, 1.75, 8.75, 4.25], "texture": "#skin"},
+				"east": {"uv": [0.25, 1.75, 1.75, 3.75], "texture": "#skin"},
+				"south": {"uv": [0.25, 1.75, 1.75, 3.75], "texture": "#skin"},
+				"west": {"uv": [0.25, 1.75, 1.75, 3.75], "texture": "#skin"},
+				"up": {"uv": [3.25, 1.5, 5.25, 2.5], "texture": "#skin"},
+				"down": {"uv": [3.25, 1.5, 5.25, 2.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Gilt edge",
+			"from": [6.825, 12.4, 6.825],
+			"to": [9.175, 12.89, 9.175],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 12.645, 8]},
+			"faces": {
+				"north": {"uv": [14.25, 2.25, 15.25, 2.75], "texture": "#skin"},
+				"east": {"uv": [14.25, 2.25, 15.25, 2.75], "texture": "#skin"},
+				"south": {"uv": [14.25, 2.25, 15.25, 2.75], "texture": "#skin"},
+				"west": {"uv": [14.25, 2.25, 15.25, 2.75], "texture": "#skin"},
+				"down": {"uv": [10.5, 2.75, 11.25, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Wax",
+			"from": [6.68, 12.89, 6.68],
+			"to": [9.32, 14.22, 9.32],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 13.555, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [1.75, 0.25, 2.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [3.25, 0.25, 3.75, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Wax wafer",
+			"from": [7.22, 14.22, 7.22],
+			"to": [8.78, 14.51, 8.78],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 14.365, 8]},
+			"faces": {
+				"north": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"south": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [0.25, 0.25, 1.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [1.75, 0.25, 2.75, 1.25], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Glass | moon blue",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 6,
+			"children": [0, 1, 2, 3, 4]
+		},
+		{
+			"name": "02 | Capsule | wax and gilt",
+			"origin": [8, 12.5, 8],
+			"scope": 0,
+			"color": 1,
+			"children": [5, 6, 7]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [5.675, 0, 5.675],
+				"to": [10.325, 14.51, 10.325]
+			}
+		],
+		"policy": "aabb"
+	}
+}

@@ -2,12 +2,29 @@
   "legacy_id": "JojaMart",
   "entries": [
     {
+      "item": "stardewcraft:joja_catalogue",
+      "price": 25000
+    },
+    {
       "item": "stardewcraft:joja_cola",
       "price": 75
     },
     {
+      "item": "stardewcraft:joja_cola_light",
+      "price": 500
+    },
+    {
       "item": "stardewcraft:auto_petter",
-      "price": 50000
+      "price": 50000,
+      "available_when": [
+        {
+          "type": "stardewcraft:seen_event",
+          "data": {
+            "id": "502261",
+            "scope": "host"
+          }
+        }
+      ]
     },
     {
       "item": "stardewcraft:parsnip_seeds",

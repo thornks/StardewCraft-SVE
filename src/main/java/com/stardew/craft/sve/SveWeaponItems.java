@@ -72,7 +72,13 @@ final class SveShieldItem extends SveSwordItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        player.startUsingItem(hand);
+        if (player.getCooldowns().isOnCooldown(this)
+                || (com.stardew.craft.combat.skill.WeaponSkillAnimationLock.isLocked(player, level.getGameTime())
+                && !(player instanceof net.minecraft.server.level.ServerPlayer server
+                && com.stardew.craft.sve.combat.SveWeaponSkills.guarding(server)))) {
+            return InteractionResultHolder.fail(stack);
+        }
+        if (!player.isUsingItem()) player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
 

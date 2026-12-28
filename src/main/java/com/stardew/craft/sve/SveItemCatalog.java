@@ -36,7 +36,7 @@ public final class SveItemCatalog {
             "bearberrys", "nectarine", "pear", "persimmon", "dewdrop_berry");
     private static final List<String> CREATIVE_SEED_EXTRAS = List.of(
             "birch_seed", "fir_cone", "nectarine_sapling", "pear_sapling", "persimmon_sapling");
-    private static final List<String> CREATIVE_COOKING_EXTRAS = List.of(
+    private static final List<String> PREPARED_FOOD_EXTRAS = List.of(
             "grampleton_orange_chicken", "seed_cookie", "void_mayo_sandwich");
     private static final List<String> CREATIVE_ARTISAN_EXTRAS = List.of(
             "aged_blue_moon_wine", "blue_moon_wine", "butter", "goose_mayonnaise", "honey_jar",
@@ -56,6 +56,12 @@ public final class SveItemCatalog {
             .map(SveCookingData.Definition::path)
             .toList();
 
+    /** Finished servings only. Some non-food consumables also extend CookingDishItem. */
+    public static final List<String> PLACED_FOOD = orderedUnique(Stream.of(
+            COOKING.stream(), PREPARED_FOOD_EXTRAS.stream(),
+            Stream.of("blue_moon_wine", "aged_blue_moon_wine"),
+            SveKegData.all().stream().map(SveKegData.Product::outputPath)).flatMap(stream -> stream));
+
     public static final List<String> CREATIVE_CROPS = orderedUnique(Stream.concat(
             SveCropData.all().stream().map(SveCropData.Definition::producePath),
             CREATIVE_CROP_EXTRAS.stream()));
@@ -64,7 +70,7 @@ public final class SveItemCatalog {
             CREATIVE_SEED_EXTRAS.stream()));
     public static final List<String> CREATIVE_COOKING = orderedUnique(Stream.concat(
             COOKING.stream().filter(path -> !path.equals("prismatic_pop")),
-            CREATIVE_COOKING_EXTRAS.stream()));
+            PREPARED_FOOD_EXTRAS.stream()));
     public static final List<String> CREATIVE_ARTISAN_NORMAL = orderedUnique(Stream.of(
             CREATIVE_ARTISAN_EXTRAS.stream(),
             SveKegData.all().stream()

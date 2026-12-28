@@ -3,9 +3,9 @@
   "loved": [
     "stardewcraftsve:golden_goose_egg",
     "stardewcraftsve:prismatic_pop",
-    "stardewcraft:cheese_charcuterie",
-    "stardewcraft:grampleton_orange_chicken",
-    "stardewcraft:baked_berry_oatmeal_supreme",
+    "stardewcraftsve:cheese_charcuterie",
+    "stardewcraftsve:grampleton_orange_chicken",
+    "stardewcraftsve:baked_berry_oatmeal_supreme",
     "stardewcraftsve:aged_blue_moon_wine"
   ],
   "liked": [
@@ -15,7 +15,7 @@
     "stardewcraftsve:dulse_seaweed"
   ],
   "hated": [
-    "stardewcraft:frog_legs",
+    "stardewcraftsve:frog_legs",
     "stardewcraftsve:frog"
   ]
 }

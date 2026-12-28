@@ -42,7 +42,8 @@ public enum SveWildTreeType {
     public int requiredHeight() { return requiredHeight; }
     public int sapCount() { return sapCount; }
     public int tapperDays() { return tapperDays; }
-    public int fallDurationTicks() { return this == FIR ? 24 : 28; }
+    /** Matches the host's prefab tree fall and crack sound. */
+    public int fallDurationTicks() { return 20; }
 
     public int woodCount(net.minecraft.util.RandomSource random) {
         return minWood == maxWood ? minWood : net.minecraft.util.Mth.nextInt(random, minWood, maxWood);
@@ -59,7 +60,11 @@ public enum SveWildTreeType {
     }
 
     public ResourceLocation texture() {
-        return location("textures/block/tree/wild/" + id + "_tree.png");
+        return texture("");
+    }
+
+    ResourceLocation texture(String seasonDirectory) {
+        return location("textures/block/tree/wild/" + seasonDirectory + id + "_tree.png");
     }
 
     public ResourceLocation animation() {

@@ -9,6 +9,7 @@ import com.stardew.craft.combat.WeaponType;
 import com.stardew.craft.item.weapon.WeaponData;
 import com.stardew.craft.item.weapon.WeaponRegistry;
 import com.stardew.craft.item.weapon.WeaponSkillData;
+import com.stardew.craft.sve.combat.SveWeaponSkills;
 import com.stardew.craft.sve.mixin.WeaponRegistryAccessor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +26,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /** Single source of truth for the six weapons defined by SVE 1.15.11. */
 public final class SveWeaponData {
@@ -41,6 +43,26 @@ public final class SveWeaponData {
 
     static List<Definition> all() {
         return List.copyOf(DEFINITIONS.values());
+    }
+
+    public static Set<String> paths() {
+        return DEFINITIONS.keySet();
+    }
+
+    public static String displayType(ItemStack stack, String fallback) {
+        var key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Definition definition = DEFINITIONS.get(key.getPath());
+        return definition != null && StardewcraftsveMod.MODID.equals(key.getNamespace())
+                ? definition.displayTypeKey() : fallback;
+    }
+
+    /** Only translate a skill-family lookup. Damage, cooldowns and packets keep the released item ID. */
+    public static String skillFamily(String logicId, ItemStack weapon) {
+        Definition definition = DEFINITIONS.get(logicId);
+        if (definition == null || definition.skillSource() == null) return logicId;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(weapon.getItem());
+        return StardewcraftsveMod.MODID.equals(id.getNamespace()) && logicId.equals(id.getPath())
+                ? definition.skillSource() : logicId;
     }
 
     static Definition byPath(String path) {
@@ -232,6 +254,10 @@ public final class SveWeaponData {
                     .critChance(definition.critChance())
                     .critMultiplier(definition.critMultiplier());
             inheritSkills(builder, definition.skillSource());
+            if (definition.skillSource() == null) {
+                builder.skill1(SveWeaponSkills.forWeapon(definition.path(), false));
+                builder.skill2(SveWeaponSkills.forWeapon(definition.path(), true));
+            }
             weapons.put(definition.path(), builder.build());
         }
         return Map.copyOf(weapons);

@@ -1,6 +1,8 @@
 package com.stardew.craft.sve.tree.wild;
 
 import com.stardew.craft.sve.ModBlockEntities;
+import com.stardew.craft.model.AnimatedModel;
+import com.stardew.craft.model.ModelAnimation;
 import com.stardew.craft.time.StardewTimeManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,16 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBlockEntity {
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+public final class SveWildTreeBlockEntity extends BlockEntity implements AnimatedModel {
     private SveWildTreeType type = SveWildTreeType.FIR;
     private int lastProcessedDay = -1;
     private int lastShakenDay = Integer.MIN_VALUE;
@@ -34,6 +28,9 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
     private boolean fallComplete;
     private int fallDirection = Direction.NORTH.get2DDataValue();
     private long fallStartedTick;
+    static final int SHAKE_TICKS = 16;
+    private long shakeStartedTick = -1;
+    private boolean shakeAlongX;
 
     public SveWildTreeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WILD_TREE.get(), pos, state);
@@ -50,9 +47,16 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SveWildTreeBlockEntity tree) {
         if (tree.felled || state.getValue(SveWildTreeBlock.STUMP)) {
-            if (!tree.fallComplete && level.getGameTime() - tree.fallStartedTick >= tree.getTreeType().fallDurationTicks()) {
-                tree.fallComplete = true;
-                tree.syncChanged();
+            if (tree.felled && !tree.fallComplete && level instanceof ServerLevel server) {
+                long elapsed = level.getGameTime() - tree.fallStartedTick;
+                int duration = tree.getTreeType().fallDurationTicks();
+                if (elapsed >= duration) {
+                    tree.fallComplete = true;
+                    if (elapsed <= duration + 1) SveTreeEffects.land(server, tree);
+                    tree.syncChanged();
+                } else if (elapsed > 0 && elapsed % 2 == 0) {
+                    SveTreeEffects.falling(server, tree, (float) elapsed / duration);
+                }
             }
             return;
         }
@@ -64,10 +68,7 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
             tree.syncChanged();
             return;
         }
-        if (today == tree.lastProcessedDay) {
-            SveWildTreeBlock.ensureExtensions(serverLevel, pos, tree.getTreeType());
-            return;
-        }
+        if (today == tree.lastProcessedDay) return;
         int elapsed = Math.min(1120, today - tree.lastProcessedDay);
         for (int day = 0; day < elapsed; day++) {
             tree.rollSeed(serverLevel);
@@ -81,8 +82,23 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
     }
 
     public boolean shake(ServerLevel level, BlockPos pos) {
+        return shake(level, pos, Direction.NORTH);
+    }
+
+    boolean shake(ServerLevel level, BlockPos pos, Direction facing) {
+        if (felled || !SveWildTreeBlock.isLiveTree(getBlockState(), getTreeType())) return false;
+        long now = level.getGameTime();
+        if (shakeStartedTick >= 0 && now >= shakeStartedTick && now - shakeStartedTick < SHAKE_TICKS) return false;
+        shakeStartedTick = now;
+        shakeAlongX = facing.getAxis() == Direction.Axis.Z;
+        SveTreeEffects.shake(level, pos, getTreeType());
+
+        // Repeated shakes give physical feedback, but never a second seed roll.
         int today = absoluteDay();
-        if (lastShakenDay == today) return false;
+        if (lastShakenDay == today) {
+            level.sendBlockUpdated(pos, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            return true;
+        }
         lastShakenDay = today;
         if (hasSeed) {
             hasSeed = false;
@@ -100,8 +116,10 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
     public void beginFelling(Direction direction) {
         felled = true;
         fallComplete = false;
+        shakeStartedTick = -1;
         fallDirection = direction.get2DDataValue();
         fallStartedTick = level == null ? 0L : level.getGameTime();
+        if (level instanceof ServerLevel server) SveTreeEffects.crack(server, worldPosition);
         syncChanged();
     }
 
@@ -117,24 +135,40 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
     }
 
     private static int absoluteDay() {
-        StardewTimeManager time = StardewTimeManager.get();
-        return (time.getCurrentYear() - 1) * 112 + time.getCurrentSeason() * 28 + time.getCurrentDay();
+        return StardewTimeManager.get().getAbsoluteDay();
+    }
+
+    Direction fallDirection() {
+        return Direction.from2DDataValue(fallDirection);
     }
 
     @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "felling", 0, state -> {
-            if (!felled) return PlayState.STOP;
-            String animation = fallComplete
-                    ? "stump"
-                    : "fall_" + Direction.from2DDataValue(fallDirection).getName();
-            return state.setAndContinue(RawAnimation.begin().thenPlayAndHold(animation));
-        }));
+    public int modelTransitionTicks() {
+        // A blend to the zero-scale stump would make a fallen tree shrink back into the log.
+        return 0;
     }
-    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
+
+    @Override
+    public ModelAnimation modelAnimation(boolean moving, float partialTick) {
+        if (fallComplete) return ModelAnimation.hold("stump");
+        if (!felled && shakeStartedTick < 0) return null;
+        long start = felled ? fallStartedTick : shakeStartedTick;
+        long elapsed = level == null ? 0 : level.getGameTime() - start;
+        double ticks = Math.max(0, elapsed + (double) partialTick);
+        if (felled) {
+            if (ticks >= getTreeType().fallDurationTicks()) return ModelAnimation.hold("stump");
+            return ModelAnimation.at("fall_" + fallDirection().getName(), ticks / 20.0);
+        }
+        return ticks < SHAKE_TICKS ? ModelAnimation.at(shakeAlongX ? "shake_x" : "shake_z", ticks / 20.0) : null;
+    }
 
     public AABB getRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(6.0, getTreeType().requiredHeight() + 1.0, 6.0);
+        AABB base = new AABB(worldPosition);
+        if (fallComplete) return base.inflate(0.75, 0.0, 0.75);
+        // While falling, the crown sweeps out horizontally and can dip below the root.
+        int height = getTreeType().requiredHeight();
+        if (felled) return base.inflate(height, 0.0, height).expandTowards(0, -4, 0).expandTowards(0, height, 0);
+        return base.inflate(4.0, 0.0, 4.0).expandTowards(0, height, 0);
     }
 
     @Override
@@ -165,12 +199,19 @@ public final class SveWildTreeBlockEntity extends BlockEntity implements GeoBloc
                 ? tag.getInt("FallDirection")
                 : Direction.NORTH.get2DDataValue();
         fallStartedTick = tag.getLong("FallStartedTick");
+        shakeStartedTick = tag.contains("ShakeStartedTick") ? tag.getLong("ShakeStartedTick") : -1;
+        shakeAlongX = tag.getBoolean("ShakeAlongX");
     }
 
     @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
+        // Ephemeral state travels in the normal block entity update, never in world saves.
+        if (!felled && shakeStartedTick >= 0 && level != null && level.getGameTime() - shakeStartedTick < SHAKE_TICKS) {
+            tag.putLong("ShakeStartedTick", shakeStartedTick);
+            tag.putBoolean("ShakeAlongX", shakeAlongX);
+        }
         return tag;
     }
 

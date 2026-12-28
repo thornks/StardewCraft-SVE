@@ -5,6 +5,11 @@ import com.stardew.craft.combat.StardewWeaponSpeedRules;
 import com.stardew.craft.combat.WeaponStats;
 import com.stardew.craft.item.weapon.WeaponData;
 import com.stardew.craft.item.weapon.WeaponRegistry;
+import com.stardew.craft.sve.combat.SveWeaponSkills;
+import com.stardew.craft.sve.combat.SveWeaponSkillGeometry;
+import com.google.gson.JsonParser;
+import net.minecraft.world.phys.Vec3;
+import javax.imageio.ImageIO;
 import net.minecraft.nbt.CompoundTag;
 
 import java.io.IOException;
@@ -28,9 +33,49 @@ public final class SveWeaponRegressionTest {
         validateDisplayTypes(definitions);
         validateRuntimeAttackSpeeds(definitions);
         validateSkillInheritance(definitions);
+        validateAuthoredSkills();
         validateStackBridge(definitions);
         validateItemTypes();
-        System.out.println("SVE weapon regression suite passed: 6 weapons, original stats and stack bridge");
+        System.out.println("SVE weapon regression suite passed: 6 weapons, 12 skills, HUD, geometry, stats and stack bridge");
+    }
+
+    private static void validateAuthoredSkills() throws IOException {
+        var assets = Path.of("src/main/resources/assets/stardewcraftsve");
+        var dir = assets.resolve("textures/gui/weapon_skill");
+        var atlas = ImageIO.read(dir.resolve("sve_skills.png").toFile());
+        var zh = JsonParser.parseString(Files.readString(assets.resolve("lang/zh_cn.json"))).getAsJsonObject();
+        var en = JsonParser.parseString(Files.readString(assets.resolve("lang/en_us.json"))).getAsJsonObject();
+        expect(SveWeaponSkills.all().size() == 6 && atlas.getWidth() == 384 && atlas.getHeight() == 64, "skill atlas");
+        var forward = SveWeaponSkillGeometry.forward(new Vec3(0, 1, 0), 0);
+        expect(forward.z > .999 && forward.y == 0, "vertical look fallback");
+        for (var spec : SveWeaponSkills.all()) {
+            var key = spec.key();
+            for (var lang : java.util.List.of(zh, en)) {
+                for (var suffix : java.util.List.of("", ".summary", ".details")) {
+                    expect(lang.has(key + suffix) && !lang.get(key + suffix).getAsString().isBlank(), key + suffix);
+                }
+            }
+            int tile = spec.icon() - 0xe200;
+            var hud = ImageIO.read(dir.resolve(spec.path() + ".png").toFile());
+            expect(tile >= 0 && tile < 6 && hud.getWidth() == 64 && hud.getHeight() == 64, key + " HUD size");
+            int filled = 0;
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) {
+                int pixel = hud.getRGB(x, y);
+                if ((pixel >>> 24) != 0) filled++;
+                if (pixel != atlas.getRGB(x + 64 * tile, y)) throw new AssertionError(key + " HUD/card mismatch");
+            }
+            expect(filled > 100 && filled < 4096, key + " visible transparent sprite");
+            var front = new Vec3(0, 0, 1);
+            expect(SveWeaponSkillGeometry.contains(spec, front, front, 2) == (spec != SveWeaponSkills.GUARD), key);
+            expect(!SveWeaponSkillGeometry.contains(spec, front.scale(10), front, 10), key + " range");
+            expect(!SveWeaponSkillGeometry.contains(spec, front.add(0, 4, 0), front, 2), key + " height");
+            expect(SveWeaponSkillGeometry.contains(spec, front.scale(-1), front, 2)
+                    == (spec.shape() == SveWeaponSkills.Shape.PULSE), key + " behind");
+            if (spec.shape() == SveWeaponSkills.Shape.LINE) {
+                expect(!SveWeaponSkillGeometry.contains(spec, front.scale(3), front, 2), key + " early wave");
+                expect(!SveWeaponSkillGeometry.contains(spec, front.add(.9, 0, 0), front, 2), key + " half width");
+            }
+        }
     }
 
     private static void validateDisplayTypes(Map<String, SveWeaponData.Definition> definitions) {
@@ -68,8 +113,16 @@ public final class SveWeaponRegressionTest {
         for (SveWeaponData.Definition definition : definitions.values()) {
             WeaponData actual = SveWeaponData.weaponDataByPath(definition.path());
             if (definition.skillSource() == null) {
-                expect(actual.getSkill1() == null && actual.getSkill2() == null,
-                        definition.path() + " must not invent weapon skills");
+                for (boolean major : new boolean[]{false, true}) {
+                    var skill = actual.getSkill(major);
+                    expect(skill != null, definition.path() + " missing skill " + major);
+                    var spec = SveWeaponSkills.find(skill.getId());
+                    expect(spec != null && spec.weapon().equals(definition.path()) && spec.major() == major,
+                            definition.path() + " mismatched authored skill " + major);
+                    expectEquals(spec.cooldown(), skill.getCooldown(), "cooldown " + skill.getId());
+                    expectEquals(spec.key(), skill.getNameKey(), "tooltip " + skill.getId());
+                    expectEquals(String.valueOf(spec.icon()), skill.getIconChar(), "icon " + skill.getId());
+                }
                 continue;
             }
             WeaponData source = WeaponRegistry.get(definition.skillSource());

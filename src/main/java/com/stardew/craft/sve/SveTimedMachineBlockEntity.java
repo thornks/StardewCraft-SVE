@@ -4,6 +4,7 @@ import com.stardew.craft.blockentity.AutomationStackHelper;
 import com.stardew.craft.blockentity.TimedProductionBlockEntity;
 import com.stardew.craft.item.artisan.ArtisanRecipeDataManager;
 import com.stardew.craft.item.quality.QualityHelper;
+import com.stardew.craft.model.AnimatedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,6 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Shared single-input timed processing runtime for SVE utility machines. */
-public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEntity {
+public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEntity implements AnimatedModel {
     private final String machineKey;
     private final int fallbackProcessingMinutes;
 
@@ -32,7 +34,7 @@ public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEnt
         super(type, pos, state);
         if (machineKey == null || machineKey.isBlank()) throw new IllegalArgumentException("machineKey");
         if (fallbackProcessingMinutes <= 0) throw new IllegalArgumentException("fallbackProcessingMinutes");
-        this.machineKey = machineKey;
+        this.machineKey = StardewcraftsveMod.MODID + ":" + machineKey;
         this.fallbackProcessingMinutes = fallbackProcessingMinutes;
         input = ItemStack.EMPTY;
         product = ItemStack.EMPTY;
@@ -40,22 +42,22 @@ public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEnt
         ready = false;
     }
 
-    public final int tryInsert(ItemStack stack) {
-        if (!canStart(stack)) return 0;
-        var recipe = ArtisanRecipeDataManager.getRecipe(machineKey, stack);
-        if (recipe.isEmpty()) return 0;
-        return startRecipe(stack, recipe.get()) ? consumedCount(recipe.get()) : 0;
+    public final boolean tryInsert(ItemStack stack, Player player) {
+        return process(stack, player, false) > 0;
     }
 
-    private boolean canStart(ItemStack stack) {
-        return !stack.isEmpty() && product.isEmpty() && readyAtAbsMinute < 0;
-    }
-
-    private boolean startRecipe(ItemStack source, ArtisanRecipeDataManager.Recipe recipe) {
-        ItemStack output = new ItemStack(
-                BuiltInRegistries.ITEM.get(recipe.outputId()),
-                recipe.outputCount() > 0 ? recipe.outputCount() : 1);
-        if (output.isEmpty()) return false;
+    /** Simulated insertions check the same recipe, count and production providers but never commit. */
+    private int process(ItemStack source, Player player, boolean simulate) {
+        if (source.isEmpty() || !product.isEmpty() || readyAtAbsMinute >= 0 || level == null || level.isClientSide) {
+            return 0;
+        }
+        var recipe = ArtisanRecipeDataManager.getRecipe(machineKey, source).orElse(null);
+        if (recipe == null || recipe.outputId() == null) return 0;
+        int consume = Math.max(1, recipe.consumeCount());
+        if (source.getCount() < consume) return 0;
+        int count = simulate ? recipe.outputCount() : recipe.rollOutputCount(level.random);
+        ItemStack output = new ItemStack(BuiltInRegistries.ITEM.get(recipe.outputId()), count);
+        if (output.isEmpty()) return 0;
 
         if (recipe.keepInputQuality()) {
             QualityHelper.setQuality(output, QualityHelper.getQuality(source));
@@ -63,31 +65,19 @@ public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEnt
             QualityHelper.setQuality(output, recipe.outputQuality());
         }
 
-        int consume = consumedCount(recipe);
-        input = source.copyWithCount(consume);
-        product = output;
-        readyAtAbsMinute = getCurrentAbsMinute()
-                + (recipe.minutes() > 0 ? recipe.minutes() : fallbackProcessingMinutes);
-        ready = false;
-        setChanged();
-        syncToClient();
-        return true;
-    }
-
-    private static int consumedCount(ArtisanRecipeDataManager.Recipe recipe) {
-        return recipe.consumeCount() > 0 ? recipe.consumeCount() : 1;
+        int duration = recipeMinutes(recipe);
+        var plan = prepareProduction(source, output, duration > 0 ? duration : fallbackProcessingMinutes,
+                player, player == null);
+        if (plan.isEmpty()) return 0;
+        if (!simulate) {
+            // The host consumes manual input (except creative). Automation returns its own remainder.
+            commitProduction(player == null ? source.copy() : source, plan.get(), consume, player);
+        }
+        return consume;
     }
 
     public final ItemStack harvestOne() {
-        if (!ready) return ItemStack.EMPTY;
-        ItemStack result = product.copy();
-        input = ItemStack.EMPTY;
-        product = ItemStack.EMPTY;
-        readyAtAbsMinute = -1L;
-        ready = false;
-        setChanged();
-        syncToClient();
-        return result;
+        return collectProduction();
     }
 
     public final boolean isReady() {
@@ -145,13 +135,8 @@ public abstract class SveTimedMachineBlockEntity extends TimedProductionBlockEnt
 
     @Override
     public final ItemStack insertAutomation(ItemStack stack, boolean simulate) {
-        if (!canStart(stack)) return stack;
-        var recipe = ArtisanRecipeDataManager.getRecipe(machineKey, stack);
-        if (recipe.isEmpty()) return stack;
-        int consume = consumedCount(recipe.get());
-        if (simulate) return AutomationStackHelper.remainderAfterInsert(stack, consume);
-        if (!startRecipe(stack, recipe.get())) return stack;
-        return AutomationStackHelper.remainderAfterInsert(stack, consume);
+        int consumed = process(stack, null, simulate);
+        return consumed > 0 ? AutomationStackHelper.remainderAfterInsert(stack, consumed) : stack;
     }
 
     @Override

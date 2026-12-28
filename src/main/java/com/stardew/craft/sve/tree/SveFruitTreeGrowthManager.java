@@ -1,6 +1,12 @@
 package com.stardew.craft.sve.tree;
 
+import com.stardew.craft.block.terrain.TerrainSoils;
+import com.stardew.craft.core.FarmAreaResolver;
+import com.stardew.craft.farm.FarmInstanceRegistry;
+import com.stardew.craft.gingerisland.IslandWeather;
+import com.stardew.craft.network.GlobalHudMessagePayload;
 import com.stardew.craft.time.StardewTimeManager;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
@@ -106,37 +112,35 @@ public final class SveFruitTreeGrowthManager extends SavedData {
         addSapling(level, lowerPos, sapling.getType());
         SaplingEntry entry = saplings.get(toGlobalPos(level, lowerPos));
         if (entry != null) {
-            processSaplingDay(level, lowerPos, entry);
+            advanceSapling(level, lowerPos, entry, 1, absoluteDay(), false);
         }
     }
 
-    public void tick(ServerLevel level) {
+    private final SveSaplingSchedule schedule = new SveSaplingSchedule();
+    private int calendarDay = -1;
+
+    public void tick(net.minecraft.server.MinecraftServer server) {
         int today = absoluteDay();
-        boolean changed = false;
-        for (Map.Entry<GlobalPos, SaplingEntry> mapEntry : new java.util.ArrayList<>(saplings.entrySet())) {
-            GlobalPos globalPos = mapEntry.getKey();
-            SaplingEntry entry = mapEntry.getValue();
-            if (!globalPos.dimension().equals(level.dimension()) || entry.lastProcessedDay >= today) {
-                continue;
+        if (calendarDay < 0 || today < calendarDay) {
+            // Season/debug commands can rewind the host calendar. Preserve growth, but don't
+            // leave a sapling waiting for a future date from the previous timeline.
+            for (var entry : saplings.values()) {
+                if (entry.lastProcessedDay > today) {
+                    entry.lastProcessedDay = today;
+                    setDirty();
+                }
             }
-
-            BlockPos pos = globalPos.pos();
-            if (!level.isLoaded(pos)) {
-                continue;
-            }
-            int elapsedDays = Math.min(1120, today - entry.lastProcessedDay);
-            for (int day = 0; day < elapsedDays && saplings.containsKey(globalPos); day++) {
-                processSaplingDay(level, pos, entry);
-            }
+        }
+        calendarDay = today;
+        schedule.tick(server, today, saplings, entry -> entry.lastProcessedDay, (level, pos, entry) -> {
+            advanceSapling(level, pos.pos(), entry, today - entry.lastProcessedDay, today, true);
             entry.lastProcessedDay = today;
-            changed = true;
-        }
-        if (changed) {
             setDirty();
-        }
+        });
     }
 
-    private void processSaplingDay(ServerLevel level, BlockPos pos, SaplingEntry entry) {
+    private void advanceSapling(ServerLevel level, BlockPos pos, SaplingEntry entry,
+                                int elapsed, int today, boolean natural) {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof SveFruitTreeSaplingBlock sapling)
                 || state.getValue(SveFruitTreeSaplingBlock.HALF) != DoubleBlockHalf.LOWER) {
@@ -144,22 +148,47 @@ public final class SveFruitTreeGrowthManager extends SavedData {
             return;
         }
 
+        BlockState soil = level.getBlockState(pos.below());
+        if (!TerrainSoils.treeGround(soil)) return;
         SveFruitTreeType type = sapling.getType();
         if (entry.daysRemaining <= 0) {
-            matureSapling(level, pos, type);
+            matureSapling(level, pos, type, today - elapsed + 1, today);
             return;
         }
         if (SveFruitTreeRules.isGrowthBlocked(level, pos)) {
+            if (natural) notifyBlockedFarm(level, pos, type);
             updateVisualStage(level, pos, state, type.visualStageFromDaysRemaining(entry.daysRemaining));
             return;
         }
 
-        entry.daysRemaining--;
-        updateVisualStage(level, pos, state, type.visualStageFromDaysRemaining(entry.daysRemaining));
-        if (entry.daysRemaining <= 0) {
-            matureSapling(level, pos, type);
+        // A growth day costs five units. Infertile soil supplies four per morning.
+        boolean infertile = TerrainSoils.infertile(soil);
+        int needed = morningsToMaturity(entry.daysRemaining, entry.infertileProgress, infertile);
+        if (elapsed >= needed) {
+            matureSapling(level, pos, type, today - elapsed + needed, today);
+        } else {
+            int units = infertile ? entry.infertileProgress + elapsed * 4 : elapsed * 5;
+            entry.daysRemaining -= units / 5;
+            entry.infertileProgress = units % 5;
+            updateVisualStage(level, pos, state, type.visualStageFromDaysRemaining(entry.daysRemaining));
         }
         setDirty();
+    }
+
+    static int morningsToMaturity(int remaining, int progress, boolean infertile) {
+        return infertile ? Math.ceilDiv(remaining * 5 - progress, 4) : remaining;
+    }
+
+    private static void notifyBlockedFarm(ServerLevel level, BlockPos pos, SveFruitTreeType type) {
+        var farm = IslandWeather.host(level, pos)
+                .map(FarmInstanceRegistry.get(level.getServer())::getFarmByInstanceId)
+                .orElseGet(() -> FarmAreaResolver.getFarmAt(pos));
+        if (farm == null) return;
+        Component message = Component.translatable("stardewcraft.message.fruit_tree_blocked_overnight",
+                type.fruitItem().getDescription());
+        for (var player : level.getServer().getPlayerList().getPlayers()) {
+            if (farm.isFarmer(player.getUUID())) GlobalHudMessagePayload.sendTo(player, message);
+        }
     }
 
     private void updateVisualStage(ServerLevel level, BlockPos pos, BlockState lowerState, int visualStage) {
@@ -177,11 +206,11 @@ public final class SveFruitTreeGrowthManager extends SavedData {
         }
     }
 
-    private void matureSapling(ServerLevel level, BlockPos pos, SveFruitTreeType type) {
+    private void matureSapling(ServerLevel level, BlockPos pos, SveFruitTreeType type, int maturityDay, int today) {
         level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         level.setBlock(pos, type.matureBlock().defaultBlockState(), Block.UPDATE_ALL);
         if (level.getBlockEntity(pos) instanceof SveFruitTreeBlockEntity tree) {
-            tree.setNewlyMature(type);
+            tree.setNewlyMature(type, maturityDay, today);
         }
         removeSapling(level, pos);
     }
@@ -195,6 +224,7 @@ public final class SveFruitTreeGrowthManager extends SavedData {
             entryTag.putString("Type", entry.type.id());
             entryTag.putInt("DaysRemaining", entry.daysRemaining);
             entryTag.putInt("LastProcessedDay", entry.lastProcessedDay);
+            entryTag.putInt("InfertileProgress", entry.infertileProgress);
             list.add(entryTag);
         }
         tag.put("Saplings", list);
@@ -220,7 +250,9 @@ public final class SveFruitTreeGrowthManager extends SavedData {
             int lastProcessedDay = entryTag.contains("LastProcessedDay")
                     ? entryTag.getInt("LastProcessedDay")
                     : absoluteDay();
-            manager.saplings.put(globalPos, new SaplingEntry(type, daysRemaining, lastProcessedDay));
+            var entry = new SaplingEntry(type, daysRemaining, Math.max(0, lastProcessedDay));
+            entry.infertileProgress = Math.clamp(entryTag.getInt("InfertileProgress"), 0, 4);
+            manager.saplings.put(globalPos, entry);
         }
         return manager;
     }
@@ -233,10 +265,7 @@ public final class SveFruitTreeGrowthManager extends SavedData {
     }
 
     private static int absoluteDay() {
-        StardewTimeManager time = StardewTimeManager.get();
-        return (time.getCurrentYear() - 1) * 112
-                + time.getCurrentSeason() * 28
-                + time.getCurrentDay();
+        return StardewTimeManager.get().getAbsoluteDay();
     }
 
     private static GlobalPos toGlobalPos(Level level, BlockPos pos) {
@@ -277,6 +306,7 @@ public final class SveFruitTreeGrowthManager extends SavedData {
         private SveFruitTreeType type;
         private int daysRemaining;
         private int lastProcessedDay;
+        private int infertileProgress;
 
         private SaplingEntry(SveFruitTreeType type, int daysRemaining, int lastProcessedDay) {
             this.type = type;

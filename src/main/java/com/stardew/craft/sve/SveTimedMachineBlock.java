@@ -100,9 +100,7 @@ public abstract class SveTimedMachineBlock extends Block implements EntityBlock 
                 level, pos, player, machine::isReady, machine::harvestOne, 1)) {
             return ItemInteractionResult.SUCCESS;
         }
-        int consumed = machine.tryInsert(stack);
-        if (consumed <= 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (!player.isCreative()) stack.shrink(consumed);
+        if (!machine.tryInsert(stack, player)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!state.getValue(WORKING)) {
             level.setBlock(pos, state.setValue(WORKING, true), Block.UPDATE_ALL);
         }

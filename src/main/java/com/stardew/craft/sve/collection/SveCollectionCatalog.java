@@ -1,6 +1,9 @@
 package com.stardew.craft.sve.collection;
 
+import com.stardew.craft.api.v1.item.StardewItemDataApi;
 import com.stardew.craft.data.VanillaObjectCatalog;
+import com.stardew.craft.sve.SveContentAcquisitionCatalog;
+import com.stardew.craft.sve.SveFishData;
 import com.stardew.craft.sve.SveItemCatalog;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -14,15 +17,52 @@ public final class SveCollectionCatalog {
     private SveCollectionCatalog() {
     }
 
-    public static List<VanillaObjectCatalog.Entry> entriesForTab(int tab) {
+    /** The host also consumes this list for perfection, hat achievements and raccoon rewards. */
+    public static List<VanillaObjectCatalog.Entry> progressEntries(int tab) {
         return switch (tab) {
-            case 0 -> staticEntries(SveItemCatalog.SHIPPING, "Basic", -79);
-            case 1 -> staticEntries(SveItemCatalog.FISH, "Fish", -4);
+            case 0 -> staticEntries(requiredPaths(tab), "Basic", -79);
+            case 1 -> staticEntries(requiredPaths(tab), "Fish", -4);
             case 2 -> staticEntries(SveItemCatalog.ARTIFACTS, "Arch", 0);
             case 3 -> staticEntries(SveItemCatalog.MINERALS, "Minerals", -2);
             case 4 -> staticEntries(SveItemCatalog.COOKING, "Cooking", -7);
             default -> List.of();
         };
+    }
+
+    // Keep the split static like 0.7.1's cached completion goals. A shop purchase
+    // cannot satisfy a catch requirement, even for an otherwise obtainable fish.
+    private static final class Progress {
+        static final List<String> SHIPPING = SveItemCatalog.SHIPPING.stream()
+                .filter(path -> !SveContentAcquisitionCatalog.exclusions().containsKey(NAMESPACE + ":" + path))
+                .toList();
+        static final List<String> FISH = SveItemCatalog.FISH.stream()
+                .filter(SveFishData.CATCHABLE_COLLECTION_ITEMS::contains).toList();
+        static final List<String> DISPLAY_ONLY_SHIPPING = SveItemCatalog.SHIPPING.stream()
+                .filter(path -> !SHIPPING.contains(path)).toList();
+        static final List<String> DISPLAY_ONLY_FISH = SveItemCatalog.FISH.stream()
+                .filter(path -> !FISH.contains(path)).toList();
+    }
+
+    public static List<String> requiredPaths(int tab) {
+        return switch (tab) {
+            case 0 -> Progress.SHIPPING;
+            case 1 -> Progress.FISH;
+            default -> List.of();
+        };
+    }
+
+    /** Only the V menu gets unavailable rows. Never replace another addon's contributions. */
+    public static List<VanillaObjectCatalog.Entry> displayEntries(
+            List<VanillaObjectCatalog.Entry> progress, int tab) {
+        var extras = switch (tab) {
+            case 0 -> staticEntries(Progress.DISPLAY_ONLY_SHIPPING, "Basic", -79);
+            case 1 -> staticEntries(Progress.DISPLAY_ONLY_FISH, "Fish", -4);
+            default -> List.<VanillaObjectCatalog.Entry>of();
+        };
+        if (extras.isEmpty()) return progress;
+        var entries = new ArrayList<>(progress);
+        entries.addAll(extras);
+        return List.copyOf(entries);
     }
 
     public static boolean isSveEntry(VanillaObjectCatalog.Entry entry) {
@@ -67,6 +107,8 @@ public final class SveCollectionCatalog {
                 id.getPath(),
                 type,
                 category,
+                StardewItemDataApi.resolve(BuiltInRegistries.ITEM.get(id).getDefaultInstance())
+                        .map(data -> Math.max(0, data.baseSellPrice())).orElse(0),
                 "",
                 0,
                 false,

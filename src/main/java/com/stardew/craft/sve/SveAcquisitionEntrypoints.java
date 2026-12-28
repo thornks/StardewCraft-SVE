@@ -24,13 +24,8 @@ record SveAcquisitionEntrypoints(
         List<String> adapterProblems
 ) {
     private static final String SVE_PREFIX = StardewcraftsveMod.MODID + ":";
-    private static final String SVE_FISHING_POOL = SVE_PREFIX + "sve_fish";
-    private static final String MOONLIGHT_JELLIES_POOL =
-            SVE_PREFIX + "moonlight_jellies_festival";
-    private static final Set<String> CURRENTLY_UNAVAILABLE_FISHING_BIOMES = Set.of(
-            "stardewcraft:ginger_island_ocean");
-    private static final Set<String> CURRENTLY_UNAVAILABLE_FISHING_BIOME_TAGS = Set.of(
-            "stardewcraft:is_ginger_island_ocean");
+    private static final String SVE_FISHING_POOL = SveFishing.POOL;
+    private static final String MOONLIGHT_JELLIES_POOL = SveFishing.FESTIVAL;
     private static final Set<String> LOCATION_POOL_PREEMPTED_BIOMES = Set.of(
             "stardewcraft:mines_100");
     private static final Set<String> LOCATION_POOL_PREEMPTED_BIOME_TAGS = Set.of(
@@ -288,13 +283,11 @@ record SveAcquisitionEntrypoints(
 
     private static boolean isCandidateBiomeReachable(String id) {
         return !id.startsWith(SVE_PREFIX)
-                && !CURRENTLY_UNAVAILABLE_FISHING_BIOMES.contains(id)
                 && !LOCATION_POOL_PREEMPTED_BIOMES.contains(id);
     }
 
     private static boolean isCandidateBiomeTagReachable(String id) {
         return !id.startsWith(SVE_PREFIX)
-                && !CURRENTLY_UNAVAILABLE_FISHING_BIOME_TAGS.contains(id)
                 && !LOCATION_POOL_PREEMPTED_BIOME_TAGS.contains(id);
     }
 

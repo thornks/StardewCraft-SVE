@@ -1,0 +1,184 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/prismatic_pop",
+		"particle": "stardewcraftsve:block/cooking/prismatic_pop_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fruit ice",
+			"from": [2.62, 1, 5.335],
+			"to": [5.76, 2.72, 11.785],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.19, 1.86, 8.56]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7.25, 3], "texture": "#skin"},
+				"east": {"uv": [10.25, 1.75, 12.75, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.75, 4.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Cherry tip",
+			"from": [3.065, 1.08, 11.785],
+			"to": [5.315, 2.59, 12.395],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.19, 1.835, 12.09]},
+			"faces": {
+				"east": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"down": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Birch stick",
+			"from": [3.66, 1.51, 2.13],
+			"to": [4.72, 2.2, 5.39],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4.19, 1.855, 3.76]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [11.75, 0.25, 12.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.25, 0.25, 13.75, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fruit ice",
+			"from": [6.5, 1, 6.165],
+			"to": [9.64, 2.72, 12.615],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.07, 1.86, 9.39]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7.25, 3], "texture": "#skin"},
+				"east": {"uv": [10.25, 1.75, 12.75, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.75, 4.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Cherry tip",
+			"from": [6.945, 1.08, 12.615],
+			"to": [9.195, 2.59, 13.225],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.07, 1.835, 12.92]},
+			"faces": {
+				"east": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"down": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Birch stick",
+			"from": [7.54, 1.51, 2.96],
+			"to": [8.6, 2.2, 6.22],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.07, 1.855, 4.59]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [11.75, 0.25, 12.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.25, 0.25, 13.75, 0.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fruit ice",
+			"from": [10.37, 1, 5.455],
+			"to": [13.51, 2.72, 11.905],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11.94, 1.86, 8.68]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7.25, 3], "texture": "#skin"},
+				"east": {"uv": [10.25, 1.75, 12.75, 2.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [14.25, 0.25, 15.75, 4.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Cherry tip",
+			"from": [10.815, 1.08, 11.905],
+			"to": [13.065, 2.59, 12.515],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11.94, 1.835, 12.21]},
+			"faces": {
+				"east": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"south": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"west": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"up": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"},
+				"down": {"uv": [4.25, 2.25, 5.5, 3], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Birch stick",
+			"from": [11.41, 1.51, 2.25],
+			"to": [12.47, 2.2, 5.51],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11.94, 1.855, 3.88]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 11.25, 1.25], "texture": "#skin"},
+				"up": {"uv": [11.75, 0.25, 12.75, 1.25], "texture": "#skin"},
+				"down": {"uv": [13.25, 0.25, 13.75, 0.75], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Prism | ice 1",
+			"origin": [4.19, 1, 8.56],
+			"scope": 0,
+			"color": 5,
+			"children": [1, 2, 3]
+		},
+		{
+			"name": "03 | Prism | ice 2",
+			"origin": [8.07, 1, 9.39],
+			"scope": 0,
+			"color": 6,
+			"children": [4, 5, 6]
+		},
+		{
+			"name": "04 | Prism | ice 3",
+			"origin": [11.94, 1, 8.68],
+			"scope": 0,
+			"color": 7,
+			"children": [7, 8, 9]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 2.72, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "stardewcraftsve:gui/weapon_skill/sve_skills.png",
+      "ascent": 12,
+      "height": 16,
+      "chars": ["\ue200\ue201\ue202\ue203\ue204\ue205"]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+    "npc":  "stardewcraft:marlon",
+    "priority":  1000,
+    "required":  false,
+    "add":  {
+                "neutral":  [
+                                "stardewcraftsve:smelly_rafflesia"
+                            ],
+                "disliked":  [
+                                 "stardewcraftsve:dulse_seaweed"
+                             ],
+                "hated":  [
+                              "stardewcraftsve:vegan_cone",
+                              "stardewcraftsve:ice_cream_sundae",
+                              "stardewcraftsve:super_joja_cola",
+                              "stardewcraftsve:rusty_blade",
+                              "stardewcraftsve:marsh_tonic"
+                          ],
+                "liked":  [
+                              "stardewcraftsve:gold_carrot",
+                              "stardewcraftsve:void_soul",
+                              "stardewcraftsve:void_salmon_sushi",
+                              "stardewcraftsve:void_root",
+                              "stardewcraftsve:mushroom_berry_rice",
+                              "stardewcraftsve:monster_mushroom",
+                              "stardewcraftsve:monster_fruit",
+                              "stardewcraftsve:golden_ocean_flower",
+                              "stardewcraftsve:gemfish",
+                              "stardewcraftsve:frog_legs"
+                          ],
+                "loved":  [
+                              "stardewcraftsve:golden_goose_egg",
+                              "stardewcraftsve:prismatic_pop",
+                              "stardewcraftsve:void_shard",
+                              "stardewcraftsve:void_pebble",
+                              "stardewcraftsve:void_delight",
+                              "stardewcraftsve:swirl_stone",
+                              "stardewcraftsve:slime_berry",
+                              "stardewcraftsve:lightning_elixir",
+                              "stardewcraftsve:hero_elixir",
+                              "stardewcraftsve:haste_elixir",
+                              "stardewcraftsve:gravity_elixir",
+                              "stardewcraftsve:goldenfish",
+                              "stardewcraftsve:daggerfish",
+                              "stardewcraftsve:barbarian_elixir",
+                              "stardewcraftsve:armor_elixir",
+                              "stardewcraftsve:aged_blue_moon_wine",
+                              "stardewcraftsve:aegis_elixir"
+                          ]
+            }
+}

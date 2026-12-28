@@ -11,5 +11,8 @@ public final class SveNetwork {
         registrar.playToServer(BundleDifficultySelectionPayload.TYPE,
                 BundleDifficultySelectionPayload.STREAM_CODEC,
                 BundleDifficultySelectionPayload::handle);
+        registrar.playToClient(SveWeaponSkillFxPayload.TYPE,
+                SveWeaponSkillFxPayload.STREAM_CODEC,
+                SveWeaponSkillFxPayload::handle);
     }
 }

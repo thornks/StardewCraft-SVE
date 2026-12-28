@@ -1,0 +1,30 @@
+{
+  "entity.goose.call": {
+    "subtitle": "subtitles.stardewcraftsve.goose",
+    "sounds": [
+      "stardewcraftsve:entity/goose/honk1",
+      "stardewcraftsve:entity/goose/honk2",
+      "stardewcraftsve:entity/goose/honk3"
+    ]
+  },
+  "entity.gosling.call": {
+    "subtitle": "subtitles.stardewcraftsve.gosling",
+    "sounds": [
+      "stardewcraftsve:entity/goose/peep1",
+      "stardewcraftsve:entity/goose/peep2"
+    ]
+  },
+  "entity.camel.call": {
+    "subtitle": "subtitles.stardewcraftsve.camel",
+    "sounds": [
+      { "name": "minecraft:entity.camel.ambient", "type": "event", "volume": 0.8 },
+      { "name": "minecraft:entity.camel.ambient", "type": "event", "volume": 0.75, "pitch": 0.92 }
+    ]
+  },
+  "entity.camel_calf.call": {
+    "subtitle": "subtitles.stardewcraftsve.camel_calf",
+    "sounds": [
+      { "name": "minecraft:entity.camel.ambient", "type": "event", "volume": 0.65, "pitch": 1.36 }
+    ]
+  }
+}

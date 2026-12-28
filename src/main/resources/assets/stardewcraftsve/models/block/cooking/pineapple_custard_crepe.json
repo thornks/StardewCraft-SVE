@@ -1,0 +1,272 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"skin": "stardewcraftsve:block/cooking/pineapple_custard_crepe",
+		"particle": "stardewcraftsve:block/cooking/pineapple_custard_crepe_particle"
+	},
+	"elements": [
+		{
+			"name": "Glazed charger",
+			"from": [1.25, 0, 1.25],
+			"to": [14.75, 1, 14.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.5, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"east": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"south": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"west": {"uv": [4.25, 0.25, 7.75, 0.5], "texture": "#skin"},
+				"up": {"uv": [0.25, 0.25, 3.75, 3.75], "texture": "#skin"},
+				"down": {"uv": [8.25, 0.25, 9.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fold",
+			"from": [3.925, 1, 2.54],
+			"to": [7.135, 1.76, 12.38],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.53, 1.38, 7.46]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Golden batter",
+			"from": [3.435, 1.76, 2.49],
+			"to": [7.625, 4.54, 12.43],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.53, 3.15, 7.46]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"},
+				"down": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Arch",
+			"from": [3.96, 4.54, 2.55],
+			"to": [7.1, 5.26, 12.37],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.53, 4.9, 7.46]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 5.5, 2], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Filling",
+			"from": [4.41, 1.99, 2.19],
+			"to": [6.65, 4.1, 2.67],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.53, 3.045, 2.43]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Drizzle -1",
+			"from": [3.64, 5.12, 8.21],
+			"to": [7.42, 5.47, 8.75],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [5.53, 5.295, 8.48]},
+			"faces": {
+				"north": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Drizzle 1",
+			"from": [3.64, 5.12, 9.57],
+			"to": [7.42, 5.47, 10.11],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [5.53, 5.295, 9.84]},
+			"faces": {
+				"north": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Diced pineapple",
+			"from": [5.155, 5.26, 7.345],
+			"to": [6.525, 6.38, 8.655],
+			"rotation": {"angle": 45, "axis": "y", "origin": [5.84, 5.82, 8]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"east": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"south": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"west": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 8.5, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fruit",
+			"from": [4.315, 5.24, 8.77],
+			"to": [5.445, 6.09, 9.99],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [4.88, 5.665, 9.38]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"east": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"south": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"west": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 8.5, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fold",
+			"from": [8.905, 1, 3.6],
+			"to": [12.115, 1.76, 13.44],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.51, 1.38, 8.52]},
+			"faces": {
+				"north": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Golden batter",
+			"from": [8.415, 1.76, 3.55],
+			"to": [12.605, 4.54, 13.49],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.51, 3.15, 8.52]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"},
+				"down": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Arch",
+			"from": [8.94, 4.54, 3.61],
+			"to": [12.08, 5.26, 13.43],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.51, 4.9, 8.52]},
+			"faces": {
+				"north": {"uv": [4.25, 1, 5.5, 2], "texture": "#skin"},
+				"east": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"south": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"west": {"uv": [10.25, 0.25, 13.25, 1.5], "texture": "#skin"},
+				"up": {"uv": [13.75, 0.25, 15.25, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Filling",
+			"from": [9.39, 1.99, 3.25],
+			"to": [11.63, 4.1, 3.73],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.51, 3.045, 3.49]},
+			"faces": {
+				"north": {"uv": [10.25, 2, 12.25, 4], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Drizzle -1",
+			"from": [8.62, 5.12, 9.27],
+			"to": [12.4, 5.47, 9.81],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.51, 5.295, 9.54]},
+			"faces": {
+				"north": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Drizzle 1",
+			"from": [8.62, 5.12, 10.63],
+			"to": [12.4, 5.47, 11.17],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [10.51, 5.295, 10.9]},
+			"faces": {
+				"north": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"east": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"south": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"west": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"up": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"},
+				"down": {"uv": [6, 1, 6.75, 1.75], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Diced pineapple",
+			"from": [10.135, 5.26, 8.405],
+			"to": [11.505, 6.38, 9.715],
+			"rotation": {"angle": 45, "axis": "y", "origin": [10.82, 5.82, 9.06]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"east": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"south": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"west": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 8.5, 3.25], "texture": "#skin"}
+			}
+		},
+		{
+			"name": "Fruit",
+			"from": [9.295, 5.24, 9.83],
+			"to": [10.425, 6.09, 11.05],
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [9.86, 5.665, 10.44]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"east": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"south": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"west": {"uv": [6, 2.25, 7, 3.25], "texture": "#skin"},
+				"up": {"uv": [7.5, 2.25, 8.5, 3.25], "texture": "#skin"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "01 | Porcelain | glazed rim",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 7,
+			"children": [0]
+		},
+		{
+			"name": "02 | Pineapple roll 1",
+			"origin": [5.53, 1, 7.46],
+			"scope": 0,
+			"color": 1,
+			"children": [1, 2, 3, 4, 5, 6, 7, 8]
+		},
+		{
+			"name": "03 | Pineapple roll 2",
+			"origin": [10.51, 1, 8.52],
+			"scope": 0,
+			"color": 1,
+			"children": [9, 10, 11, 12, 13, 14, 15, 16]
+		}
+	],
+	"stardewcraft:collision": {
+		"mode": "custom",
+		"boxes": [
+			{
+				"from": [1.25, 0, 1.25],
+				"to": [14.75, 6.38, 14.75]
+			}
+		],
+		"policy": "aabb"
+	}
+}

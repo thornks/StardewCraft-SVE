@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stardewcraftsve:block/cooking/void_delight"
+    },
+    "facing=east": {
+      "model": "stardewcraftsve:block/cooking/void_delight",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardewcraftsve:block/cooking/void_delight",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardewcraftsve:block/cooking/void_delight",
+      "y": 270
+    }
+  }
+}

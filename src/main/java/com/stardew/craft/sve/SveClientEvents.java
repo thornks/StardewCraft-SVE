@@ -19,6 +19,12 @@ import com.stardew.craft.sve.tree.wild.SveWildTreeBlockEntityRenderer;
 import com.stardew.craft.sve.animal.SveAnimalEntities;
 import com.stardew.craft.sve.animal.CamelRenderer;
 import com.stardew.craft.sve.animal.GooseRenderer;
+import com.stardew.craft.sve.client.SveFarmDifficultyOption;
+import com.stardew.craft.sve.client.SveDebugKeybinds;
+import com.stardew.craft.sve.client.SveFishGrip;
+import com.stardew.craft.sve.client.weapon.SveWeaponAssets;
+import com.stardew.craft.sve.client.weapon.SveWeaponPresentation;
+import net.neoforged.bus.api.EventPriority;
 
 /**
  * Client-side setup for SVE blocks and items.
@@ -30,11 +36,19 @@ public final class SveClientEvents {
 
     public static void register(IEventBus modEventBus) {
         NeoForge.EVENT_BUS.addListener(SveUpdatePrompt::onScreenOpening);
+        NeoForge.EVENT_BUS.addListener(SveDebugKeybinds::onClientTick);
         modEventBus.addListener(SveClientEvents::onRegisterMenuScreens);
         modEventBus.addListener(SveClientEvents::onClientSetup);
         modEventBus.addListener(SveClientEvents::onRegisterRenderers);
         modEventBus.addListener(SveClientEvents::onRegisterAdditional);
+        modEventBus.addListener(SveFishGrip::register);
+        modEventBus.addListener(SveWeaponAssets::register);
+        modEventBus.addListener(SveWeaponPresentation::bake);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, SveWeaponPresentation::draw);
+        NeoForge.EVENT_BUS.addListener(SveWeaponPresentation::tick);
+        NeoForge.EVENT_BUS.addListener(SveWeaponPresentation::renderWorld);
         modEventBus.addListener(SveClientEvents::onRegisterBlockColors);
+        modEventBus.addListener(SveDebugKeybinds::onRegisterKeyMappings);
     }
 
     public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
@@ -42,6 +56,9 @@ public final class SveClientEvents {
     }
 
     public static void onClientSetup(FMLClientSetupEvent event) {
+        // StardewCraft 0.6.2 renders addon-registered farm options itself, so SVE
+        // registers the hard-bundle checkbox instead of injecting into the screen.
+        SveFarmDifficultyOption.register();
         event.enqueueWork(() -> {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
                 ModBlocks.BUTTER_CHURNER.get(), RenderType.cutout());
@@ -69,14 +86,21 @@ public final class SveClientEvents {
             }
             return BiomeColors.getAverageFoliageColor(level, pos);
         }, ModBlocks.HEDGE_FENCE.get());
+
+        // Only the liquid quads in SC's bottle models are tinted. Do not color item layers:
+        // the wine's inventory model uses layer 1 for its quality star.
+        for (var product : SveKegData.all()) {
+            int color = 0xFF000000 | Integer.decode(SvePreservesData.color(product.inputPath()));
+            event.register((state, level, pos, tint) -> color, SvePlacedFoodBlock.forPath(product.outputPath()));
+        }
     }
 
     /** Callback for {@link ModelEvent.RegisterAdditional} — mod bus. */
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.BUTTER_CHURNER.get(),
-                ButterChurnerBlockEntityRenderer::new);
+                context -> new SveTimedMachineRenderer<ButterChurnerBlockEntity>(ButterChurnerBlockEntity.ID));
         event.registerBlockEntityRenderer(ModBlockEntities.YARN_SPOOLER.get(),
-                YarnSpoolerBlockEntityRenderer::new);
+                context -> new SveTimedMachineRenderer<YarnSpoolerBlockEntity>(YarnSpoolerBlockEntity.ID));
         event.registerBlockEntityRenderer(ModBlockEntities.FRUIT_TREE.get(),
                 SveFruitTreeBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WILD_TREE.get(),

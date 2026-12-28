@@ -66,7 +66,11 @@ public enum SveFruitTreeType {
     }
 
     public ResourceLocation matureTexture() {
-        return location("textures/block/tree/fruit/" + id + "_tree.png");
+        return matureTexture("");
+    }
+
+    ResourceLocation matureTexture(String seasonDirectory) {
+        return location("textures/block/tree/fruit/" + seasonDirectory + id + "_tree.png");
     }
 
     public Item saplingItem() {

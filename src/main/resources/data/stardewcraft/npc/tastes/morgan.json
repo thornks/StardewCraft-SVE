@@ -2,10 +2,10 @@
   "npc_id": "morgan",
   "loved": [
     "stardewcraftsve:frog",
-    "stardewcraft:candy",
+    "stardewcraftsve:candy",
     "stardewcraftsve:golden_goose_egg",
     "stardewcraftsve:prismatic_pop",
-    "stardewcraft:glazed_pear",
+    "stardewcraftsve:glazed_pear",
     "stardewcraftsve:void_soul"
   ],
   "liked": [
@@ -13,7 +13,7 @@
     "stardewcraftsve:void_shard",
     "stardewcraftsve:void_root",
     "stardewcraftsve:void_pebble",
-    "stardewcraft:void_delight",
+    "stardewcraftsve:void_delight",
     "stardewcraftsve:swirl_stone",
     "stardewcraftsve:slime_berry",
     "stardewcraftsve:monster_mushroom",
@@ -39,13 +39,13 @@
   "disliked": [
     "stardewcraftsve:stamina_capsule",
     "stardewcraftsve:sports_drink",
-    "stardewcraft:seaweed_salad",
+    "stardewcraftsve:seaweed_salad",
     "stardewcraftsve:dulse_seaweed",
     "stardewcraftsve:blue_moon_wine",
     "stardewcraftsve:aged_blue_moon_wine"
   ],
   "hated": [
     "stardewcraftsve:king_salmon",
-    "stardewcraft:frog_legs"
+    "stardewcraftsve:frog_legs"
   ]
 }

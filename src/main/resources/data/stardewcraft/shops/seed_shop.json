@@ -4,6 +4,10 @@
   "owner_dialogue": "stardewcraft.shop.seedshop.dialogue",
   "entries": [
     {
+      "item": "stardewcraft:wall_catalogue",
+      "price": 30000
+    },
+    {
       "item": "stardewcraft:parsnip_seeds",
       "price": 20,
       "seasons": [
@@ -239,41 +243,13 @@
       "min_year": 2
     },
     {
-      "item": "stardewcraftsve:cucumber_seed",
-      "price": 75,
-      "seasons": [
-        0
-      ]
-    },
-    {
-      "item": "stardewcraftsve:butternut_squash_seed",
-      "price": 30,
-      "seasons": [
-        1
-      ]
-    },
-    {
-      "item": "stardewcraftsve:sweet_potato_seed",
-      "price": 45,
-      "seasons": [
-        2
-      ]
-    },
-    {
-      "item": "stardewcraftsve:pear_sapling",
-      "price": 1600
-    },
-    {
-      "item": "stardewcraftsve:nectarine_sapling",
-      "price": 3000
-    },
-    {
-      "item": "stardewcraftsve:persimmon_sapling",
-      "price": 4000
-    },
-    {
       "item": "stardewcraft:grass_starter",
       "price": 100
+    },
+    {
+      "item": "recipe:stardewcraft:grass_starter",
+      "price": 1000,
+      "stock": 1
     },
     {
       "item": "stardewcraft:basic_fertilizer",
@@ -352,8 +328,45 @@
       "price": 2000
     },
     {
+      "item": "stardewcraft:bouquet",
+      "price": 200
+    },
+    {
       "item": "stardewcraft:pineapple",
       "price": 300
+    },
+    {
+      "item": "stardewcraftsve:cucumber_seed",
+      "price": 75,
+      "seasons": [
+        0
+      ]
+    },
+    {
+      "item": "stardewcraftsve:butternut_squash_seed",
+      "price": 30,
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "item": "stardewcraftsve:sweet_potato_seed",
+      "price": 45,
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "item": "stardewcraftsve:pear_sapling",
+      "price": 1600
+    },
+    {
+      "item": "stardewcraftsve:nectarine_sapling",
+      "price": 3000
+    },
+    {
+      "item": "stardewcraftsve:persimmon_sapling",
+      "price": 4000
     },
     {
       "item": "recipe:stardewcraftsve:birch_syrup",

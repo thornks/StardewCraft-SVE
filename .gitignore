@@ -4,6 +4,7 @@
 
 # Development server and generated inspection output
 /runs/
+/run/
 /.jade_decompiled/
 /temp_classes/
 /_jar_extract/
